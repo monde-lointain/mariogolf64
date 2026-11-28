@@ -33,10 +33,10 @@
 // In 1/1024ths of a unit
 #define CUP_DISTANCE_OFFSET 0x699
 
-// The shadow is a strip of rows of two vertices, running from the cup along
+// The shadow is a ribbon of rows of two vertices, running from the cup along
 // the light's yaw and narrowing row by row
 #define PIN_SHADOW_ROW_COUNT 9
-#define PIN_SHADOW_VERTEX_COUNT (PIN_SHADOW_ROW_COUNT * 2)
+#define PIN_SHADOW_VERTEX_COUNT (PIN_SHADOW_ROW_COUNT * RIBBON_EDGE_COUNT)
 // In 1/1024ths of a unit
 #define PIN_SHADOW_ROW_SPACING 8533.0f
 #define PIN_SHADOW_WIDTH_STEP (0.03f * UNITS_PER_DECIMETER)
@@ -210,27 +210,31 @@ s32 GetCupDistance(s32 x, s32 z) {
 void BuildPinShadow(void) {
     s32 points[PIN_SHADOW_VERTEX_COUNT][AXIS_COUNT];
     s32 i;
+    s32 leftIndex;
+    s32 rightIndex;
     Radians heading = BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw) + (M_PI / 2);
     f32 rowSpacing = PIN_SHADOW_ROW_SPACING;
 
     for (i = 0; i != PIN_SHADOW_ROW_COUNT; i++) {
-        points[i * 2][AXIS_X] = (sinf(heading) * i * rowSpacing) +
+        leftIndex = RibbonSlot(i, RIBBON_LEFT_EDGE);
+        rightIndex = RibbonSlot(i, RIBBON_RIGHT_EDGE);
+        points[leftIndex][AXIS_X] = (sinf(heading) * i * rowSpacing) +
             (sinf(heading - (M_PI / 2)) * (PIN_SHADOW_ROW_COUNT - i) * PIN_SHADOW_WIDTH_STEP);
-        points[i * 2][AXIS_Z] = (-cosf(heading) * i * rowSpacing) -
+        points[leftIndex][AXIS_Z] = (-cosf(heading) * i * rowSpacing) -
             (cosf(heading - (M_PI / 2)) * (PIN_SHADOW_ROW_COUNT - i) * PIN_SHADOW_WIDTH_STEP);
-        points[(i * 2) + 1][AXIS_X] = (sinf(heading) * i * rowSpacing) +
+        points[rightIndex][AXIS_X] = (sinf(heading) * i * rowSpacing) +
             (sinf(heading + (M_PI / 2)) * (PIN_SHADOW_ROW_COUNT - i) * PIN_SHADOW_WIDTH_STEP);
-        points[(i * 2) + 1][AXIS_Z] = (-cosf(heading) * i * rowSpacing) -
+        points[rightIndex][AXIS_Z] = (-cosf(heading) * i * rowSpacing) -
             (cosf(heading + (M_PI / 2)) * (PIN_SHADOW_ROW_COUNT - i) * PIN_SHADOW_WIDTH_STEP);
-        points[i * 2][AXIS_Y] = GetGroundHeight(
-                                    g_HoleSetup.cupPosition[AXIS_X] + points[i * 2][AXIS_X],
-                                    g_HoleSetup.cupPosition[AXIS_Z] + points[i * 2][AXIS_Z]
-                                ) -
+        points[leftIndex][AXIS_Y] = GetGroundHeight(
+                                        g_HoleSetup.cupPosition[AXIS_X] + points[leftIndex][AXIS_X],
+                                        g_HoleSetup.cupPosition[AXIS_Z] + points[leftIndex][AXIS_Z]
+                                    ) -
             g_HoleSetup.cupPosition[AXIS_Y];
-        points[(i * 2) + 1][AXIS_Y] =
+        points[rightIndex][AXIS_Y] =
             GetGroundHeight(
-                g_HoleSetup.cupPosition[AXIS_X] + points[(i * 2) + 1][AXIS_X],
-                g_HoleSetup.cupPosition[AXIS_Z] + points[(i * 2) + 1][AXIS_Z]
+                g_HoleSetup.cupPosition[AXIS_X] + points[rightIndex][AXIS_X],
+                g_HoleSetup.cupPosition[AXIS_Z] + points[rightIndex][AXIS_Z]
             ) -
             g_HoleSetup.cupPosition[AXIS_Y];
     }
@@ -270,13 +274,13 @@ void DrawPinShadow(void) {
     for (row = 0; row != PIN_SHADOW_ROW_COUNT - 1; row++) {
         gSP2Triangles(
             g_DisplayListHead++,
-            row * 2,
-            (row * 2) + 2,
-            (row * 2) + 1,
+            RibbonSlot(row, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(row, RIBBON_LEFT_EDGE),
+            RibbonSlot(row, RIBBON_RIGHT_EDGE),
             0,
-            (row * 2) + 1,
-            (row * 2) + 2,
-            (row * 2) + 3,
+            RibbonSlot(row, RIBBON_RIGHT_EDGE),
+            NextRibbonSlot(row, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(row, RIBBON_RIGHT_EDGE),
             0
         );
     }
