@@ -2793,8 +2793,8 @@ WideBinaryAngle GetAngleDifference(WideBinaryAngle angle, WideBinaryAngle otherA
     return difference;
 }
 
-// How far below the ball a target must be for the largest minus offset
-#define DOWNHILL_TARGET_DROP 0xB400
+// How far above the ball a target must be for the largest minus offset
+#define UPHILL_TARGET_RISE 0xB400
 // The angle within which the wind counts as following the shot
 #define FOLLOWING_WIND_ANGLE 10000
 
@@ -2804,7 +2804,7 @@ WideBinaryAngle GetAngleDifference(WideBinaryAngle angle, WideBinaryAngle otherA
 Boolean RollClubCategoryChance(ClubChanceSet chanceSet);
 
 // Chooses the offset to give the planned shot, from the lie, the golfer's
-// windPlay trait, whether the shot aims at the cup, how far below the ball
+// windPlay trait, whether the shot aims at the cup, how far above the ball
 // the target is, and the wind's speed and direction against the shot's yaw.
 // Most offsets also need RollClubCategoryChance to succeed.
 ShotOffsetIndex ChooseShotOffset(void) {
@@ -2845,7 +2845,7 @@ ShotOffsetIndex ChooseShotOffset(void) {
         }
     }
 
-    if (f_PlanTarget[AXIS_Y] < f_Shot.ballPosition[AXIS_Y] - DOWNHILL_TARGET_DROP) {
+    if (f_PlanTarget[AXIS_Y] < f_Shot.ballPosition[AXIS_Y] - UPHILL_TARGET_RISE) {
         return SHOT_OFFSET_MINUS_LARGE;
     }
 
