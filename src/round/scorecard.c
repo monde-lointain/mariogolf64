@@ -586,9 +586,9 @@ HALVED:
                         ((f32)HUNDREDTHS_PER_SECOND / FRAMES_PER_SECOND)) %
                     HUNDREDTHS_PER_SECOND;
                 if (timedHoleCount == 1 && g_HoleTimeMinutes[0] >= SHOWN_MINUTE_LIMIT) {
-                    g_HoleTimeMinutes[0] = -1;
-                    g_HoleTimeSeconds[0] = -1;
-                    g_HoleTimeHundredths[0] = -1;
+                    g_HoleTimeMinutes[0] = UNSHOWN_HOLE_TIME;
+                    g_HoleTimeSeconds[0] = UNSHOWN_HOLE_TIME;
+                    g_HoleTimeHundredths[0] = UNSHOWN_HOLE_TIME;
                 }
 
                 // Then loses each earlier hole's time
@@ -596,9 +596,9 @@ HALVED:
                     if (g_HoleTimeMinutes[timedHoleCount - 1] < 0 ||
                         g_HoleTimeMinutes[timedHoleCount - 1] >= SHOWN_MINUTE_LIMIT ||
                         g_HoleTimeMinutes[i] < 0) {
-                        g_HoleTimeMinutes[timedHoleCount - 1] = -1;
-                        g_HoleTimeSeconds[timedHoleCount - 1] = -1;
-                        g_HoleTimeHundredths[timedHoleCount - 1] = -1;
+                        g_HoleTimeMinutes[timedHoleCount - 1] = UNSHOWN_HOLE_TIME;
+                        g_HoleTimeSeconds[timedHoleCount - 1] = UNSHOWN_HOLE_TIME;
+                        g_HoleTimeHundredths[timedHoleCount - 1] = UNSHOWN_HOLE_TIME;
                         break;
                     }
 

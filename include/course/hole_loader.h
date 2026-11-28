@@ -42,6 +42,8 @@ extern volatile Boolean g_HasLoaderFinished;
 #endif
 
 // Each hole's time in Speed Golf. A negative minute count shows as dashes.
+// A time too long to show has each of its parts set to UNSHOWN_HOLE_TIME.
+#define UNSHOWN_HOLE_TIME (-1)
 extern s32 g_HoleTimeFrames[COURSE_HOLE_COUNT]; // Zero for a hole not yet timed
 extern s32 g_HoleTimeMinutes[COURSE_HOLE_COUNT];
 extern s32 g_HoleTimeSeconds[COURSE_HOLE_COUNT];
