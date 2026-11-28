@@ -3054,7 +3054,7 @@ void ShowHoleOutBanner(s32 playerIndex) {
 
 // Places the target point DISTANCE units of SCALE from the ball at ANGLE
 #define PlaceTargetPoint(angle, distance, scale) \
-    do { \
+    { \
         f32 cosine = cosf(angle); \
         f32 length = (distance) * (scale); \
 \
@@ -3062,8 +3062,7 @@ void ShowHoleOutBanner(s32 playerIndex) {
             (cosine * length) + g_CurrentShot.ballPosition[AXIS_X]; \
         g_CurrentShot.targetPoint[AXIS_Z] = \
             (sinf(angle) * length) + g_CurrentShot.ballPosition[AXIS_Z]; \
-    } \
-    while (FALSE)
+    }
 
 #define SWING_TEMPO_TEXT_COLUMN 10
 #define SWING_TEMPO_TEXT_ROW 10

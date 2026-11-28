@@ -443,12 +443,11 @@ void StopEditorMoves(void) {
 
 // Braking lowers a top speed no further than the acceleration
 #define KeepTopSpeed(topSpeed, acceleration) \
-    do { \
+    { \
         if (fabsf(topSpeed) < fabsf(acceleration)) { \
             (topSpeed) = (acceleration); \
         } \
-    } \
-    while (FALSE)
+    }
 
 // The flags of the point that moves around the pivot. When neither point
 // carries the other or is the pivot, the loop over the points leaves the

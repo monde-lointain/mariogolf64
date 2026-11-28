@@ -1392,12 +1392,11 @@ void SnapLookAtPoint(void) {
 // Moves the camera's axis coordinate a fraction of the way along offset, unless
 // it is already within the dead zone
 #define EaseCameraCoordinate(axis, offset) \
-    do { \
+    { \
         if (fabsf(offset) > CAMERA_EASE_DEAD_ZONE) { \
             f_CameraPosition[axis] += (offset) * CAMERA_EASE_FRACTION; \
         } \
-    } \
-    while (FALSE)
+    }
 
 // Eases each of the camera's coordinates toward target's, unless it is already
 // close
