@@ -3661,8 +3661,8 @@ void GetGroundLightColors(GroundLightColor *light, GroundLightColor *shade) {
     }
 
     if (g_HoleSetup.conditions.sceneColorIndex == SCENE_COLOR_INDEX_SUDDEN_DEATH) {
-        keyIndexes[0] = g_HoleSetup.conditions.sceneColorIndex;
-        keyIndexes[1] = keyIndexes[0];
+        keyIndexes[0] = SCENE_COLOR_INDEX_SUDDEN_DEATH;
+        keyIndexes[1] = SCENE_COLOR_INDEX_SUDDEN_DEATH;
     }
     else if ((s32)g_HoleSetup.conditions.sceneColorIndex >= SCENE_COLOR_INDEX_DRIVING_RANGE) {
         keyIndexes[0] = SCENE_COLOR_INDEX_DRIVING_RANGE;
