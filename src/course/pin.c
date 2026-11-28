@@ -121,8 +121,6 @@
 #define SCREEN_FLAGSTICK_HALF_WIDTH 2
 // How far above its projected foot the screen-space flagstick starts, in pixels
 #define SCREEN_FLAGSTICK_FOOT_RISE 1
-// Prim depths are kept to multiples of 4
-#define PRIM_DEPTH_MASK (~3)
 
 s32 g_CupViewDepth;
 

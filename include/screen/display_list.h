@@ -64,6 +64,9 @@ enum RibbonEdge {
 // Every geometry mode bit, for gSPClearGeometryMode to clear them all
 #define ALL_GEOMETRY_MODES 0xFFFFFFFF
 
+// Prim depths are kept to multiples of 4
+#define PRIM_DEPTH_MASK (~3)
+
 // The largest value of an 8-bit color channel
 #define COLOR_CHANNEL_MAX 0xFF
 

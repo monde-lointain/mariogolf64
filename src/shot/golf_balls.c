@@ -1224,7 +1224,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         }
                     }
 
-                    primDepth &= ~3;
+                    primDepth &= PRIM_DEPTH_MASK;
                     if (g_GameState.currentPlayerIndex == i) {
                         isCurrentBallOnGround = isOnGround;
                         f_CurrentBallScreenPoint.depth = primDepth;
@@ -1429,7 +1429,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         size = 1;
                     }
 
-                    shadowPrimDepth &= ~3;
+                    shadowPrimDepth &= PRIM_DEPTH_MASK;
                     if (shadowPrimDepth < 0) {
                         shadowPrimDepth = 0;
                     }
@@ -1477,7 +1477,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         size = 1;
                     }
 
-                    gDPSetPrimDepth(gfx++, shadowPrimDepth & ~3, 0);
+                    gDPSetPrimDepth(gfx++, shadowPrimDepth & PRIM_DEPTH_MASK, 0);
                     gDPPipeSync(gfx++);
                     switch (ball->markerPlayerIndex) {
                         case BALL_NO_MARKER:
@@ -1578,7 +1578,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                     }
                 }
 
-                gDPSetPrimDepth(gfx++, afterimageDepth & ~3, 0);
+                gDPSetPrimDepth(gfx++, afterimageDepth & PRIM_DEPTH_MASK, 0);
                 gDPPipeSync(gfx++);
                 halfWidth =
                     (AbsFloat(ballPoint.scaleX) *
@@ -1660,7 +1660,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                     gDPSetPrimColor(gfx++, 0, 0, 0xFF, 0xFF, 0xFF, afterimage->alpha / 2);
                 }
 
-                gDPSetPrimDepth(gfx++, afterimageDepth & ~3, 0);
+                gDPSetPrimDepth(gfx++, afterimageDepth & PRIM_DEPTH_MASK, 0);
                 gDPPipeSync(gfx++);
                 halfWidth =
                     (AbsFloat(shadowPoint.scaleX) *
