@@ -412,6 +412,10 @@ void GetCharacterSlotMatrix(CharacterSlot *slot, Mat4 matrix);
 PointLookup GetCharacterPointPosition(u32 slotIndex, s32 pointId, f32 *position);
 void GetCharacterShadowPoint(u32 slotIndex, f32 *position);
 
+// What the animation frame getters, and GetAnimationFrameCount, return for an
+// empty slot or for an animation or event that the slot's model lacks
+#define NO_ANIMATION_FRAME (-1)
+
 // Defined in character.c
 s32 GetBallDistance(u32 slotIndex, s32 club, Boolean isClubCategory, ShotMode shotMode);
 void LoadCharacter(u32 slotIndex, CharacterIndex characterIndex, s32 modelKind);

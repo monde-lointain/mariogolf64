@@ -867,9 +867,9 @@ s32 GetAnimationEventActions(
 }
 
 // Returns the frame of the animation's first event of the kind, from its start,
-// or -1 if none
+// or NO_ANIMATION_FRAME if none
 s32 GetAnimationEventFrame(u32 slotIndex, s32 animationIndex, AnimationEventKind kind) {
-    s32 frame = -1;
+    s32 frame = NO_ANIMATION_FRAME;
     CharacterSlot *slot = GetUsedCharacterSlot(slotIndex);
     AnimationEvent *event;
     s32 eventIndex;
@@ -1388,7 +1388,7 @@ void SetCharacterSlotAlpha(u32 slotIndex, s32 alpha) {
 
 s32 GetCurrentAnimationEndFrame(u32 slotIndex) {
     CharacterSlot *slot = GetUsedCharacterSlot(slotIndex);
-    s32 endFrame = -1;
+    s32 endFrame = NO_ANIMATION_FRAME;
 
     if (slot != NULL) {
         endFrame = slot->animationEndFrame;
@@ -1404,7 +1404,7 @@ s32 GetAnimationEndFrame(u32 slotIndex, AnimationId animationId) {
         return animation->startFrame + animation->frameCount;
     }
 
-    return -1;
+    return NO_ANIMATION_FRAME;
 }
 
 s32 GetAnimationStartFrame(u32 slotIndex, AnimationId animationId) {
@@ -1414,7 +1414,7 @@ s32 GetAnimationStartFrame(u32 slotIndex, AnimationId animationId) {
         return animation->startFrame;
     }
 
-    return -1;
+    return NO_ANIMATION_FRAME;
 }
 
 s32 GetAnimationFrameCount(u32 slotIndex, AnimationId animationId) {
@@ -1424,7 +1424,7 @@ s32 GetAnimationFrameCount(u32 slotIndex, AnimationId animationId) {
         return animation->frameCount;
     }
 
-    return -1;
+    return NO_ANIMATION_FRAME;
 }
 
 void SetCharacterFrontCulling(u32 slotIndex, Boolean usesFrontCulling) {
@@ -1445,7 +1445,7 @@ NO_RESULT ReuseLastCharacterMatrices(u32 slotIndex) {
 
 s32 GetAnimationFrame(u32 slotIndex) {
     CharacterSlot *slot = GetUsedCharacterSlot(slotIndex);
-    s32 frame = -1;
+    s32 frame = NO_ANIMATION_FRAME;
 
     if (slot != NULL) {
         frame = slot->animationFrame;
