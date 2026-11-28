@@ -139,6 +139,10 @@ static AssetId f_BetImageAssets[BET_COUNT][2] = {
 };
 ResultCharactersState g_ResultCharactersLoadStep = RESULT_CHARACTERS_IDLE;
 
+// OpenScorecard's old place for a player missing from the standings, above
+// every place
+#define NO_OLD_PLACE (-1)
+
 // Opens the scorecard at the given hole: loads the images that every game
 // mode shows, the players' faces and those that the game mode's pages show,
 // and counts the pages. In a tournament it also ranks the player before and
@@ -305,7 +309,7 @@ void OpenScorecard(CourseIndex courseIndex, s32 holeIndex) {
                     );
                 }
 
-                oldPlace = -1;
+                oldPlace = NO_OLD_PLACE;
                 for (standingIndex = 0; standingIndex != TOURNAMENT_CONTESTANT_COUNT;
                     standingIndex++) {
                     TournamentStanding *oldStanding = &g_TournamentStandings[standingIndex];
