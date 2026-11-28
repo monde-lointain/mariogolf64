@@ -83,9 +83,9 @@
 #define BALL_MODEL_SCALE 0.05f
 // The ball's radius in course units, at a pin scale of one
 #define BALL_RADIUS 0x600
-// The ball's model sits this far below its position: a fifth of its radius
+// The ball's model sits this far above its position: a fifth of its radius
 // in world units. A double, so that the division is in double precision.
-#define BALL_MODEL_DROP_DIVISOR (WORLD_TO_COURSE_SCALE * 5.0)
+#define BALL_MODEL_RISE_DIVISOR (WORLD_TO_COURSE_SCALE * 5.0)
 // An afterimage is left each time the ball moves this far, in world units per
 // course unit of the ball's radius: a tenth of the radius while fast, six
 // tenths otherwise
@@ -663,7 +663,7 @@ void UpdateGolfBalls(void) {
                     translation,
                     ball->position[AXIS_X],
                     ball->position[AXIS_Y] -
-                        ((g_PinVertexScale * BALL_RADIUS) / BALL_MODEL_DROP_DIVISOR),
+                        ((g_PinVertexScale * BALL_RADIUS) / BALL_MODEL_RISE_DIVISOR),
                     ball->position[AXIS_Z]
                 );
                 MultiplyMatrices(rotated, translation, scaling);
