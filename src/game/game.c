@@ -1649,6 +1649,13 @@ typedef u32 DrawMode;
 #define MAP_TOP_DOWN_HEIGHT 4000.0f
 #define MAP_TOP_DOWN_TILT 50.0f
 #define MAP_MINIATURE_SCALE 0.07f
+// The miniature map looks down from the map camera's eye, a little toward +x,
+// and pushes the scene less far into its view than the other ortho maps
+#define MAP_MINIATURE_LOOK_DROP 1000.0f
+#define MAP_MINIATURE_LOOK_TILT 10.0f
+#define MAP_MINIATURE_NEAR_CLIP 1.0f
+#define MAP_MINIATURE_FAR_CLIP 30000.0f
+#define MAP_MINIATURE_PLACEMENT_DEPTH 100.0f
 
 // The course camera's clip planes, in world units
 #define COURSE_NEAR_CLIP 10.0f
@@ -2050,8 +2057,8 @@ s32 DrawGame(void) {
                     g_MapCamera.view.eye[AXIS_X],
                     g_MapCamera.view.eye[AXIS_Y],
                     g_MapCamera.view.eye[AXIS_Z],
-                    lookAtX = g_MapCamera.view.eye[AXIS_X] + 10.0f,
-                    lookAtY = g_MapCamera.view.eye[AXIS_Y] + 1000.0f,
+                    lookAtX = g_MapCamera.view.eye[AXIS_X] + MAP_MINIATURE_LOOK_TILT,
+                    lookAtY = g_MapCamera.view.eye[AXIS_Y] + MAP_MINIATURE_LOOK_DROP,
                     lookAtZ = g_MapCamera.view.eye[AXIS_Z],
                     0.0f,
                     -1.0f,
@@ -2077,11 +2084,11 @@ s32 DrawGame(void) {
                     MAP_ORTHO_HALF_WIDTH,
                     -MAP_ORTHO_HALF_HEIGHT,
                     MAP_ORTHO_HALF_HEIGHT,
-                    1.0f,
-                    30000.0f,
+                    MAP_MINIATURE_NEAR_CLIP,
+                    MAP_MINIATURE_FAR_CLIP,
                     8.0f
                 );
-                guTranslate(&matrices->placement, 0.0f, 0.0f, -100.0f);
+                guTranslate(&matrices->placement, 0.0f, 0.0f, -MAP_MINIATURE_PLACEMENT_DEPTH);
                 ScaleMatrix(
                     &matrices->viewing,
                     MAP_MINIATURE_SCALE,
