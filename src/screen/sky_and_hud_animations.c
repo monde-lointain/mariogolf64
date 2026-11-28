@@ -2342,6 +2342,11 @@ Boolean UpdateSkyEditor(void) {
 #define SKY_TEXTURE_SCALE 16
 #define SKY_DEBUG_CYCLE_LENGTH 3
 
+// A sky vertex's texture coordinate along one axis: its position along the
+// axis, truncated and scaled, plus the wind's scroll along it
+#define GetSkyTextureCoordinate(coordinate, scroll) \
+    (((s32)(coordinate) * SKY_TEXTURE_SCALE) + (scroll))
+
 // Points the sky of a view at its camera, and scrolls the sky's texture with
 // the wind. The first view also blends the sky's colors, unless the sky
 // editor is open.
@@ -2492,69 +2497,69 @@ void UpdateSky(CameraView *view, s32 viewIndex) {
     distance = clippedHeight + SKY_TEXTURE_FAR_DISTANCE;
     coordinate = (sine * distance) - (cosine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_HORIZON_LEFT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) + (sine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_HORIZON_LEFT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     coordinate = (sine * distance) + (cosine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_HORIZON_RIGHT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) - (sine * SKY_TEXTURE_HALF_WIDTH);
     pitches = g_SkyState.pitches;
     vertices[SKY_HORIZON_RIGHT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     horizonHalfWidth = SCREEN_WIDTH;
     distance = SKY_TEXTURE_NEAR_DISTANCE - (pitches[viewIndex] * horizonHalfWidth * (2 / M_PI)) +
         clippedHeight;
     coordinate = (sine * distance) - (cosine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_TOP_LEFT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) + (sine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_TOP_LEFT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     coordinate = (sine * distance) + (cosine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_TOP_RIGHT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) - (sine * SKY_TEXTURE_HALF_WIDTH);
     vertices[SKY_TOP_RIGHT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     vertices[SKY_TOP_CENTER].v.tc[TEXTURE_AXIS_S] =
-        ((s32)(sine * distance) * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(sine * distance, g_SkyState.scrollX);
     vertices[SKY_TOP_CENTER].v.tc[TEXTURE_AXIS_T] =
-        ((s32)(cosine * distance) * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(cosine * distance, g_SkyState.scrollY);
     distance =
         (SKY_TEXTURE_HORIZON_DISTANCE - (-pitches[viewIndex] * horizonHalfWidth * (2 / M_PI))) *
         horizonHalfWidth / SCREEN_WIDTH;
     coordinate = (sine * distance) - (cosine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_HORIZON_LEFT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) + (sine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_HORIZON_LEFT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     coordinate = (sine * distance) + (cosine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_HORIZON_RIGHT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) - (sine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_HORIZON_RIGHT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     distance = (SKY_TEXTURE_NEAR_DISTANCE - (-pitches[viewIndex] * horizonHalfWidth * (2 / M_PI))) *
         horizonHalfWidth / SCREEN_WIDTH;
     coordinate = (sine * distance) - (cosine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_TOP_LEFT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) + (sine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_TOP_LEFT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     coordinate = (sine * distance) + (cosine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_TOP_RIGHT].v.tc[TEXTURE_AXIS_S] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollX);
     coordinate = (cosine * distance) - (sine * horizonHalfWidth);
     vertices[MIRRORED_SKY_FAN + SKY_TOP_RIGHT].v.tc[TEXTURE_AXIS_T] =
-        ((s32)coordinate * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(coordinate, g_SkyState.scrollY);
     vertices[MIRRORED_SKY_FAN + SKY_TOP_CENTER].v.tc[TEXTURE_AXIS_S] =
-        ((s32)(sine * distance) * SKY_TEXTURE_SCALE) + g_SkyState.scrollX;
+        GetSkyTextureCoordinate(sine * distance, g_SkyState.scrollX);
     vertices[MIRRORED_SKY_FAN + SKY_TOP_CENTER].v.tc[TEXTURE_AXIS_T] =
-        ((s32)(cosine * distance) * SKY_TEXTURE_SCALE) + g_SkyState.scrollY;
+        GetSkyTextureCoordinate(cosine * distance, g_SkyState.scrollY);
 }
 
 // Sets whether the course's drawing gives its primitives a fixed depth
