@@ -1144,38 +1144,38 @@ void StartShotPanel(void) {
     s32 holeIndex;
 
     height = g_CurrentShot.ballPosition[AXIS_Y] - g_HoleSetup.cupPosition[AXIS_Y];
-    g_RoundHud.ballHeightYards = height * YARDS_PER_UNIT;
-    g_RoundHud.ballHeightMeters = height * METERS_PER_UNIT;
-    g_RoundHud.ballHeightFeet = (height * FEET_PER_YARD) * YARDS_PER_UNIT;
-    if (g_RoundHud.ballHeightYards == 0) {
-        g_RoundHud.ballHeightYardsDirection = HEIGHT_LEVEL;
+    g_RoundHud.cupHeightYards = height * YARDS_PER_UNIT;
+    g_RoundHud.cupHeightMeters = height * METERS_PER_UNIT;
+    g_RoundHud.cupHeightFeet = (height * FEET_PER_YARD) * YARDS_PER_UNIT;
+    if (g_RoundHud.cupHeightYards == 0) {
+        g_RoundHud.cupHeightYardsDirection = HEIGHT_LEVEL;
     }
-    else if (g_RoundHud.ballHeightYards > 0) {
-        g_RoundHud.ballHeightYardsDirection = HEIGHT_ABOVE;
+    else if (g_RoundHud.cupHeightYards > 0) {
+        g_RoundHud.cupHeightYardsDirection = HEIGHT_ABOVE;
     }
     else {
-        g_RoundHud.ballHeightYardsDirection = HEIGHT_BELOW;
+        g_RoundHud.cupHeightYardsDirection = HEIGHT_BELOW;
     }
 
-    if (g_RoundHud.ballHeightMeters < LEVEL_HEIGHT && g_RoundHud.ballHeightMeters > -LEVEL_HEIGHT) {
-        g_RoundHud.ballHeightMetersDirection = HEIGHT_LEVEL;
+    if (g_RoundHud.cupHeightMeters < LEVEL_HEIGHT && g_RoundHud.cupHeightMeters > -LEVEL_HEIGHT) {
+        g_RoundHud.cupHeightMetersDirection = HEIGHT_LEVEL;
     }
-    else if (g_RoundHud.ballHeightMeters > 0.0f) {
-        g_RoundHud.ballHeightMetersDirection = HEIGHT_ABOVE;
+    else if (g_RoundHud.cupHeightMeters > 0.0f) {
+        g_RoundHud.cupHeightMetersDirection = HEIGHT_ABOVE;
     }
     else {
-        g_RoundHud.ballHeightMetersDirection = HEIGHT_BELOW;
+        g_RoundHud.cupHeightMetersDirection = HEIGHT_BELOW;
     }
 
     // The direction in feet is taken from the height in meters
-    if (g_RoundHud.ballHeightFeet < LEVEL_HEIGHT && g_RoundHud.ballHeightFeet > -LEVEL_HEIGHT) {
-        g_RoundHud.ballHeightFeetDirection = HEIGHT_LEVEL;
+    if (g_RoundHud.cupHeightFeet < LEVEL_HEIGHT && g_RoundHud.cupHeightFeet > -LEVEL_HEIGHT) {
+        g_RoundHud.cupHeightFeetDirection = HEIGHT_LEVEL;
     }
-    else if (g_RoundHud.ballHeightMeters > 0.0f) {
-        g_RoundHud.ballHeightFeetDirection = HEIGHT_ABOVE;
+    else if (g_RoundHud.cupHeightMeters > 0.0f) {
+        g_RoundHud.cupHeightFeetDirection = HEIGHT_ABOVE;
     }
     else {
-        g_RoundHud.ballHeightFeetDirection = HEIGHT_BELOW;
+        g_RoundHud.cupHeightFeetDirection = HEIGHT_BELOW;
     }
 
     g_RoundHud.cupDistance = (f32)GetCupDistance(
@@ -4514,11 +4514,11 @@ void DrawRoundHud(CameraView *view) {
         // A putt's height is labeled by its height in meters, which the feet are
         // measured from
         if ((club->surfaceMask & CLUB_SURFACE_GREEN) ?
-                g_RoundHud.ballHeightMetersDirection == HEIGHT_LEVEL :
-                g_RoundHud.ballHeightYardsDirection == HEIGHT_LEVEL) {
+                g_RoundHud.cupHeightMetersDirection == HEIGHT_LEVEL :
+                g_RoundHud.cupHeightYardsDirection == HEIGHT_LEVEL) {
             LoadShotPanelLabel(f_FlatLabelImage);
         }
-        else if (g_RoundHud.ballHeightMetersDirection == HEIGHT_ABOVE) {
+        else if (g_RoundHud.cupHeightMetersDirection == HEIGHT_ABOVE) {
             LoadShotPanelLabel(f_UpLabelImage);
         }
         else {
@@ -4659,8 +4659,8 @@ void DrawRoundHud(CameraView *view) {
                 REST_LABEL_Y,
                 g_PrintBuffer
             );
-            if (g_RoundHud.ballHeightMetersDirection != HEIGHT_LEVEL) {
-                sprintf(g_PrintBuffer, "%6.2ff", fabsf(g_RoundHud.ballHeightFeet));
+            if (g_RoundHud.cupHeightMetersDirection != HEIGHT_LEVEL) {
+                sprintf(g_PrintBuffer, "%6.2ff", fabsf(g_RoundHud.cupHeightFeet));
                 DrawDistanceText(
                     &g_DisplayListHead,
                     SHOT_PANEL_DISTANCE_X - g_ShotPanelOffsetX,
@@ -4684,8 +4684,8 @@ void DrawRoundHud(CameraView *view) {
                 REST_LABEL_Y,
                 g_PrintBuffer
             );
-            if (g_RoundHud.ballHeightMetersDirection != HEIGHT_LEVEL) {
-                sprintf(g_PrintBuffer, "%6.2fm", fabsf(g_RoundHud.ballHeightMeters));
+            if (g_RoundHud.cupHeightMetersDirection != HEIGHT_LEVEL) {
+                sprintf(g_PrintBuffer, "%6.2fm", fabsf(g_RoundHud.cupHeightMeters));
                 DrawDistanceText(
                     &g_DisplayListHead,
                     SHOT_PANEL_DISTANCE_X - g_ShotPanelOffsetX,
@@ -4702,8 +4702,8 @@ void DrawRoundHud(CameraView *view) {
                 REST_LABEL_Y,
                 g_PrintBuffer
             );
-            if (g_RoundHud.ballHeightYardsDirection != HEIGHT_LEVEL) {
-                height = g_RoundHud.ballHeightYards;
+            if (g_RoundHud.cupHeightYardsDirection != HEIGHT_LEVEL) {
+                height = g_RoundHud.cupHeightYards;
                 if (height < 0) {
                     height = -height;
                 }

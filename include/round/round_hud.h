@@ -35,7 +35,7 @@ enum LandingReaction {
 
 typedef s32 LandingReaction;
 
-// RoundHud.ballHeight*Direction values
+// RoundHud.cupHeight*Direction values
 enum HeightComparison {
     HEIGHT_ABOVE,
     HEIGHT_BELOW,
@@ -111,15 +111,15 @@ typedef struct RoundHud {
     // Whether the course's name and the hole's number show before the flyover
     Boolean8 isHoleIntroTextShown;
     Boolean8 isBallTrailShown;
-    // The height of the ball above the cup, in yards, meters and feet, and for
-    // each whether the ball is above, below or level with it
-    HeightComparison ballHeightYardsDirection;
-    HeightComparison ballHeightMetersDirection;
-    HeightComparison ballHeightFeetDirection;
+    // The height of the cup above the ball, in yards, meters and feet, and for
+    // each whether the cup is above, below or level with it
+    HeightComparison cupHeightYardsDirection;
+    HeightComparison cupHeightMetersDirection;
+    HeightComparison cupHeightFeetDirection;
     u8 unusedAfterBallHeights;
-    s32 ballHeightYards;
-    f32 ballHeightMeters;
-    f32 ballHeightFeet;
+    s32 cupHeightYards;
+    f32 cupHeightMeters;
+    f32 cupHeightFeet;
     s32 cupDistance;
     s32 stopwatchFrameCount; // The Speed Golf stopwatch of the player taking a turn
     u8 unusedBeforeSkins[0x78 - 0x30];
