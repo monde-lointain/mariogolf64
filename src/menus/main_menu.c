@@ -3915,7 +3915,7 @@ void UpdateClubhouse(void) {
 
         if (g_MenuPressedButtons & B_BUTTON) {
             PlaySound(SOUND_MENU_CANCEL, MENU_SOUND_CHANNEL, SOUND_FULL_SCALE);
-            if (g_MenuMemory.isTransmitShown == isDone) {
+            if (g_MenuMemory.isTransmitShown == TRUE) {
                 g_MenuScreen = MENU_SCREEN_MAIN;
             }
             else {
