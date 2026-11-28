@@ -1229,7 +1229,7 @@ void DrawRank(Gfx **displayListHead, s32 x, s32 y, s32 rank) {
             &gfx,
             LargeImageTexelsAt(
                 f_ResultsPlacesImage,
-                (suffix * PLACE_PART_IMAGE_SIZE) + (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
+                (suffix * PLACE_PART_IMAGE_SIZE) + PLACE_SUFFIX_PARTS_OFFSET
             ),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,
@@ -1349,7 +1349,7 @@ void DrawRank(Gfx **displayListHead, s32 x, s32 y, s32 rank) {
             &gfx,
             LargeImageTexelsAt(
                 f_ResultsPlacesImage,
-                (rank * PLACE_PART_IMAGE_SIZE) + (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
+                (rank * PLACE_PART_IMAGE_SIZE) + PLACE_SUFFIX_PARTS_OFFSET
             ),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,

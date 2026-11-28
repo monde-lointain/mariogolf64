@@ -37,7 +37,6 @@
 // placesImage holds the four places' numbers, then their suffixes. A suffix is
 // drawn this far right of its number, over its right edge.
 #define PLACE_SUFFIX_X 24
-#define PLACE_SUFFIX_PARTS_OFFSET (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
 
 // labelsImage holds four-bit labels of this size, one after another
 #define LABEL_WIDTH 80

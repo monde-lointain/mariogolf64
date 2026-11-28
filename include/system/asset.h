@@ -114,6 +114,8 @@
 #define PLACE_PART_IMAGE_SIZE (PLACE_PART_SIZE * PLACE_PART_SIZE)
 // The number icons before the suffixes
 #define PLACE_NUMBER_PART_COUNT 4
+// Where the suffixes start among the image's texels
+#define PLACE_SUFFIX_PARTS_OFFSET (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
 
 // Orange digits and signs in a column
 #define ASSET_LARGE_DIGITS 0x689

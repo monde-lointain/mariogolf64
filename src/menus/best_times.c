@@ -624,8 +624,7 @@ void DrawPlaceLabel(Gfx **displayListHead, s32 left, s32 top, s32 place) {
         gfx++,
         TextureAddress(LargeImageTexelsAt(
             f_PlaceLabels,
-            ((place - 1) * PLACE_PART_IMAGE_SIZE) +
-                (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
+            ((place - 1) * PLACE_PART_IMAGE_SIZE) + PLACE_SUFFIX_PARTS_OFFSET
         )),
         G_IM_FMT_CI,
         G_IM_SIZ_8b,
