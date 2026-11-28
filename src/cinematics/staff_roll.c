@@ -606,7 +606,12 @@ AnimationId GetSwingAnimation(u32 slotIndex, ClubIndex clubIndex, ShotMode shotM
             break;
     }
 
-    return animationId + (shotMode == SHOT_MODE_APPROACH);
+    // The approach swing follows the swing
+    if (shotMode == SHOT_MODE_APPROACH) {
+        animationId++;
+    }
+
+    return animationId;
 }
 
 void SetStanceAnimation(u32 slotIndex, ClubIndex clubIndex, ShotMode shotMode) {
