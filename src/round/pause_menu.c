@@ -1047,10 +1047,12 @@ void DrawPauseArrows(Gfx **displayListHead, s32 x, s32 y, s32 gap) {
 #define PAUSE_CURSOR_SWAY 8.0f
 // The cursor shows the tee frames instead of the glove for options with a value
 #define PAUSE_TEE_X 56
-// The tee leans the other way once the glove's sway passes this
+// The tee leans left once the glove has swayed this far left
 #define PAUSE_TEE_LEAN_SWAY 5
 // The tee frames follow the glove in the cursor image
 #define PAUSE_TEES_T TexelCoordinate(POINTING_HAND_SIZE)
+#define PAUSE_TEE_RIGHT_FRAME 0
+#define PAUSE_TEE_LEFT_FRAME 1
 
 // Loads or frees the pause menu as RequestPauseMenu asked, then draws the menu
 // while it is loaded
@@ -1264,7 +1266,13 @@ void DrawPauseMenu(Gfx **displayListHead) {
     gDPPipeSync(gfx++);
     gDPSetRenderMode(gfx++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
     gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-    teeFrame = sway >= PAUSE_TEE_LEAN_SWAY;
+    if (sway >= PAUSE_TEE_LEAN_SWAY) {
+        teeFrame = PAUSE_TEE_LEFT_FRAME;
+    }
+    else {
+        teeFrame = PAUSE_TEE_RIGHT_FRAME;
+    }
+
     LoadSmallPalette(&gfx, 0, ImagePalette(f_PauseCursorImage));
     gDPLoadTextureTile_4b(
         gfx++,

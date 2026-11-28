@@ -146,7 +146,7 @@
 // Green 1 to 6, then COURSE
 #define ASSET_COURSE_NUMBERS 0x70E
 
-// A pointing glove and two tees
+// A pointing glove, then a tee leaning right and one leaning left
 #define ASSET_POINTING_HAND 0x70F
 #define POINTING_HAND_SIZE 24
 #define POINTING_HAND_LOAD_HEIGHT 76
