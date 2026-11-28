@@ -1684,6 +1684,11 @@ typedef u32 DrawMode;
 #define WORK_AREA_VERTEX_OFFSET 0x6A920
 
 #define GFX_TASK_FLAGS (NU_SC_TASK_DP_WAIT | NU_SC_SWAPBUFFER)
+// Where the debug meters sit on the screen, and the frames past the first
+// that the performance meter's bars span
+#define PERFORMANCE_METER_Y 200
+#define PERFORMANCE_METER_EXTRA_FRAMES 2
+#define MEMORY_METER_Y 192
 
 // With the Expansion Pak, the vertex buffers of the frames, one for each draw
 // buffer, at a fixed place in its memory
@@ -3072,8 +3077,8 @@ s32 DrawGame(void) {
             NU_SC_TASK_DP_WAIT | NU_SC_NOSWAPBUFFER
         );
         DrawPerformanceMeter(
-            2,
-            200,
+            PERFORMANCE_METER_EXTRA_FRAMES,
+            PERFORMANCE_METER_Y,
             f_DrawStartTime,
             f_GfxTaskStartTime + (f_UpdateEndTime - f_UpdateStartTime),
             GFX_TASK_FLAGS,
@@ -3087,7 +3092,7 @@ s32 DrawGame(void) {
             NU_GFX_UCODE_F3DEX,
             NU_SC_TASK_DP_WAIT | NU_SC_NOSWAPBUFFER
         );
-        DrawMemoryMeter(192, GFX_TASK_FLAGS);
+        DrawMemoryMeter(MEMORY_METER_Y, GFX_TASK_FLAGS);
     }
 
     g_DrawBufferIndex ^= 1;
