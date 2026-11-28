@@ -104,8 +104,9 @@ enum SwingTrailEdge {
 #define SWING_TRAIL_FADING_ALPHA_STEP 16
 #define SWING_TRAIL_IMAGE_WIDTH 64
 #define SWING_TRAIL_IMAGE_HEIGHT 32
-// The S coordinate across the whole trail, in 10.5 fixed point
-#define SWING_TRAIL_TEXTURE_LENGTH 0x800
+// The S coordinate across the whole trail, the image's width in 10.5 fixed
+// point
+#define SWING_TRAIL_TEXTURE_LENGTH TexelCoordinate(SWING_TRAIL_IMAGE_WIDTH)
 
 #define SPARK_IMAGE_SIZE 32
 #define SPARK_DRAG 0.98f
@@ -745,7 +746,10 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
                 gfx++,
                 RibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
                 G_MWO_POINT_ST,
-                TextureCoordinateWord(textureStep * segment - 1, 0x400)
+                TextureCoordinateWord(
+                    textureStep * segment - 1,
+                    TexelCoordinate(SWING_TRAIL_IMAGE_HEIGHT)
+                )
             );
             gSPModifyVertex(
                 gfx++,
