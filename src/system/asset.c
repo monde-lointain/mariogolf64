@@ -20,6 +20,9 @@
 
 // Encoded assets are read through a buffer of this many bytes
 #define ASSET_CHUNK_SIZE 0x2000
+// An encoded asset's header word holds its method in its high byte and its
+// decoded size below it
+#define DECODED_SIZE_MASK 0xFFFFFF
 
 // Rounds a stack buffer up to the 16-byte alignment that ROM reads need
 #define AlignedReadBuffer(buffer) ((void *)((AddressNumber(buffer) + 0xF) & ~0xF))
@@ -181,9 +184,9 @@ s32 OpenEncodedAsset(AssetId assetId, EncodedAsset *asset) {
     asset->method = *(u8 *)header;
     ConvertFromBigEndian32(*header);
 #ifdef TARGET_PC
-    asset->decodedSize = *header & 0xFFFFFF;
+    asset->decodedSize = *header & DECODED_SIZE_MASK;
 #endif
-    return *header &= 0xFFFFFF;
+    return *header &= DECODED_SIZE_MASK;
 }
 
 // Decodes an asset that OpenEncodedAsset opened into buffer, which must have
