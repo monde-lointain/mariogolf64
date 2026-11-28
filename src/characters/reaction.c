@@ -58,8 +58,8 @@
 #define REACTION_END_DISTANCE 30720.0f
 #define REACTION_ZOOM_RATE 0.025f
 #define REACTION_EASE_RATE 0.1f
-// Kid's camera turns this far a frame, a sixty-fourth of a turn
-#define KID_TURN_STEP 0.049087387f
+// Kid's camera turns this far a frame, a 128th of a turn
+#define KID_TURN_STEP ((f32)FULL_TURN_RADIANS / 128)
 // Sherry's eagle effects run for this many frames from this one
 #define SHERRY_EFFECT_START_FRAME 15
 #define SHERRY_EFFECT_FRAME_COUNT 37
