@@ -1664,7 +1664,8 @@ s32 ComputeSaveChecksum(u8 *save) {
     s32 sum = 0;
     s32 offset;
 
-    for (offset = SAVE_CHECKSUM_OFFSET + 2; offset != CARTRIDGE_SAVE_SIZE; offset++) {
+    for (offset = SAVE_CHECKSUM_OFFSET + SAVE_HALFWORD_SIZE; offset != CARTRIDGE_SAVE_SIZE;
+        offset++) {
         sum += save[offset];
     }
 
