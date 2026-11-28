@@ -8,6 +8,7 @@
 #include <ultra64.h>
 
 #include "course/course.h"
+#include "course/course_space.h"
 #include "course/hole_setup.h"
 #include "debug/debug_text.h"
 #include "game/scene.h"
@@ -41,9 +42,6 @@
 #define BACK_NINE_END 18
 #define SKINS_DEBUG_COLUMN 17
 #define SKINS_DEBUG_ROW 5
-
-// Drives are compared at this scale, so those nearly as long tie
-#define DRIVE_COMPARISON_SCALE 7.119878e-05f
 
 s16 g_BetTallies[PLAYER_COUNT_MAX][BET_COUNT];
 RoundStats g_RoundStats;
@@ -217,7 +215,8 @@ void SettleLongestDrive(void) {
         f_ContestWinner = NO_CONTEST_WINNER;
         for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
             if (g_Players[playerIndex].driveDistance != UNCOUNTED_DISTANCE) {
-                distance = g_Players[playerIndex].driveDistance * DRIVE_COMPARISON_SCALE;
+                // In whole yards, so that drives nearly as long tie
+                distance = g_Players[playerIndex].driveDistance * YARDS_PER_UNIT;
                 if (longest < distance) {
                     f_ContestWinner = playerIndex;
                     longest = distance;
