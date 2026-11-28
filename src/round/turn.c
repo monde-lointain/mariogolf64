@@ -81,6 +81,9 @@
 #define TEST_CONTROLLER 0
 #define DEBUG_AIM_TILT_STEP 1.0f
 #define DEBUG_FRAMING_TURN_PER_STICK 0.002f
+// The radius of the spheres around the simulated ball and the shot's ball that
+// the debug framing camera keeps in view, in world units
+#define DEBUG_FRAMING_RADIUS 7.5f
 #define BALL_MOVE_SPEED_PER_STICK 2
 #define IMPACT_POINT_SOUND_PAN 230
 
@@ -5355,11 +5358,11 @@ void UpdateTurns(void) {
         center[AXIS_X] = g_TurnBallSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE;
         center[AXIS_Y] = g_TurnBallSimulation.position[AXIS_Y] * COURSE_TO_WORLD_SCALE;
         center[AXIS_Z] = g_TurnBallSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE;
-        AddFramedSphere(center, 7.5f);
+        AddFramedSphere(center, DEBUG_FRAMING_RADIUS);
         center[AXIS_X] = g_CurrentShot.ballPosition[AXIS_X] * COURSE_TO_WORLD_SCALE;
         center[AXIS_Y] = g_CurrentShot.ballPosition[AXIS_Y] * COURSE_TO_WORLD_SCALE;
         center[AXIS_Z] = g_CurrentShot.ballPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
-        AddFramedSphere(center, 7.5f);
+        AddFramedSphere(center, DEBUG_FRAMING_RADIUS);
         FrameSpheres(0);
         GetFramedView(g_Cameras[MAIN_CAMERA].view.eye, g_Cameras[MAIN_CAMERA].view.lookAt);
     }
