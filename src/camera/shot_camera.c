@@ -791,8 +791,7 @@ void StartFlightCamera(s32 earlierFlightCount) {
         }
     }
 
-    degrees = g_RoundHud.lieTilt * (DEGREES_PER_TURN * BINARY_ANGLE_TO_RADIANS) *
-        (1.0 / FULL_TURN_RADIANS);
+    degrees = BinaryAngleToRadians(g_RoundHud.lieTilt) * DEGREES_PER_TURN / FULL_TURN_RADIANS;
     if (degrees < DEGREES_PER_TURN - LEVEL_LIE_TILT_DEGREES && degrees > LEVEL_LIE_TILT_DEGREES) {
         f_IsBallGroundLevel = FALSE;
     }
