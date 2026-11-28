@@ -81,7 +81,6 @@ typedef s32 SwingTrailState;
 #define POWER_SHOT_SWING_TRAIL_SAMPLES 14
 #define NORMAL_SHOT_SWING_TRAIL_SAMPLES 14
 #define SWING_TRAIL_SAMPLES_MAX 56
-#define SWING_TRAIL_AXIS_COUNT 6
 // The path between the samples, two steps to a sample
 #define SWING_TRAIL_PATH_LENGTH (SWING_TRAIL_SAMPLES * 2)
 #define SWING_TRAIL_MATRIX_COUNT 64
@@ -589,7 +588,8 @@ void DrawShotEffectsHud(Gfx **displayListHead UNUSED) {
 // club through the swing's next frames, or with SWING_TRAIL_KIND_CLEAR stops it
 // at once. Any other kind lets the trail fade out quickly.
 void StartSwingTrail(SwingTrailKind kind) {
-    f32 samples[SWING_TRAIL_AXIS_COUNT][SWING_TRAIL_SAMPLES_MAX];
+    f32 outerSamples[AXIS_COUNT][SWING_TRAIL_SAMPLES_MAX];
+    f32 innerSamples[AXIS_COUNT][SWING_TRAIL_SAMPLES_MAX];
     Vec3 point;
     s32 i;
     f32 position;
@@ -613,13 +613,13 @@ void StartSwingTrail(SwingTrailKind kind) {
 
         for (i = 0; i != f_SwingTrailSampleCount; i++) {
             GetCharacterPointPosition(0, SWING_TRAIL_OUTER_POINT, point);
-            samples[0][i] = point[AXIS_X];
-            samples[1][i] = point[AXIS_Y];
-            samples[2][i] = point[AXIS_Z];
+            outerSamples[AXIS_X][i] = point[AXIS_X];
+            outerSamples[AXIS_Y][i] = point[AXIS_Y];
+            outerSamples[AXIS_Z][i] = point[AXIS_Z];
             GetCharacterPointPosition(0, SWING_TRAIL_INNER_POINT, point);
-            samples[3][i] = point[AXIS_X];
-            samples[4][i] = point[AXIS_Y];
-            samples[5][i] = point[AXIS_Z];
+            innerSamples[AXIS_X][i] = point[AXIS_X];
+            innerSamples[AXIS_Y][i] = point[AXIS_Y];
+            innerSamples[AXIS_Z][i] = point[AXIS_Z];
             AnimateCharacterInSameCopy(0);
         }
 
@@ -630,12 +630,12 @@ void StartSwingTrail(SwingTrailKind kind) {
         position = 0.0f;
         f_SwingTrailPathLength = (f_SwingTrailSampleCount * 2) - 4;
         for (i = 0; i != f_SwingTrailPathLength; i++) {
-            f_SwingTrailOuterPath[i][AXIS_X] = InterpolateHermite(samples[0], position);
-            f_SwingTrailOuterPath[i][AXIS_Y] = InterpolateHermite(samples[1], position);
-            f_SwingTrailOuterPath[i][AXIS_Z] = InterpolateHermite(samples[2], position);
-            f_SwingTrailInnerPath[i][AXIS_X] = InterpolateHermite(samples[3], position);
-            f_SwingTrailInnerPath[i][AXIS_Y] = InterpolateHermite(samples[4], position);
-            f_SwingTrailInnerPath[i][AXIS_Z] = InterpolateHermite(samples[5], position);
+            f_SwingTrailOuterPath[i][AXIS_X] = InterpolateHermite(outerSamples[AXIS_X], position);
+            f_SwingTrailOuterPath[i][AXIS_Y] = InterpolateHermite(outerSamples[AXIS_Y], position);
+            f_SwingTrailOuterPath[i][AXIS_Z] = InterpolateHermite(outerSamples[AXIS_Z], position);
+            f_SwingTrailInnerPath[i][AXIS_X] = InterpolateHermite(innerSamples[AXIS_X], position);
+            f_SwingTrailInnerPath[i][AXIS_Y] = InterpolateHermite(innerSamples[AXIS_Y], position);
+            f_SwingTrailInnerPath[i][AXIS_Z] = InterpolateHermite(innerSamples[AXIS_Z], position);
             position += 0.5f;
         }
 
