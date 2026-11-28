@@ -5837,6 +5837,8 @@ void DrawOpeningLogo(Gfx **displayListHead, Boolean isDrawn) {
         }
     }
 
+    // The block tests isDrawn twice more, before loading the shine's texture
+    // and before drawing it. The tests always pass, but the game makes them.
     if (f_LogoState == LOGO_SHINING && isDrawn == TRUE) {
         gDPPipeSync(gfx++);
         gDPSetDepthSource(gfx++, G_ZS_PRIM);
