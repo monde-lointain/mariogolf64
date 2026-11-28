@@ -349,8 +349,8 @@ enum LiePriority {
 #define SHORT_REACTION_FRAMES 15
 // How long a reaction lasts in sudden death
 #define SUDDEN_DEATH_REACTION_FRAMES 160
-// The frames at which PLAYER_STATE_SHOWING_OUT_PLAYER calls
-// ShowFlipMessage(-1), and ends
+// The frames at which PLAYER_STATE_SHOWING_OUT_PLAYER flips its message
+// out, and ends
 #define OUT_PLAYER_FLIP_FRAME 80
 #define OUT_PLAYER_SHOWN_FRAMES 90
 // A putt's power, scaled to a short putt's by about how many times a short
@@ -5298,7 +5298,7 @@ void UpdateTurns(void) {
                 f_ShouldUpdateReaction = TRUE;
                 areCallsAllowed = FALSE;
                 if (f_StateFrameCounts[playerIndex] == OUT_PLAYER_FLIP_FRAME) {
-                    ShowFlipMessage(-1);
+                    ShowFlipMessage(FLIP_MESSAGE_LEAVE);
                 }
 
                 if (f_StateFrameCounts[playerIndex] == OUT_PLAYER_SHOWN_FRAMES) {

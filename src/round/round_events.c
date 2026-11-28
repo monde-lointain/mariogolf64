@@ -154,9 +154,6 @@ typedef struct LakituVelocity {
     f32 y;
 } LakituVelocity;
 
-// ShowFlipMessage's arguments, besides a message to flip in
-#define FLIP_MESSAGE_RESET (-2)
-#define FLIP_MESSAGE_LEAVE (-1)
 #define FLIP_MESSAGE_FRAME_NONE (-1)
 // ShowFlipMessage sets f_IsFlipMessageLeaving before it is read
 #define INITIAL_IS_FLIP_MESSAGE_LEAVING (-1)

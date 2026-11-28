@@ -1539,7 +1539,7 @@ DIM_BACKDROP:
                                 f_PlayStateFrameCount > AUTO_ADVANCE_RESULTS_FRAMES)) {
                             SetMenuBackdrop(MENU_BACKDROP_STILL);
                             g_PauseScreen = PAUSE_SCREEN_SCORECARD;
-                            ShowFlipMessage(-2);
+                            ShowFlipMessage(FLIP_MESSAGE_RESET);
                             f_HoleEndStep = HOLE_END_STEP_SCORECARD;
                             g_RoundHud.unusedHoleEndValue = 0;
                             FreeResultCharacters();

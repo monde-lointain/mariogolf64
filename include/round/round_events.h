@@ -96,6 +96,10 @@ enum Banner {
 
 typedef s32 Banner;
 
+// ShowFlipMessage's arguments, besides a message to flip in
+#define FLIP_MESSAGE_RESET (-2)
+#define FLIP_MESSAGE_LEAVE (-1)
+
 #define NO_CONTACT_EFFECT_AGE (-1)
 extern s32 g_ContactEffectAge;
 
