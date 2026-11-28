@@ -2031,13 +2031,13 @@ void UpdateSavedGames(void) {
     }
 }
 
-// Returns -1 when the chosen saved game slot holds no game, and 0 otherwise
-Boolean IsChosenGameEmpty(void) {
+// Returns OUTCOME_FAILED when the chosen saved game slot holds no game
+Outcome CheckChosenGame(void) {
     SaveData *save = GetSaveData();
     MenuMemory *memory = GetMenuMemory();
     SavedGame *game = &save->savedGames[memory->savedGameIndex];
 
-    return -(game->isValid == FALSE);
+    return game->isValid ? OUTCOME_OK : OUTCOME_FAILED;
 }
 
 // Copies the chosen slot's game from the save's mode tables into the
@@ -2560,7 +2560,7 @@ void DrawSavedGames(Gfx **displayListHead) {
         gDPPipeSync(gfx++);
     }
 
-    if (!IsChosenGameEmpty()) {
+    if (CheckChosenGame() == OUTCOME_OK) {
         if (!f_IsGameChosen) {
             gameIndex = memory->savedGameIndex;
             if (gameIndex < 0) {

@@ -99,7 +99,7 @@
 #define BLEND_DISTANCE_SCALE 512.0f
 #define BLENDED_POINT_SHADE 0xFF
 
-// HasDeadTriangleNearPoint rejects cell triangles whose cross product is below
+// CheckTrianglesNearPoint rejects cell triangles whose cross product is below
 // this
 #define CELL_CROSS_PRODUCT_MIN 16
 
@@ -932,7 +932,7 @@ void UpdateCellEditor(void) {
     g_MapCamera.view.eye[AXIS_Z] = (corner->v.ob[AXIS_Z] + oppositeCorner->v.ob[AXIS_Z]) / 2;
 }
 
-Boolean HasDeadTriangleNearPoint(s32 column, s32 row);
+Outcome CheckTrianglesNearPoint(s32 column, s32 row);
 
 // SCENE_POINT_EDITOR's ground point editor. The control pad moves the cursor
 // over the ground points, and the C-buttons move the point and its texture
@@ -987,7 +987,7 @@ void UpdateGroundPointEditor(void) {
             points[0].ob[AXIS_Z] -= POINT_MOVE_STEP;
             points[0].tc[TEXTURE_AXIS_T] -= POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[0]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[1]);
             }
@@ -1000,7 +1000,7 @@ void UpdateGroundPointEditor(void) {
             points[1].ob[AXIS_Z] += POINT_MOVE_STEP;
             points[1].tc[TEXTURE_AXIS_T] += POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[1]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[2]);
             }
@@ -1013,7 +1013,7 @@ void UpdateGroundPointEditor(void) {
             points[2].ob[AXIS_X] -= POINT_MOVE_STEP;
             points[2].tc[TEXTURE_AXIS_S] -= POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[2]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[3]);
             }
@@ -1026,7 +1026,7 @@ void UpdateGroundPointEditor(void) {
             points[3].ob[AXIS_X] += POINT_MOVE_STEP;
             points[3].tc[TEXTURE_AXIS_S] += POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[3]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[4]);
             }
@@ -1039,7 +1039,7 @@ void UpdateGroundPointEditor(void) {
             points[1] = points[0];
             points[0].tc[TEXTURE_AXIS_T] -= POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[0]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[1]);
             }
@@ -1051,7 +1051,7 @@ void UpdateGroundPointEditor(void) {
             points[2] = points[1];
             points[1].tc[TEXTURE_AXIS_T] += POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[1]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[2]);
             }
@@ -1063,7 +1063,7 @@ void UpdateGroundPointEditor(void) {
             points[3] = points[2];
             points[2].tc[TEXTURE_AXIS_S] -= POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[2]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[3]);
             }
@@ -1075,7 +1075,7 @@ void UpdateGroundPointEditor(void) {
             points[4] = points[3];
             points[3].tc[TEXTURE_AXIS_S] += POINT_TEXTURE_STEP;
             SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[3]);
-            if (HasDeadTriangleNearPoint(f_PointCursorColumn, f_PointCursorRow)) {
+            if (CheckTrianglesNearPoint(f_PointCursorColumn, f_PointCursorRow) != OUTCOME_OK) {
                 madeDeadTriangle = TRUE;
                 SetGroundPoint(f_PointCursorColumn, f_PointCursorRow, &points[4]);
             }
@@ -3270,10 +3270,10 @@ void ChooseMirroredCells(void) {
     }
 }
 
-// Returns -1 if either triangle of any of the four ground cells around a
-// ground point has a cross product below MIN_CELL_CROSS_PRODUCT, so is
-// too thin or turned over, or 0 if none does
-Boolean HasDeadTriangleNearPoint(s32 column, s32 row) {
+// Returns OUTCOME_FAILED if either triangle of any of the four ground cells
+// around a ground point has a cross product below CELL_CROSS_PRODUCT_MIN, so
+// is too thin or turned over
+Outcome CheckTrianglesNearPoint(s32 column, s32 row) {
     Vtx *corners[4];
     s32 rowOffset;
     s32 columnOffset;
@@ -3301,13 +3301,13 @@ Boolean HasDeadTriangleNearPoint(s32 column, s32 row) {
                     corners[2]->v.ob[AXIS_X],
                     corners[2]->v.ob[AXIS_Z]
                 ) < CELL_CROSS_PRODUCT_MIN) {
-                return -TRUE;
+                return OUTCOME_FAILED;
             }
 
             columnOffset++;
         }
     }
-    return 0;
+    return OUTCOME_OK;
 }
 
 // Runs SCENE_HOLE_FILES's menu, which loads a hole with BuildHole or saves the
