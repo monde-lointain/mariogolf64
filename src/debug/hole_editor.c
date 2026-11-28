@@ -2977,8 +2977,8 @@ void InterpolateRowPoints(Vtx *vertices, s32 column, s32 row, s32 weight) {
 // point's y follows its distance from the middle of the green, with
 // noise; bunker and rough points move further, more so far inside them.
 // The tile midpoints are then put back on the lines between their
-// neighbors, and trees go in the rough TREE_MIN_DISTANCE to
-// TREE_MAX_DISTANCE code cells from its edge. Nothing calls it.
+// neighbors, and trees go in the rough TREE_DISTANCE_MIN to
+// TREE_DISTANCE_MAX code cells from its edge. Nothing calls it.
 void ShapeGroundFromCodes(void) {
     Vtx *segmentPoints[SEGMENT_POINT_COUNT];
     s32 treePositions[BILLBOARD_COUNT][PLANE_AXIS_COUNT];
