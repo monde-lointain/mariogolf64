@@ -279,6 +279,19 @@ enum ScoreShape {
 #define SWING_AMPLITUDE_COUNT 10
 #define EARLY_COURSE_SWING_REVERSAL 13
 
+// The holes that contestant index has played ahead of the player: its
+// profile's holeOffset, and one more if it is up to lastAheadIndex or
+// lastAheadIndex is negative
+static inline s32 GetHolesAhead(s32 index, s32 lastAheadIndex) {
+    s32 holesAhead = f_ContestantProfiles[index - 1].holeOffset;
+
+    if (lastAheadIndex < 0 || index <= lastAheadIndex) {
+        holesAhead++;
+    }
+
+    return holesAhead;
+}
+
 // Makes up the scores of contestants firstIndex to endIndex - 1 after the
 // player's holeCount holes; those up to lastAheadIndex, or all of them if it
 // is negative, are a hole further on. playerScore goes unused.
@@ -312,9 +325,7 @@ NO_RESULT SimulateScores(
             }
         }
 
-        holesPlayed = holeCount +
-            (f_ContestantProfiles[index - 1].holeOffset +
-                ((lastAheadIndex < 0) | (lastAheadIndex >= index)));
+        holesPlayed = holeCount + GetHolesAhead(index, lastAheadIndex);
         if (holesPlayed > COURSE_HOLE_COUNT) {
             holesPlayed = COURSE_HOLE_COUNT;
         }
