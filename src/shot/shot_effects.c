@@ -90,8 +90,12 @@ enum SwingTrailEdge {
 #define POWER_SHOT_SWING_TRAIL_SAMPLES 14
 #define NORMAL_SHOT_SWING_TRAIL_SAMPLES 14
 #define SWING_TRAIL_SAMPLES_MAX 56
-// The path between the samples, two steps to a sample
-#define SWING_TRAIL_PATH_LENGTH (SWING_TRAIL_SAMPLES * 2)
+// The path between the samples, SWING_TRAIL_STEPS_PER_SAMPLE steps to a
+// sample. InterpolateHermite reads a step's sample and the two after it, so the
+// path leaves out the last two samples' steps.
+#define SWING_TRAIL_STEPS_PER_SAMPLE 2
+#define SWING_TRAIL_PATH_LENGTH (SWING_TRAIL_SAMPLES * SWING_TRAIL_STEPS_PER_SAMPLE)
+#define SWING_TRAIL_UNREACHED_STEPS (2 * SWING_TRAIL_STEPS_PER_SAMPLE)
 #define SWING_TRAIL_MATRIX_COUNT 64
 #define SWING_TRAIL_SEGMENTS 15
 #define SWING_TRAIL_FULL_ALPHA OPAQUE_ALPHA
@@ -645,7 +649,8 @@ void StartSwingTrail(SwingTrailKind kind) {
         AnimateCharacterInSameCopy(0);
         SetAnimationSpeed(0, 1.0f);
         position = 0.0f;
-        f_SwingTrailPathLength = (f_SwingTrailSampleCount * 2) - 4;
+        f_SwingTrailPathLength =
+            (f_SwingTrailSampleCount * SWING_TRAIL_STEPS_PER_SAMPLE) - SWING_TRAIL_UNREACHED_STEPS;
         for (i = 0; i != f_SwingTrailPathLength; i++) {
             f_SwingTrailOuterPath[i][AXIS_X] = InterpolateHermite(outerSamples[AXIS_X], position);
             f_SwingTrailOuterPath[i][AXIS_Y] = InterpolateHermite(outerSamples[AXIS_Y], position);
@@ -653,7 +658,7 @@ void StartSwingTrail(SwingTrailKind kind) {
             f_SwingTrailInnerPath[i][AXIS_X] = InterpolateHermite(innerSamples[AXIS_X], position);
             f_SwingTrailInnerPath[i][AXIS_Y] = InterpolateHermite(innerSamples[AXIS_Y], position);
             f_SwingTrailInnerPath[i][AXIS_Z] = InterpolateHermite(innerSamples[AXIS_Z], position);
-            position += 0.5f;
+            position += 1.0f / SWING_TRAIL_STEPS_PER_SAMPLE;
         }
 
         for (i = 0; i != SWING_TRAIL_MATRIX_COUNT; i++) {
