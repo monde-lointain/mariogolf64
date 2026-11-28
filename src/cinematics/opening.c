@@ -560,7 +560,8 @@ static Boolean f_ShouldResetProjectedLogoBallRoll = TRUE;
 static s32 f_ProjectedLogoBallFrame = 0;
 static s32 f_ImpactLinesFrame = 0;
 static s32 f_LakituTrailAlpha = LAKITU_TRAIL_START_ALPHA;
-static Vtx f_LakituTrailVertices[2] = {
+// Each segment of Lakitu's trail, a ribbon, loads a vertex for each edge
+static Vtx f_LakituTrailVertices[RIBBON_EDGE_COUNT] = {
     {{{-10, 0, 0}, 0, {0, 0}, {0xFF, 0x7F, 0x00, 0xFF}}},
     {{{10, 0, 0}, 0, {3072, 0}, {0xFF, 0xFF, 0xBF, 0xFF}}},
 };
@@ -4762,10 +4763,11 @@ void LoadLakitu(void) {
 // Texture coordinates, in 10.5, of the trail's right edge and of a segment
 #define LAKITU_TRAIL_RIGHT_S (TexelCoordinate(STREAK_IMAGE_WIDTH) - 1)
 #define LakituTrailT(segment) TexelCoordinate((segment) * LAKITU_TRAIL_ROWS_PER_SEGMENT)
-// First vertex buffer slot of a segment in the second batch
-#define LakituTrailSecondBatchSlot(segment) \
-    (((LAKITU_TRAIL_BATCH_SEGMENT_COUNT - 2) * 2) - \
-        (((segment) - LAKITU_TRAIL_BATCH_SEGMENT_COUNT) * 2))
+// The vertex buffer slot of a segment's edge in the second batch, which fills
+// the pairs of slots back from the first batch's next to last pair
+#define LakituTrailSecondBatchSlot(segment, edge) \
+    (RibbonSlot(LAKITU_TRAIL_BATCH_SEGMENT_COUNT - 2, edge) - \
+        (((segment) - LAKITU_TRAIL_BATCH_SEGMENT_COUNT) * RIBBON_EDGE_COUNT))
 #define LAKITU_TRAIL_FADE_STEP 4
 
 // Draws Lakitu while he flies, with a fading trail of the places he has been.
@@ -4893,11 +4895,21 @@ void DrawLakitu(Gfx **displayListHead) {
                 PhysicalAddress(&f_LakituTrailMatrices[segmentIndex]),
                 G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW
             );
-            gSPVertex(gfx++, f_LakituTrailVertices, 2, drawnIndex * 2);
-            gSPModifyVertex(gfx++, drawnIndex * 2, G_MWO_POINT_ST, LakituTrailT(drawnIndex));
+            gSPVertex(
+                gfx++,
+                f_LakituTrailVertices,
+                ARRAY_COUNT(f_LakituTrailVertices),
+                RibbonSlot(drawnIndex, RIBBON_LEFT_EDGE)
+            );
             gSPModifyVertex(
                 gfx++,
-                (drawnIndex * 2) + 1,
+                RibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
+                G_MWO_POINT_ST,
+                LakituTrailT(drawnIndex)
+            );
+            gSPModifyVertex(
+                gfx++,
+                RibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(LAKITU_TRAIL_RIGHT_S, LakituTrailT(drawnIndex))
             );
@@ -4910,13 +4922,13 @@ void DrawLakitu(Gfx **displayListHead) {
         for (drawnIndex = 0; drawnIndex != LAKITU_TRAIL_BATCH_SEGMENT_COUNT - 1; drawnIndex++) {
             gSP2Triangles(
                 gfx++,
-                (drawnIndex * 2) + 1,
-                drawnIndex * 2,
-                (drawnIndex * 2) + 2,
+                RibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
+                RibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
                 0,
-                (drawnIndex * 2) + 1,
-                (drawnIndex * 2) + 2,
-                (drawnIndex * 2) + 3,
+                RibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
+                NextRibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
                 0
             );
         }
@@ -4932,16 +4944,21 @@ void DrawLakitu(Gfx **displayListHead) {
                 PhysicalAddress(&f_LakituTrailMatrices[segmentIndex]),
                 G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW
             );
-            gSPVertex(gfx++, f_LakituTrailVertices, 2, LakituTrailSecondBatchSlot(drawnIndex));
+            gSPVertex(
+                gfx++,
+                f_LakituTrailVertices,
+                ARRAY_COUNT(f_LakituTrailVertices),
+                LakituTrailSecondBatchSlot(drawnIndex, RIBBON_LEFT_EDGE)
+            );
             gSPModifyVertex(
                 gfx++,
-                LakituTrailSecondBatchSlot(drawnIndex),
+                LakituTrailSecondBatchSlot(drawnIndex, RIBBON_LEFT_EDGE),
                 G_MWO_POINT_ST,
                 LakituTrailT(drawnIndex)
             );
             gSPModifyVertex(
                 gfx++,
-                LakituTrailSecondBatchSlot(drawnIndex) + 1,
+                LakituTrailSecondBatchSlot(drawnIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(LAKITU_TRAIL_RIGHT_S, LakituTrailT(drawnIndex))
             );
@@ -4954,13 +4971,13 @@ void DrawLakitu(Gfx **displayListHead) {
         for (drawnIndex = 0; drawnIndex != LAKITU_TRAIL_BATCH_SEGMENT_COUNT - 1; drawnIndex++) {
             gSP2Triangles(
                 gfx++,
-                (drawnIndex * 2) + 1,
-                drawnIndex * 2,
-                (drawnIndex * 2) + 2,
+                RibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
+                RibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
                 0,
-                (drawnIndex * 2) + 1,
-                (drawnIndex * 2) + 2,
-                (drawnIndex * 2) + 3,
+                RibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
+                NextRibbonSlot(drawnIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(drawnIndex, RIBBON_RIGHT_EDGE),
                 0
             );
         }
