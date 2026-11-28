@@ -60,7 +60,7 @@ typedef u8 HoleCreatureKind;
 #define CHEEP_CHEEP_SPEED_MIN 0x600
 #define CHEEP_CHEEP_SPEED_RANGE 0x600
 #define CHEEP_CHEEP_PITCH_EASING 0.7f
-// Below the ball, over which a Cheep Cheep fades out
+// Below the ball, the depth over which a Cheep Cheep's alpha would fall by 0xFF
 #define CHEEP_CHEEP_FADE_DEPTH 46080
 // Above the cup
 #define MONKEY_DROP_HEIGHT 0x9600
@@ -412,6 +412,11 @@ void DrawHoleCreatures(Gfx **displayListHead) {
                 gDPSetPrimColor(gfx++, 0, 0, 0xFF, 0xFF, 0xFF, OPAQUE_ALPHA);
             }
             else {
+                // Below the ball the difference is negative, and the color
+                // keeps only the alpha's low 8 bits. So the alpha is 0 at the
+                // ball's height but 0xFF just below it, and falls with depth to
+                // 0x56 at CHEEP_CHEEP_DEPTH, where a Cheep Cheep starts and
+                // below which it is removed.
                 s32 alpha = (g_TurnBallSimulation.position[AXIS_Y] - creature->position[AXIS_Y]) *
                     0xFF / CHEEP_CHEEP_FADE_DEPTH;
 
