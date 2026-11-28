@@ -5424,7 +5424,7 @@ void CaptureFrameCorner(s32 captureIndex) {
     WriteHostFile(g_PrintBuffer, SCREEN_CAPTURE_SIZE);
 }
 
-// Draws a pole, red at the foot and blue at the top, at the map camera's
+// Draws a pole, blue at the foot and red at the top, at the map camera's
 // look-at point
 void DrawTargetPole(CameraMatrices *matrices UNUSED, Gfx **displayListHead) {
     Gfx *gfx = *displayListHead;
