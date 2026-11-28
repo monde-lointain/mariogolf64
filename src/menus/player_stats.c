@@ -907,7 +907,7 @@ void DrawBetSettings(
             f_BetSetColumnXs[g_BetSet - 1][i] + slide + BET_AMOUNT_OFFSET_X,
             BET_AMOUNT_Y,
             stakeAmount,
-            0
+            MENU_NUMBER_PLAIN
         );
     }
 
