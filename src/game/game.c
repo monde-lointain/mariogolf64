@@ -1702,7 +1702,7 @@ s32 DrawGame(void) {
     DrawMode drawMode;
     s32 cameraIndex;
     s32 slotIndex;
-    s32 commandCount;
+    u32 commandCount;
     f32 nearZ;
     f32 farClip;
     f32 billboardRise;
@@ -3000,7 +3000,7 @@ s32 DrawGame(void) {
     gDPFullSync(g_DisplayListHead++);
     gSPEndDisplayList(g_DisplayListHead++);
     commandCount = g_DisplayListHead - f_DisplayLists[g_DrawBufferIndex];
-    if ((u32)commandCount >= DISPLAY_LIST_LENGTH) {
+    if (commandCount >= DISPLAY_LIST_LENGTH) {
         ReportFailedAssertion("EX", "c:/usgolf64/stage00.c", 2636);
     }
 
