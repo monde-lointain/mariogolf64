@@ -1954,6 +1954,7 @@ void DrawBlinkingSideArrows(
         *blinkTimer = 0;
     }
 
+    // From the image's start, past its header and palette
     frameOffset = (*blinkFrame * GREEN_ARROW_FRAME_SIZE) + PALETTED_TEXELS_OFFSET;
     gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
     gDPLoadTLUT_pal16(gfx++, 0, TextureAddress(ImagePalette(image)));
@@ -1961,7 +1962,7 @@ void DrawBlinkingSideArrows(
         imageOffset = (SIDE_ARROW_FIRST_IMAGE + arrowIndex) * GREEN_ARROW_IMAGE_SIZE;
         gDPLoadTextureTile_4b(
             gfx++,
-            TextureAddress(AddressPast(image, imageOffset + frameOffset)),
+            TextureAddress(ImageAt(image, imageOffset + frameOffset)),
             G_IM_FMT_CI,
             GREEN_ARROW_SIZE,
             GREEN_ARROW_SIZE,
