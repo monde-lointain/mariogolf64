@@ -7617,14 +7617,14 @@ void DrawCourseSelect(Gfx **displayListHead) {
         switch (g_BetPagesWallSlide) {
             case STATS_SLIDE_OUT_RIGHT:
             case STATS_SLIDE_OUT_LEFT:
-                if (SlideBrickWall(&gfx, STATS_SLIDE_OUT_RIGHT) == 0) {
+                if (SlideBrickWall(&gfx, STATS_SLIDE_OUT_RIGHT) == BRICK_WALL_LINED_UP) {
                     g_BetPagesPhase = BET_PHASE_CHOOSING;
                 }
 
                 break;
 
             case STATS_SLIDE_IN_FROM_RIGHT:
-                if (SlideBrickWall(&gfx, STATS_SLIDE_IN_FROM_RIGHT) == 0) {
+                if (SlideBrickWall(&gfx, STATS_SLIDE_IN_FROM_RIGHT) == BRICK_WALL_LINED_UP) {
                     g_BetPagesPhase = MENU_PHASE_START;
                     g_BetPagesWallSlide = STATS_SLIDE_CURRENT;
                     StartLoadingChosenHole();
@@ -7633,7 +7633,7 @@ void DrawCourseSelect(Gfx **displayListHead) {
                 break;
 
             case STATS_SLIDE_IN_FROM_LEFT:
-                if (SlideBrickWall(&gfx, STATS_SLIDE_IN_FROM_LEFT) == 0) {
+                if (SlideBrickWall(&gfx, STATS_SLIDE_IN_FROM_LEFT) == BRICK_WALL_LINED_UP) {
                     g_BetPagesPhase = MENU_PHASE_START;
                     g_BetPagesWallSlide = STATS_SLIDE_CURRENT;
                     StartLoadingChosenHole();

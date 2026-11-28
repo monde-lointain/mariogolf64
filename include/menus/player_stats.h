@@ -91,7 +91,17 @@ void DrawHandicaps(
     UBoolean8 isVerticalSlideReversed,
     UBoolean8 canShowPrompt
 );
-s32 SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide);
+
+// What SlideBrickWall finds of the brick wall's rows
+enum BrickWallProgress {
+    BRICK_WALL_UNMOVED = -1, // For a slide that doesn't move them
+    BRICK_WALL_LINED_UP,
+    BRICK_WALL_SLIDING
+};
+
+typedef s32 BrickWallProgress;
+
+BrickWallProgress SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide);
 void LoadBestShotsCourseIcons(ImageAsset **buffers);
 void LoadScoreLabelBuffer(void *buffer, ScoreLabelBuffer bufferKind);
 void UpdateBestShots(void);

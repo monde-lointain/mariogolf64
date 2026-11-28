@@ -1829,9 +1829,9 @@ static inline Boolean IsMovingSlide(UStatsSlide8 slide) {
 }
 
 // Starts the brick wall's rows on slide once the last slide has ended, then
-// draws them. Returns whether the rows have yet to line up, or -1 without
-// drawing them for a slide that doesn't move them.
-s32 SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide) {
+// draws them. Returns whether the rows have lined up, or BRICK_WALL_UNMOVED
+// without drawing them for a slide that doesn't move them.
+BrickWallProgress SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide) {
     Gfx *gfx = *displayListHead;
     s32 index;
     s32 row;
@@ -1839,7 +1839,7 @@ s32 SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide) {
     s32 firstRowOffset;
 
     if (!IsMovingSlide(slide)) {
-        return -1;
+        return BRICK_WALL_UNMOVED;
     }
 
     offset = f_BrickSlideStartOffsets[slide - 1][0];
@@ -1890,7 +1890,11 @@ s32 SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide) {
         }
     }
 
-    return index != STATS_SLIDE_ROW_COUNT;
+    if (index != STATS_SLIDE_ROW_COUNT) {
+        return BRICK_WALL_SLIDING;
+    }
+
+    return BRICK_WALL_LINED_UP;
 }
 
 // Moves each brick wall row whose delay has run out a step along slide, and
