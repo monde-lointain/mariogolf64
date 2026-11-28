@@ -74,10 +74,11 @@
 #define MINI_GOLF_SHRINK_X 4
 #define MINI_GOLF_SHRINK_Y 4
 #define MINI_GOLF_SHRINK_Z 8
-// How much ShrinkMiniGolfHole raises the top corners of shaded triangles, and
-// lowers the others
-#define MINI_GOLF_SHADED_RAISE 30.0f
-#define MINI_GOLF_SHADED_DROP 6.0f
+// How much ShrinkMiniGolfHole lowers the bottom corners of shaded triangles,
+// and raises the others. Course y grows downward, so the drop is added and the
+// rise subtracted.
+#define MINI_GOLF_SHADED_DROP 30.0f
+#define MINI_GOLF_SHADED_RISE 6.0f
 
 // The loader thread waits this many frames after the ground was last drawn
 // before loading
@@ -354,10 +355,11 @@ void LoadHole(void) {
     ShrinkMiniGolfHolePoints();
 }
 
-// Whether ShrinkMiniGolfHole raises a shaded triangle's vertex, rather than
-// drops it. An odd triangle's last two vertices are raised, and an even
-// triangle's last one.
-#define IsRaisedShadedVertex(index, vertexIndex) \
+// Whether ShrinkMiniGolfHole lowers a shaded triangle's vertex, rather than
+// raises it. An odd triangle's last two vertices are lowered, and an even
+// triangle's last one: a wall's bottom corners, as the hole editor lays out its
+// pairs of triangles.
+#define IsLoweredShadedVertex(index, vertexIndex) \
     ((((index) & 1) && (((vertexIndex) == 1) || ((vertexIndex) == 2))) || \
         (!((index) & 1) && ((vertexIndex) == 2)))
 
@@ -403,11 +405,11 @@ void ShrinkMiniGolfHole(void) {
                 vertex[vertexIndex].v.ob[AXIS_Y] *= g_MiniGolfScale[AXIS_Y];
                 vertex[vertexIndex].v.ob[AXIS_Z] *= g_MiniGolfScale[AXIS_Z];
                 if (g_WorkArea.hole.triangles[index].kind == HOLE_TRIANGLE_KIND_SHADED) {
-                    if (IsRaisedShadedVertex(index, vertexIndex)) {
-                        vertex[vertexIndex].v.ob[AXIS_Y] += MINI_GOLF_SHADED_RAISE;
+                    if (IsLoweredShadedVertex(index, vertexIndex)) {
+                        vertex[vertexIndex].v.ob[AXIS_Y] += MINI_GOLF_SHADED_DROP;
                     }
                     else {
-                        vertex[vertexIndex].v.ob[AXIS_Y] -= MINI_GOLF_SHADED_DROP;
+                        vertex[vertexIndex].v.ob[AXIS_Y] -= MINI_GOLF_SHADED_RISE;
                     }
                 }
             }
