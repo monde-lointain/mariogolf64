@@ -98,6 +98,9 @@ enum TextIcon {
 #define TYPING_SOUND_VOLUME 64
 // Codes shown between sounds
 #define TYPING_SOUND_INTERVAL 3
+// A shown count past the longest message's length, so that a slot shows the
+// whole of its message
+#define REVEALED_SHOWN_COUNT 0xFF
 #define ICON_TEXEL_COUNT (ICON_WIDTH * ICON_WIDTH)
 // Given as the icon of a code that has none
 #define NO_ICON (-1)
@@ -474,7 +477,7 @@ void DrawTextSlots(Gfx **displayListHead) {
 
 // Shows the whole of a slot's message at once
 void RevealTextSlot(s32 slot) {
-    f_TextSlots[slot].shownCount = 0xFF;
+    f_TextSlots[slot].shownCount = REVEALED_SHOWN_COUNT;
 }
 
 Boolean IsTextSlotRevealed(s32 slot) {
