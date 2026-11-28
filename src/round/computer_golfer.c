@@ -70,7 +70,7 @@ typedef s32 ShotOffsetIndex;
 // The evaluation of a lost ball, and the one that the best starts at
 #define LOST_BALL_EVALUATION 0x10000000
 #define SORT_DESCENDING 1
-// How far below the paths the ground test starts
+// How far above the ball, or the target, the ground tests' lines start
 #define PATH_GROUND_CLEARANCE 0x600
 // FindGreenEdgeOnLine's results
 #define GREEN_EDGE_FOUND 1
@@ -430,9 +430,10 @@ Boolean IsStrokeLimitReached(void) {
 #define SIDE_SLOPE_LIMIT 512
 
 // Returns how the ground slopes across the line from the ball to the cup: the
-// count of points along the line where the ground is lower toward (-z, x) of
-// the line than the other way, less the count where it is higher, times
-// SIDE_SLOPE_STEP. It returns 0 for a cup within SIDE_SLOPE_DISTANCE_MIN.
+// count of points along the line where the ground is higher toward (-z, x) of
+// the line than the other way, less the count where it is lower, times
+// SIDE_SLOPE_STEP. Course y grows downward, so the higher side's y is the
+// lesser. It returns 0 for a cup within SIDE_SLOPE_DISTANCE_MIN.
 s32 GetSideSlope(void) {
     f32 direction[AXIS_COUNT];
     f32 distance;
@@ -999,13 +1000,13 @@ s32 GetBallCupDistance(void) {
 #define WIND_FOLLOW_FRACTION 0.01f
 #define WIND_DISTANCE_RATIO_MIN 0.8f
 #define WIND_DISTANCE_RATIO_MAX 1.2f
-// The distance that each unit of the ball's height above the cup adds
+// The distance that each unit of the cup's height above the ball adds
 #define HEIGHT_DISTANCE_FRACTION 0.1f
 
 // Returns the distance to plan a shot to the cup for: the flat distance,
 // shortened by a following wind and lengthened by a head wind from
-// WIND_ALLOWANCE_DISTANCE_MIN out, plus a part of the ball's height above the
-// cup.
+// WIND_ALLOWANCE_DISTANCE_MIN out, plus a part of the cup's height above the
+// ball.
 s32 PlanCupDistance(ShotMode shotMode UNUSED) {
     s32 distance;
     f32 cupX;
@@ -1762,7 +1763,7 @@ static inline Boolean IsDirectionExcludedToward(s32 x, s32 z) {
 // lands as well as the cup, has no ground in the way of the flight or the roll
 // to the cup, and has no much worse lie around it. It aims at the ball if none
 // qualifies, and at the cup if no route point is nearer the cup than the ball.
-// Points that lie farther below the ball than they are across from it are
+// Points that lie farther above the ball than they are across from it are
 // skipped.
 void ChooseLandingTarget(s32 x, s32 z, s32 distance, s32 *targetX, s32 *targetZ) {
     u8 order[ROUTE_POINT_COUNT + 1];
