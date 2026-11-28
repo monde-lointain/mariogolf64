@@ -188,9 +188,9 @@ enum LiePriority {
 // The aim camera keeps above the lowest ground of this many points behind it
 #define AIM_GROUND_PROBE_COUNT 4
 #define AIM_GROUND_PROBE_STEP 0x12C00
-// Without an impact point, the camera drops lower and rises less with its
+// Without an impact point, the camera drops 37 cm lower and rises less with its
 // height
-#define NO_IMPACT_POINT_DROP 5683.2f
+#define NO_IMPACT_POINT_DROP (3.7f * UNITS_PER_DECIMETER)
 #define NO_IMPACT_POINT_HEIGHT_SCALE 0.4f
 // The camera rises at most the square of its distance in thousands, over this
 #define AIM_CAMERA_RISE_DIVISOR 4
