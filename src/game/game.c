@@ -1710,7 +1710,7 @@ s32 DrawGame(void) {
     u32 commandCount;
     f32 nearZ;
     f32 farClip;
-    f32 billboardRise;
+    f32 billboardTilt;
     f32 eyeX;
     f32 eyeY;
     f32 eyeZ;
@@ -2277,24 +2277,24 @@ s32 DrawGame(void) {
                         ConvertMatrixToFixed(matrices->viewingF, &matrices->viewing);
                         lookAt = courseView->lookAt;
                         if (g_GameState.isMiniGolf) {
-                            billboardRise =
+                            billboardTilt =
                                 (courseView->lookAt[AXIS_Y] - courseView->eye[AXIS_Y]) * 0.125f;
                             guAlign(
                                 &matrices->billboard,
                                 0.0f,
                                 courseView->lookAt[AXIS_X] - courseView->eye[AXIS_X],
-                                billboardRise,
+                                billboardTilt,
                                 courseView->lookAt[AXIS_Z] - courseView->eye[AXIS_Z]
                             );
                         }
                         else {
-                            billboardRise =
+                            billboardTilt =
                                 (courseView->lookAt[AXIS_Y] - courseView->eye[AXIS_Y]) * 0.5f;
                             guAlign(
                                 &matrices->billboard,
                                 0.0f,
                                 courseView->lookAt[AXIS_X] - courseView->eye[AXIS_X],
-                                billboardRise,
+                                billboardTilt,
                                 courseView->lookAt[AXIS_Z] - courseView->eye[AXIS_Z]
                             );
                         }
