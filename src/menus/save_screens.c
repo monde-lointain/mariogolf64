@@ -782,7 +782,7 @@ void DrawRingShotRecords(Gfx **displayListHead) {
     }
 
     for (row = 0; row != RING_SHOT_ROW_COUNT; row++) {
-        drop = (row == memory->ringShotRow) * RING_SHOT_CHOSEN_ICON_DROP;
+        drop = (row == memory->ringShotRow) ? RING_SHOT_CHOSEN_ICON_DROP : 0;
         if ((row < openCourseCount) || (row == RING_SHOT_REPLAY_ROW)) {
             if (f_RingShotIconPositions[openCourseCount - 1][row] != 0) {
                 IN_OWN_BLOCK(for (index = 0; index != RING_SHOT_ICON_DRAW_COUNT; index++) {

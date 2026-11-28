@@ -131,7 +131,7 @@ enum GatheredBestShots {
 #define PAGE_ARROW_TOP 122
 // The texel column where the arrow's texture starts. The right arrow's starts
 // a whole image in, where the mirrored wrap reads the left arrow's backward.
-#define MirroredArrowColumn(arrowIndex) (((arrowIndex) == PAGE_ARROW_RIGHT) * PAGE_ARROW_SIZE)
+#define MirroredArrowColumn(arrowIndex) ((arrowIndex) == PAGE_ARROW_RIGHT ? PAGE_ARROW_SIZE : 0)
 // DrawTurnedPageArrows turns the page arrows a quarter turn each way, and draws
 // them as squares away from the camera
 #define TURNED_ARROW_ANGLE 90.0f

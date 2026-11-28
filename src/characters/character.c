@@ -623,7 +623,8 @@ s32 GetBallDistance(u32 slotIndex, s32 club, Boolean isClubCategory, ShotMode sh
         case CLUB_CATEGORY_WOOD:
             distance = WOOD_BALL_DISTANCE;
             pointId = WOOD_DISTANCE_POINT;
-            column = (shotMode == SHOT_MODE_APPROACH) * BALL_DISTANCE_WOOD_APPROACH;
+            column =
+                (shotMode == SHOT_MODE_APPROACH) ? BALL_DISTANCE_WOOD_APPROACH : CLUB_CATEGORY_WOOD;
             break;
         case CLUB_CATEGORY_IRON:
             distance = IRON_BALL_DISTANCE;
