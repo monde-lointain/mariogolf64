@@ -37,6 +37,12 @@
 // MoveGridCursor lets the cursor stop on slots below this only when asked to
 #define CHOOSABLE_MARK_LIMIT (-20)
 
+// Whether the cursor may stop on a marked grid slot, one below
+// CHOOSABLE_MARK_LIMIT that canChooseMarked lets it choose
+static inline Boolean IsChoosableMark(s32 slot, UBoolean8 canChooseMarked) {
+    return slot < CHOOSABLE_MARK_LIMIT && canChooseMarked == TRUE;
+}
+
 // The directions MoveGridCursor moves a player's cursor through the grid
 enum GridMove {
     GRID_MOVE_UP = 1,
@@ -326,7 +332,7 @@ Outcome MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseM
         }
     }
     while (g_CharacterGrid[row][column] < 0 &&
-        (g_CharacterGrid[row][column] < CHOOSABLE_MARK_LIMIT && canChooseMarked == TRUE) == FALSE);
+        !IsChoosableMark(g_CharacterGrid[row][column], canChooseMarked));
     memory->characterColumns[playerIndex] = column;
     memory->characterRows[playerIndex] = row;
     if (column != oldColumn || row != oldRow) {
@@ -437,7 +443,7 @@ Outcome MoveGridCursorDiagonal(
         }
 
         if (g_CharacterGrid[row][column] >= 0 ||
-            (g_CharacterGrid[row][column] < CHOOSABLE_MARK_LIMIT && canChooseMarked == TRUE)) {
+            IsChoosableMark(g_CharacterGrid[row][column], canChooseMarked)) {
             break;
         }
 
