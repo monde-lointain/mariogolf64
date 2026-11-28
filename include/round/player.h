@@ -43,6 +43,8 @@ typedef s8 RingState8;
 // The contest distances that are not measured yet, or do not count
 #define UNCOUNTED_DISTANCE (-1)
 #define UNMEASURED_DISTANCE (-2)
+// Where the searches for the longest distance start, short of any distance
+#define SHORTER_THAN_ANY_DISTANCE (-1)
 
 // PlayerHole.putts when they were not counted
 #define UNCOUNTED_PUTTS (-1)

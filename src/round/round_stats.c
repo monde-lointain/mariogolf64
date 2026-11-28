@@ -213,7 +213,7 @@ void SettleLongestDrive(void) {
     s32 distance;
 
     if (g_GameState.betRates[BET_LONGEST_DRIVE] > 0) {
-        longest = -1;
+        longest = SHORTER_THAN_ANY_DISTANCE;
         f_ContestWinner = NO_CONTEST_WINNER;
         for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
             if (g_Players[playerIndex].driveDistance != UNCOUNTED_DISTANCE) {

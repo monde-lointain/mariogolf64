@@ -2648,7 +2648,7 @@ void ChooseNextPlayer(void) {
         }
     }
 
-    bestDistance = -1;
+    bestDistance = SHORTER_THAN_ANY_DISTANCE;
     if (finishedCount != g_GameState.playerCount) {
         return;
     }
