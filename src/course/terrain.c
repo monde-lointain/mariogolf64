@@ -1590,7 +1590,7 @@ Boolean IsOverlayInExpansionMemory(void) {
     // builder runs where it did on the N64, below the expansion memory
     return FALSE;
 #else
-    return (u32)BuildHole > BASE_RDRAM_END - 1;
+    return AddressNumber(BuildHole) >= BASE_RDRAM_END;
 #endif
 }
 
