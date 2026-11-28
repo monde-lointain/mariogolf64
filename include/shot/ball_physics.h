@@ -24,32 +24,32 @@
 #define FULL_VOLUME_WALL_HIT_SPEED KilometersPerHour(10)
 #define FULL_VOLUME_LIP_OUT_SPEED KilometersPerHour(5)
 
-// Distances from the cup's center, in course units; each is a whole number of
-// centimeters, and the speeds are centimeters a frame
+// Distances from the cup's center, in course units, and speeds, in course units
+// a frame
 // 8 cm: nearer than this a slow ball drops in, and in the cup its center meets
 // the wall this far out
-#define CUP_RADIUS 1228.8f
+#define CUP_RADIUS (0.8f * UNITS_PER_DECIMETER)
 // 7 cm a frame: a faster ball, or one rising faster than 5 km/h, does not drop
 // in
-#define CUP_IN_SPEED_MAX 1075.2f
+#define CUP_IN_SPEED_MAX (0.7f * UNITS_PER_DECIMETER)
 #define CUP_IN_RISE_SPEED_MAX KilometersPerHour(5)
 // 10.5 cm a frame: a ball that drops in slower plays SOUND_CUP_IN
-#define CUP_IN_SOUND_SPEED_MAX 1612.7999f
+#define CUP_IN_SOUND_SPEED_MAX (1.05f * UNITS_PER_DECIMETER)
 // 7 cm: where the wall puts a ball that reaches it
-#define CUP_WALL_REBOUND_RADIUS 1075.2f
+#define CUP_WALL_REBOUND_RADIUS (0.7f * UNITS_PER_DECIMETER)
 // 7 cm and 13 cm: a rolling ball between them is pulled toward the cup, and
 // a flying one landing there bounces off ground tilted toward it
-#define CUP_PULL_INNER_RADIUS 1075.2f
-#define CUP_PULL_OUTER_RADIUS 1996.7999f
+#define CUP_PULL_INNER_RADIUS (0.7f * UNITS_PER_DECIMETER)
+#define CUP_PULL_OUTER_RADIUS (1.3f * UNITS_PER_DECIMETER)
 // 4 cm: the pull and the lip-out act only on a ball within this height of the
 // cup
-#define CUP_PULL_HEIGHT_MAX 614.4f
+#define CUP_PULL_HEIGHT_MAX (0.4f * UNITS_PER_DECIMETER)
 // 4 cm: the pull rises and falls again over this much depth into its zone
-#define CUP_PULL_DEPTH_RANGE 614.4f
+#define CUP_PULL_DEPTH_RANGE (0.4f * UNITS_PER_DECIMETER)
 // 2 cm and 3 mm a frame: how much the pull can rise above its least, and its
 // least
-#define CUP_PULL_RISE 307.2f
-#define CUP_PULL_MIN 46.079998f
+#define CUP_PULL_RISE (0.2f * UNITS_PER_DECIMETER)
+#define CUP_PULL_MIN (0.03f * UNITS_PER_DECIMETER)
 // The pull keeps this much of the ball's speed each frame
 #define CUP_PULL_DRAG 0.93f
 // The ball's direction gets this vertical part before it is measured against
@@ -64,7 +64,7 @@
 #define LIP_OUT_ALIGNMENT_MIN 0.6f
 // A ball that lips out spins at this share of its speed along the ground
 #define LIP_OUT_SPIN_SCALE 0.5f
-#define LIP_OUT_FULL_SPEED 2150.4f
+#define LIP_OUT_FULL_SPEED (1.4f * UNITS_PER_DECIMETER)
 #define LIP_OUT_EXTRA_RISE 0.1f
 #define THROUGH_CUP_ALIGNMENT 17203.2f
 // 60 cm: only a ball within this of the cup along both x and z is tested
@@ -79,7 +79,7 @@
 #define CUP_DEPTH 0xC00
 // 5 cm: a ball in the cup that rises faster than CUP_CEILING_SPEED_MIN above
 // this depth is held to it and sent toward the cup's middle
-#define CUP_CEILING_DEPTH 768.0f
+#define CUP_CEILING_DEPTH (0.5f * UNITS_PER_DECIMETER)
 #define CUP_CEILING_SPEED_MIN KilometersPerHour(5)
 // The wall takes this much of the ball's speed toward it: all of it, and
 // half again back
@@ -95,9 +95,9 @@
 #define WALL_HIT_STEP_SHARE 0.9f
 // 1.5 cm a frame: a ball already past a wall and slower into it is sent back
 // this much faster, and keeps less of its speed the slower it was
-#define WALL_ESCAPE_SPEED 230.40001f
+#define WALL_ESCAPE_SPEED (0.15f * UNITS_PER_DECIMETER)
 // 1 cm a frame: a faster ball throws sparks off a wall
-#define WALL_SPARK_SPEED_MIN 153.6f
+#define WALL_SPARK_SPEED_MIN (0.1f * UNITS_PER_DECIMETER)
 // A ball that hits a hole triangle is put this share of the way to it
 #define TRIANGLE_HIT_STEP_SHARE 0.995f
 // A flying ball that hits a billboard has its spins divided by this and
@@ -210,11 +210,11 @@ typedef s32 BunkerBurial;
 // settles into it
 #define CUP_FLOOR_SEARCH_SPAN 0xC00
 // 4 cm: a rolling ball this near the cup's middle settles to its floor
-#define CUP_DROP_RADIUS 614.4f
+#define CUP_DROP_RADIUS (0.4f * UNITS_PER_DECIMETER)
 // 4 cm: beyond the cup's edge the ground dips along a circle of this radius
 // out to CUP_RIM_OUTER_RADIUS, sinking a rolling ball by half the circle's
 // depth
-#define CUP_RIM_CURVE_RADIUS 614.4f
+#define CUP_RIM_CURVE_RADIUS (0.4f * UNITS_PER_DECIMETER)
 #define CUP_RIM_OUTER_RADIUS (CUP_RADIUS + CUP_RIM_CURVE_RADIUS)
 #define CUP_RIM_SINK_SCALE 0.5f
 // 300 m: the ball goes no higher above the course's zero height
@@ -231,7 +231,7 @@ typedef s32 BunkerBurial;
 #define BURIED_BALL_DEPTH 0x1200
 #define BURIED_BALL_SPEED_SCALE 0.1f
 // 2 cm: a rolling ball this far above the ground takes off
-#define TAKE_OFF_HEIGHT 307.2f
+#define TAKE_OFF_HEIGHT (0.2f * UNITS_PER_DECIMETER)
 
 // The rolling sound's volume is its full scale at 100 km/h, times one more
 // than the frames rolled, up to ROLL_VOLUME_RAMP_FRAMES, and no more than
@@ -258,7 +258,7 @@ typedef s32 BunkerBurial;
 #define STEEP_FRICTION_MIN 0.9f
 // 2 cm a frame: a slower ball on a gentle slope feels it from an eighth as
 // much, at rest, rising to all of it at this speed
-#define SLOW_ROLL_SPEED 307.2f
+#define SLOW_ROLL_SPEED (0.2f * UNITS_PER_DECIMETER)
 #define SLOW_ROLL_SLOPE_SCALE_MIN 0.125f
 #define SLOW_ROLL_SLOPE_SCALE_PER_SPEED ((1.0f - SLOW_ROLL_SLOPE_SCALE_MIN) / SLOW_ROLL_SPEED)
 // On a gentle slope, a simulation that runs long keeps less of the speed
@@ -271,7 +271,7 @@ typedef s32 BunkerBurial;
 // 1 mm a frame: a faster ball's slope changes by a fifth of its part against
 // the ball's motion, times the slope's share of the speed, and a slower ball
 // feels half the slope
-#define SLOPE_STEER_SPEED_MIN 15.36f
+#define SLOPE_STEER_SPEED_MIN (0.01f * UNITS_PER_DECIMETER)
 #define SLOPE_STEER_SCALE 0.2f
 #define STILL_BALL_SLOPE_SCALE 0.5f
 // The slope's pull on the ball's velocity, before friction
@@ -401,7 +401,7 @@ typedef s32 BunkerBurial;
 #define WIND_ALONG_SHOT_CUT 0.3f
 
 // 0.1 mm: a launch starts at least this far above the ground
-#define LAUNCH_GROUND_CLEARANCE 1.536f
+#define LAUNCH_GROUND_CLEARANCE (0.001f * UNITS_PER_DECIMETER)
 
 // The rows of the launch values that GAME_FLAG_SHOW_LAUNCH_VALUES prints
 enum LaunchValueRow {
