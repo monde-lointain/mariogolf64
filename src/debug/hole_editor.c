@@ -69,9 +69,10 @@
 #define HOLE_EDITOR_SHAPE_ASSERT_LINE 2191
 #define GREEN_NOISE_MASK 3
 #define GROUND_NOISE_MASK 0xF
-// A point's y changes by this per course unit between its code and the green's
-// middle
-#define HEIGHT_PER_COURSE_UNIT (-0.00000390625f)
+// A point's y per course unit between its code and the green's middle: the
+// ground rises a world unit for every 250 out from the green, as course y
+// grows downward
+#define HEIGHT_PER_COURSE_UNIT (-COURSE_TO_WORLD_SCALE / 250)
 // Bunker codes with no other code nearer than this get BUNKER_INNER_OFFSET
 // added to y
 #define BUNKER_INNER_DISTANCE 2
