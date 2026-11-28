@@ -1857,7 +1857,7 @@ void SetSceneFog(Gfx **displayListHead) {
             g_DebugFog.color[RED_CHANNEL],
             g_DebugFog.color[GREEN_CHANNEL],
             g_DebugFog.color[BLUE_CHANNEL],
-            0
+            TRANSPARENT_ALPHA
         );
     }
     else {
@@ -1867,7 +1867,7 @@ void SetSceneFog(Gfx **displayListHead) {
             g_SceneFog.color[RED_CHANNEL],
             g_SceneFog.color[GREEN_CHANNEL],
             g_SceneFog.color[BLUE_CHANNEL],
-            0xFF
+            OPAQUE_ALPHA
         );
     }
 
