@@ -9297,8 +9297,14 @@ void DrawMenuRingShotStars(Gfx **displayListHead, s32 centerX, s32 centerY) {
         left += centerX - (RING_SHOT_STAR_WIDTH / 2);
         top += centerY - (RING_SHOT_STAR_HEIGHT / 2);
 
-        // A hole without its star draws from the silver star's tile
-        tile = save->records.hasRingShotStar[g_MenuMemory.courseIndex][holeIndex] == FALSE;
+        // A hole with its star draws the gold star, from the render tile, and
+        // one without draws the silver star
+        if (save->records.hasRingShotStar[g_MenuMemory.courseIndex][holeIndex]) {
+            tile = G_TX_RENDERTILE;
+        }
+        else {
+            tile = SILVER_STAR_TILE;
+        }
         gSPScisTextureRectangle(
             gfx++,
             QuarterPixels(left - (growWidth / 2)),
