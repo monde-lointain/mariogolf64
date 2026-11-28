@@ -38,9 +38,12 @@
 #define SPARK_LIFE 10
 #define SPARK_BURST_TIME 20
 
-// The impact flash's sparks, spread around the ball at random speeds
+// The impact flash's sparks, spread around the ball at random speeds, each
+// turned off its even spacing by a random whole number of degrees
 #define IMPACT_SPARK_COUNT 20
 #define IMPACT_SPARK_SPACING (M_PI * (2.0f / IMPACT_SPARK_COUNT))
+#define IMPACT_SPARK_TURN_MIN (-10)
+#define IMPACT_SPARK_TURN_RANGE 20
 #define IMPACT_SPARK_SPEED_MIN 8.0f
 #define IMPACT_SPARK_SPEED_RANGE 16
 // The flagstick's sparks, spread evenly at one speed
@@ -250,7 +253,9 @@ void StartImpactSparks(void) {
                 f_SparkOffsets[sparkIndex][AXIS_X] = 0;
                 f_SparkOffsets[sparkIndex][AXIS_Y] = 0;
                 f_SparkAngles[sparkIndex] = ((f32)sparkCount * IMPACT_SPARK_SPACING) +
-                    DegreesToRadians((guRandom() % 20) - 10);
+                    DegreesToRadians(
+                        (guRandom() % IMPACT_SPARK_TURN_RANGE) + IMPACT_SPARK_TURN_MIN
+                    );
                 f_SparkKinds[sparkIndex] = SPARK_KIND_IMPACT;
                 speed = (guRandom() % IMPACT_SPARK_SPEED_RANGE) + IMPACT_SPARK_SPEED_MIN;
                 f_SparkVelocities[sparkIndex][AXIS_X] = sinf(f_SparkAngles[sparkIndex]) * speed;
