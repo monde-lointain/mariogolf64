@@ -65,6 +65,10 @@ enum GameBoyBallType {
 
 typedef s8 GameBoyBallType;
 
+// The companyCode and saveIndex of a character that no cartridge has given
+#define NO_COMPANY_CODE (-1)
+#define NO_CARTRIDGE_SAVE (-1)
+
 // A character from the Game Boy Color version's save, read through the Transfer
 // Pak
 typedef struct GameBoyCharacter {
@@ -88,8 +92,8 @@ typedef struct GameBoyCharacter {
     // The save's bytes from 0xB, which with saveName tell whether a save's
     // character was brought over
     u8 saveKey[SAVE_KEY_SIZE];
-    s32 companyCode; // Its cartridge header's, or -1
-    s32 saveIndex; // Its save on the cartridge, or -1
+    s32 companyCode; // Its cartridge header's, or NO_COMPANY_CODE
+    s32 saveIndex; // Its save on the cartridge, or NO_CARTRIDGE_SAVE
     GameBoyClubStats clubs[GAME_BOY_CLUB_COUNT];
 } GameBoyCharacter;
 

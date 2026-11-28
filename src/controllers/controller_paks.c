@@ -53,8 +53,8 @@ void ResetGameBoyTransfer(TransferMode transferMode) {
     if (transferMode == TRANSFER_MODE_AT_BOOT) {
         for (index = 0; index != GAME_BOY_CHARACTER_COUNT; index++) {
             g_GameBoyCharacters[index].status = GAME_BOY_CHARACTER_STATUS_EMPTY;
-            g_GameBoyCharacters[index].companyCode = -1;
-            g_GameBoyCharacters[index].saveIndex = -1;
+            g_GameBoyCharacters[index].companyCode = NO_COMPANY_CODE;
+            g_GameBoyCharacters[index].saveIndex = NO_CARTRIDGE_SAVE;
             g_GameBoyTransfer.sourceIndices[index] = NO_CARTRIDGE_CHARACTER;
         }
 
