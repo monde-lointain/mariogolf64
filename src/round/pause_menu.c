@@ -442,7 +442,7 @@ void ResumeRound(void) {
 }
 
 void RequestPauseMenu(Boolean canGiveUp, Boolean isClosing) {
-    f_PauseMenuRequest = isClosing == FALSE ? PAUSE_MENU_REQUEST_LOAD : PAUSE_MENU_REQUEST_FREE;
+    f_PauseMenuRequest = isClosing ? PAUSE_MENU_REQUEST_FREE : PAUSE_MENU_REQUEST_LOAD;
     f_IsGiveUpAllowed = canGiveUp;
 }
 

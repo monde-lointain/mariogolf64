@@ -2672,7 +2672,7 @@ void ResetViewerCharacter(void) {
 // finalPlayerIndex. Nothing reads unusedSetting, which the one caller passes
 // as 1.
 ViewerChoice UpdateViewerCharacter(s32 unusedSetting UNUSED, s32 finalPlayerIndex) {
-    if (f_IsViewerAdjusting != FALSE) {
+    if (f_IsViewerAdjusting) {
         while (g_TakenCharacters.isCharacterTaken[g_MenuMemory.viewerCharacter] == TRUE) {
             g_MenuMemory.viewerCharacter++;
             if (g_MenuMemory.viewerCharacter > f_MenuCharacterCount - 1) {
@@ -6692,7 +6692,7 @@ void DrawAnimationViewer(Gfx **displayListHead) {
         f_IsViewerAdjusting ^= TRUE;
     }
 
-    if (f_IsViewerAdjusting == FALSE) {
+    if (!f_IsViewerAdjusting) {
         DrawMenuBackdropLayers(&gfx, PLAIN_BACKDROP_LAYERS);
     }
 
@@ -6748,7 +6748,7 @@ void DrawAnimationViewer(Gfx **displayListHead) {
         DrawShadowedText(&gfx, VIEWER_CLUB_X, VIEWER_SIDE_SPIN_Y, "STRAIGHT");
     }
 
-    if (f_IsViewerAdjusting == FALSE) {
+    if (!f_IsViewerAdjusting) {
         ClearGameFlag(GAME_FLAG_SHOW_ANIMATION_FRAMES);
     }
     else {
@@ -6857,7 +6857,7 @@ void DrawAnimationViewer(Gfx **displayListHead) {
             SetAnimationSpeed(f_ViewerCharacterSlot, 1.0f);
         }
 
-        if ((g_MenuRepeatButtons & L_TRIG) && f_IsViewerModelKindChanged == FALSE) {
+        if ((g_MenuRepeatButtons & L_TRIG) && !f_IsViewerModelKindChanged) {
             f_ViewerModelKind++;
             if (f_ViewerModelKind >= VIEWER_KIND_COUNT) {
                 f_ViewerModelKind = 0;

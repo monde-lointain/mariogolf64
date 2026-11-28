@@ -1488,7 +1488,7 @@ void DrawCharacterSelect(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
         DrawPlayerTags(&gfx, 1);
     }
 
-    if (f_IsComputerButtonHeld == TRUE && isSinglePlayer == FALSE) {
+    if (f_IsComputerButtonHeld == TRUE && !isSinglePlayer) {
         DrawComputerIcon(&gfx, 0);
     }
 
@@ -1497,7 +1497,7 @@ void DrawCharacterSelect(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
     }
 
     gDPPipeSync(gfx++);
-    if (isSinglePlayer == FALSE) {
+    if (!isSinglePlayer) {
         playerIndex = g_ChoosingPlayerIndex;
         if (playerIndex >= g_ChosenPlayerCount) {
             playerIndex = g_ChosenPlayerCount - 1;
@@ -1537,7 +1537,7 @@ void DrawCharacterSelect(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
     SetTextColor(&gfx, 255, 255, 255);
     sprintf(g_PrintBuffer, "%dY", g_Clubs[(clubSet * CLUB_SET_SIZE) + CLUB_TYPE_DRIVER].distance);
     DrawShadowedText(&gfx, DRIVE_DISTANCE_X, DRIVE_DISTANCE_Y, g_PrintBuffer);
-    if (f_IsPromptShown == FALSE) {
+    if (!f_IsPromptShown) {
         if (isSinglePlayer == TRUE) {
             SetTextSlot(
                 PROMPT_X,

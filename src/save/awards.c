@@ -92,7 +92,7 @@ void ReportBirdieBadgeCount(void) {
         badgeCount = 0;
         for (courseIndex = 0; courseIndex != COURSE_COUNT; courseIndex++) {
             for (holeIndex = 0; holeIndex != COURSE_HOLE_COUNT; holeIndex++) {
-                if (awards->birdieBadgeCounts[courseIndex][holeIndex] != FALSE) {
+                if (awards->birdieBadgeCounts[courseIndex][holeIndex] != 0) {
                     badgeCount++;
                 }
             }

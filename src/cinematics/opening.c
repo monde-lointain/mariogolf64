@@ -3803,7 +3803,7 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
     f32 screenScale;
     f32 rollAngle;
 
-    if (f_IsLogoBallSlot[LOGO_BALL_SLOT] == FALSE) {
+    if (!f_IsLogoBallSlot[LOGO_BALL_SLOT]) {
         gfx = *displayListHead;
         for (slot = 0; slot < OPENING_BALL_SLOT_COUNT; slot++) {
             if (f_OpeningBallStates[slot] != OPENING_BALL_HIDDEN) {

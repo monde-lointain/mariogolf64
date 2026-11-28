@@ -1991,7 +1991,7 @@ Boolean HasEveryRingShotStar(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE) {
+            if (save->records.hasRingShotStar[courseIndex][holeIndex]) {
                 starCount++;
             }
         }
@@ -2010,7 +2010,7 @@ Boolean IsDonkeyKongUnlocked(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE) {
+            if (save->records.hasRingShotStar[courseIndex][holeIndex]) {
                 starCount++;
             }
         }
@@ -2031,7 +2031,7 @@ s32 GetRingShotCourseOpenedAtStarCount(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE) {
+            if (save->records.hasRingShotStar[courseIndex][holeIndex]) {
                 starCount++;
             }
         }
@@ -2066,7 +2066,7 @@ Boolean IsMapleUnlocked(void) {
     badgeCount = 0;
     for (courseIndex = 0; courseIndex != COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != COURSE_HOLE_COUNT; holeIndex++) {
-            if (save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != FALSE) {
+            if (save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != 0) {
                 badgeCount++;
             }
         }
@@ -2085,7 +2085,7 @@ Boolean IsMetalMarioUnlocked(void) {
     badgeCount = 0;
     for (courseIndex = 0; courseIndex != COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != COURSE_HOLE_COUNT; holeIndex++) {
-            if (save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != FALSE) {
+            if (save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != 0) {
                 badgeCount++;
             }
         }
@@ -2343,7 +2343,7 @@ void InvalidateBrokenSavedGames(void) {
 
         game = &save->savedGames[index];
         state = &game->state;
-        if (state->isMiniGolf == FALSE) {
+        if (!state->isMiniGolf) {
             switch (state->gameMode) {
                 case GAME_MODE_STROKE:
                 case GAME_MODE_MATCH_GAME:

@@ -1537,7 +1537,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                     if (afterimageProjectedDepth < g_CupViewDepth) {
                         afterimageDepth = PulledAfterimageDepth(ballPoint, NEAR_BALL_DEPTH_OFFSET);
                     }
-                    else if (afterimage->isInCup == FALSE) {
+                    else if (!afterimage->isInCup) {
                         afterimageDepth = PulledAfterimageDepth(ballPoint, FAR_BALL_DEPTH_OFFSET);
                     }
                     else {
@@ -1620,7 +1620,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                 if (routePointDepth < g_CupViewDepth) {
                     afterimageDepth = PulledBallDepth(shadowPoint, NEAR_BALL_DEPTH_OFFSET);
                 }
-                else if (afterimage->isInCup == FALSE) {
+                else if (!afterimage->isInCup) {
                     afterimageDepth = PulledBallDepth(shadowPoint, FAR_BALL_DEPTH_OFFSET);
                 }
                 else {

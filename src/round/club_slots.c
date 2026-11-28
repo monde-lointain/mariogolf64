@@ -474,7 +474,7 @@ Boolean UpdateClubSlots(void) {
     s32 controllerIndex;
 
     player = &g_Players[f_Slots->playerIndex];
-    if (f_IsShowingResult != FALSE) {
+    if (f_IsShowingResult) {
         return FALSE;
     }
 
@@ -1205,7 +1205,7 @@ void DrawClubSlotsLogo(Gfx **displayListHead, s32 centerX, s32 centerY, f32 scal
         }
     }
 
-    if (f_IsShowingResult == FALSE) {
+    if (!f_IsShowingResult) {
         if (starCount == LAST_REEL) {
             f_LogoBobAngle += LOGO_BOB_STEP;
             f_LogoBobOffset = sinf(f_LogoBobAngle) * LOGO_BOB_HEIGHT;

@@ -991,13 +991,13 @@ void StartHoleIntro(void) {
     }
 
     if (g_GameState.gameMode == GAME_MODE_RING_SHOT) {
-        if (f_IsCourseSelectLoaded == FALSE) {
+        if (!f_IsCourseSelectLoaded) {
             f_IsCourseSelectLoaded = TRUE;
             LoadCourseSelect(0);
         }
     }
     else if (g_GameState.gameMode == GAME_MODE_TRAINING) {
-        if (f_IsCourseSelectLoaded == FALSE) {
+        if (!f_IsCourseSelectLoaded) {
             f_IsCourseSelectLoaded = TRUE;
             LoadCourseSelect(1);
         }

@@ -3414,7 +3414,7 @@ PakResult ReadCartridgeCharacters(void) {
                     }
                 }
 
-                if (checksum == storedChecksum && isSignatureWrong == FALSE) {
+                if (checksum == storedChecksum && !isSignatureWrong) {
                     checkedState = SAVE_CHECKED;
                     osSyncPrintf("checksum1 OK! \n");
                     break;

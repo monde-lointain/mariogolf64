@@ -915,7 +915,7 @@ void DrawLargeTextSlot(Gfx **displayListHead, s32 slot) {
             }
 
             if (iconOffset != NO_ICON) {
-                if (isIconLoaded == FALSE) {
+                if (!isIconLoaded) {
                     gDPPipeSync(gfx++);
                     gDPSetTextureLUT(gfx++, G_TT_RGBA16);
                     gDPLoadTLUT_pal256(gfx++, TextureAddress(ImagePalette(f_TextIconImage)));
@@ -1350,7 +1350,7 @@ void DrawMediumTextSlot(Gfx **displayListHead, s32 slot) {
             }
 
             if (iconOffset != NO_ICON) {
-                if (isIconLoaded == FALSE) {
+                if (!isIconLoaded) {
                     gDPPipeSync(gfx++);
                     gDPSetTextureLUT(gfx++, G_TT_RGBA16);
                     gDPLoadTLUT_pal256(gfx++, TextureAddress(ImagePalette(f_TextIconImage)));
@@ -2779,7 +2779,7 @@ void DrawGlyphGroup(Gfx **displayListHead, s32 group) {
                         break;
                 }
 
-                if (isIconLoaded == FALSE) {
+                if (!isIconLoaded) {
                     gDPPipeSync(gfx++);
                     gDPSetTextureLUT(gfx++, G_TT_RGBA16);
                     gDPLoadTLUT_pal256(gfx++, TextureAddress(ImagePalette(f_TextIconImage)));

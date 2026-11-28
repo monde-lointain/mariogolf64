@@ -715,7 +715,7 @@ void DrawMatchPage(Gfx **displayListHead) {
     }
 
     if (g_Scorecard.skinsCarryover.onLastHole == MATCH_COUNT_TIME &&
-        g_Scorecard.content.isSuddenDeath == FALSE &&
+        !g_Scorecard.content.isSuddenDeath &&
         g_Scorecard.holeWinnerIndex == HOLE_WINNER_HALVED &&
         (halvedCount & 1) == ((GetRoundHoleCount() - 1) & 1)) {
         PlaySoundWithEffects(

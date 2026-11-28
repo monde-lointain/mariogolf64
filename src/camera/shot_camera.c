@@ -2016,7 +2016,7 @@ void PlaceFlightCamera(s32 step) {
                 f_IsBehindViewFar ^= TRUE;
                 yaw = f_ShotFlightYaw + M_PI;
                 g_Cameras[MAIN_CAMERA].view.fieldOfView = DEFAULT_FIELD_OF_VIEW;
-                if (f_IsBehindViewFar == FALSE) {
+                if (!f_IsBehindViewFar) {
                     sideYaw = f_ShotFlightYaw + (M_PI / 4) +
                         ((f32)(rand() & RANDOM_YAW_MASK) * (RANDOM_YAW_TO_RADIANS / 4));
                     behindDistance = (f_ShotLength * NEAR_BEHIND_VIEW_LENGTH_FRACTION) +
@@ -2056,7 +2056,7 @@ void PlaceFlightCamera(s32 step) {
                     sideYaw = f_ShotFlightYaw - (M_PI / 2) +
                         ((f32)(rand() & RANDOM_YAW_MASK) * RANDOM_YAW_TO_RADIANS);
                     f_IsApexViewFar ^= TRUE;
-                    if (f_IsApexViewFar == FALSE) {
+                    if (!f_IsApexViewFar) {
                         // RandomBelow(1) is always 0
                         point[AXIS_X] =
                             g_SimulatedShot.path[g_SimulatedShot.positionStepMin[AXIS_Y]][AXIS_X] +
@@ -2161,7 +2161,7 @@ void PlaceFlightCamera(s32 step) {
             }
 
             g_Cameras[MAIN_CAMERA].view.fieldOfView = DEFAULT_FIELD_OF_VIEW;
-            if (f_IsTrailViewClose == FALSE) {
+            if (!f_IsTrailViewClose) {
                 if (f_ShotLength <= SHORT_SHOT_LENGTH_MAX) {
                     riseDistance = TRAIL_SHORT_SHOT_RISE;
                     sideDistance = TRAIL_SHORT_SHOT_DISTANCE;

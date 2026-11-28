@@ -412,7 +412,7 @@ void DrawHelpBoard(Gfx **displayListHead) {
             G_TX_NOLOD
         );
         gDPPipeSync(gfx++);
-        if (f_IsHandReturning == FALSE) {
+        if (!f_IsHandReturning) {
             f_HandOffset++;
             if (f_HandOffset == HAND_SWING) {
                 f_IsHandReturning = TRUE;
@@ -451,7 +451,7 @@ void DrawHelpBoard(Gfx **displayListHead) {
             f_ArrowFrame ^= 1;
         }
 
-        if (f_IsUnusedSwingReturning == FALSE) {
+        if (!f_IsUnusedSwingReturning) {
             f_UnusedSwingOffset += UNUSED_SWING_STEP;
             if (f_UnusedSwingOffset == UNUSED_SWING) {
                 f_IsUnusedSwingReturning = TRUE;
