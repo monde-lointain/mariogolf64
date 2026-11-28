@@ -21,7 +21,7 @@
 // For a putter, or in mini golf
 #define SHOT_FLAG_NO_IMPACT_POINT 2
 #define SHOT_FLAG_APPROACH 4
-// Set while the ball is at most turn.c's NEAR_CUP_MAX_DECIMETERS from the
+// Set while the ball is at most turn.c's NEAR_CUP_DECIMETERS_MAX from the
 // cup
 #define SHOT_FLAG_NEAR_CUP 8
 typedef s32 ShotFlags;
