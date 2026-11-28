@@ -525,8 +525,9 @@ static Vtx f_ContactSpinVertices[QUAD_VERTEX_COUNT] = {
     {{{15, -15, 0}, 0, {0x7FF, 0x7FF}, {0xFF, 0x7F, 0x00, 0xFF}}},
     {{{15, 25, 0}, 0, {0x7FF, 0}, {0xFF, 0xFF, 0xBF, 0xFF}}},
 };
-// The contact effect's quad spans from vertex 0 to vertex 1
-static Vtx f_ContactVertices[2] = {
+// Each segment of the contact ribbon and of the wind streak loads a vertex for
+// each edge
+static Vtx f_ContactVertices[RIBBON_EDGE_COUNT] = {
     {{{-12, 0, 0}, 0, {0, 0}, {0xFF, 0x7F, 0x00, 0xFF}}},
     {{{12, 0, 0}, 0, {0xC00, 0}, {0xFF, 0xFF, 0xBF, 0xFF}}},
 };
@@ -2940,8 +2941,8 @@ ContactStyle GetContactStyle(Player *player) {
 
 // Sets the contact quad's corners halfWidth either side of its center
 static inline void SetContactHalfWidth(s16 halfWidth) {
-    f_ContactVertices[0].v.ob[AXIS_X] = -halfWidth;
-    f_ContactVertices[1].v.ob[AXIS_X] = halfWidth;
+    f_ContactVertices[RIBBON_LEFT_EDGE].v.ob[AXIS_X] = -halfWidth;
+    f_ContactVertices[RIBBON_RIGHT_EDGE].v.ob[AXIS_X] = halfWidth;
 }
 
 #define CONTACT_START_AGE 0
@@ -2968,8 +2969,8 @@ void StartContactEffect(ContactEffect effect) {
 
         g_ContactEffectAge = CONTACT_START_AGE;
         f_IsContactEffectFading = FALSE;
-        f_ContactVertices[0].v.ob[AXIS_Y] = 0;
-        f_ContactVertices[1].v.ob[AXIS_Y] = 0;
+        f_ContactVertices[RIBBON_LEFT_EDGE].v.ob[AXIS_Y] = 0;
+        f_ContactVertices[RIBBON_RIGHT_EDGE].v.ob[AXIS_Y] = 0;
         if (effect == CONTACT_EFFECT_POWER_IRON) {
             f_ContactStyle = CONTACT_STYLE_POWER_IRON;
         }
@@ -3003,8 +3004,8 @@ void StartContactEffect(ContactEffect effect) {
         }
         else if (f_ContactStyle == CONTACT_STYLE_PUTT) {
             SetContactHalfWidth(18);
-            f_ContactVertices[0].v.ob[AXIS_Y] = CONTACT_PUTT_Y;
-            f_ContactVertices[1].v.ob[AXIS_Y] = CONTACT_PUTT_Y;
+            f_ContactVertices[RIBBON_LEFT_EDGE].v.ob[AXIS_Y] = CONTACT_PUTT_Y;
+            f_ContactVertices[RIBBON_RIGHT_EDGE].v.ob[AXIS_Y] = CONTACT_PUTT_Y;
             f_ContactTextureS = TexelCoordinate(PUTT_CONTACT_IMAGE_WIDTH) - 1;
             f_ContactTextureT = ContactStepT(PUTT_CONTACT_IMAGE_HEIGHT);
         }
@@ -3100,8 +3101,8 @@ void LoadContactImages(Player *player) {
 #define CONTACT_SPIN_SCALE_PER_ALPHA (1.0f / 512)
 #define CONTACT_SPIN_ALPHA 230
 
-// Draws the ribbon segment between two of the ball's positions, as vertex pair
-// firstVertex
+// Draws the ribbon segment between two of the ball's positions, into the pair
+// of vertex slots from firstVertex
 #define DrawContactSegment(segment, firstVertex) \
     { \
         s32 slot = (f_ContactTrailHead + (segment)) % CONTACT_TRAIL_LENGTH; \
@@ -3116,12 +3117,12 @@ void LoadContactImages(Player *player) {
             PhysicalAddress(&f_ContactRibbonMatrices[g_DrawBufferIndex]), \
             G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW \
         ); \
-        gSPVertex(gfx++, f_ContactVertices, 2, firstVertex); \
+        gSPVertex(gfx++, f_ContactVertices, ARRAY_COUNT(f_ContactVertices), firstVertex); \
         gSPPopMatrix(gfx++, G_MTX_MODELVIEW); \
         gSPModifyVertex(gfx++, firstVertex, G_MWO_POINT_ST, f_ContactTextureT * (segment)); \
         gSPModifyVertex( \
             gfx++, \
-            (firstVertex) + 1, \
+            (firstVertex) + RIBBON_RIGHT_EDGE, \
             G_MWO_POINT_ST, \
             TextureCoordinateWord(f_ContactTextureS, f_ContactTextureT * (segment)) \
         ); \
@@ -3131,13 +3132,13 @@ void LoadContactImages(Player *player) {
     for ((segmentIndex) = 0; (segmentIndex) != CONTACT_RIBBON_RELOAD_SEGMENTS; (segmentIndex)++) { \
         gSP2Triangles( \
             gfx++, \
-            ((segmentIndex) * 2) + 1, \
-            (segmentIndex) * 2, \
-            ((segmentIndex) * 2) + 2, \
+            RibbonSlot(segmentIndex, RIBBON_RIGHT_EDGE), \
+            RibbonSlot(segmentIndex, RIBBON_LEFT_EDGE), \
+            NextRibbonSlot(segmentIndex, RIBBON_LEFT_EDGE), \
             0, \
-            ((segmentIndex) * 2) + 1, \
-            ((segmentIndex) * 2) + 2, \
-            ((segmentIndex) * 2) + 3, \
+            RibbonSlot(segmentIndex, RIBBON_RIGHT_EDGE), \
+            NextRibbonSlot(segmentIndex, RIBBON_LEFT_EDGE), \
+            NextRibbonSlot(segmentIndex, RIBBON_RIGHT_EDGE), \
             0 \
         ); \
     }
@@ -3147,7 +3148,7 @@ void LoadContactImages(Player *player) {
     { \
         for ((segmentIndex) = 0; (segmentIndex) != CONTACT_RIBBON_FIRST_SEGMENTS; \
             (segmentIndex)++) { \
-            DrawContactSegment((segmentIndex), (segmentIndex) * 2); \
+            DrawContactSegment((segmentIndex), RibbonSlot(segmentIndex, RIBBON_LEFT_EDGE)); \
         } \
         DrawContactTriangles(segmentIndex); \
         if (f_ContactStyle != CONTACT_STYLE_SHOT) { \
@@ -3157,8 +3158,8 @@ void LoadContactImages(Player *player) {
                     (segmentIndex)++) { \
                     DrawContactSegment( \
                         (segmentIndex), \
-                        ((CONTACT_RIBBON_RELOAD_SEGMENTS - 1) * 2) - \
-                            (((segmentIndex) - ContactRunStart(pass, 0)) * 2) \
+                        RibbonSlot(CONTACT_RIBBON_RELOAD_SEGMENTS - 1, RIBBON_LEFT_EDGE) - \
+                            (((segmentIndex) - ContactRunStart(pass, 0)) * RIBBON_EDGE_COUNT) \
                     ); \
                 } \
                 DrawContactTriangles(segmentIndex); \
@@ -3167,7 +3168,10 @@ void LoadContactImages(Player *player) {
                     (segmentIndex)++) { \
                     DrawContactSegment( \
                         (segmentIndex), \
-                        (((segmentIndex) - ContactRunStart(pass, 1)) * 2) + 2 \
+                        NextRibbonSlot( \
+                            (segmentIndex) - ContactRunStart(pass, 1), \
+                            RIBBON_LEFT_EDGE \
+                        ) \
                     ); \
                 } \
                 DrawContactTriangles(segmentIndex); \
@@ -3658,7 +3662,7 @@ void ShowWindFlyGuy(FlyGuyVisibility show) {
 #define WIND_STREAK_SECOND_RUN_END 31
 #define WIND_STREAK_QUADS_PER_RUN 15
 // The first vertex slot of the last quad of a run
-#define WIND_STREAK_LAST_SLOT ((WIND_STREAK_QUADS_PER_RUN - 1) * 2)
+#define WIND_STREAK_LAST_SLOT RibbonSlot(WIND_STREAK_QUADS_PER_RUN - 1, RIBBON_LEFT_EDGE)
 // The far side of the streak texture, in S10.5
 #define WIND_STREAK_TEXTURE_S 0x5FF
 // Each quad steps the streak texture by 8 texels
@@ -3806,11 +3810,21 @@ void DrawWindFlyGuy(Gfx **displayListHead) {
             PhysicalAddress(&f_ContactMatrices[streakSlot]),
             G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH
         );
-        gSPVertex(gfx++, f_ContactVertices, 2, i * 2);
-        gSPModifyVertex(gfx++, i * 2, G_MWO_POINT_ST, i << WIND_STREAK_TEXTURE_T_SHIFT);
+        gSPVertex(
+            gfx++,
+            f_ContactVertices,
+            ARRAY_COUNT(f_ContactVertices),
+            RibbonSlot(i, RIBBON_LEFT_EDGE)
+        );
         gSPModifyVertex(
             gfx++,
-            (i * 2) + 1,
+            RibbonSlot(i, RIBBON_LEFT_EDGE),
+            G_MWO_POINT_ST,
+            i << WIND_STREAK_TEXTURE_T_SHIFT
+        );
+        gSPModifyVertex(
+            gfx++,
+            RibbonSlot(i, RIBBON_RIGHT_EDGE),
             G_MWO_POINT_ST,
             TextureCoordinateWord(WIND_STREAK_TEXTURE_S, i << WIND_STREAK_TEXTURE_T_SHIFT)
         );
@@ -3819,13 +3833,13 @@ void DrawWindFlyGuy(Gfx **displayListHead) {
     for (i = 0; i != WIND_STREAK_QUADS_PER_RUN; i++) {
         gSP2Triangles(
             gfx++,
-            (i * 2) + 1,
-            i * 2,
-            (i * 2) + 2,
+            RibbonSlot(i, RIBBON_RIGHT_EDGE),
+            RibbonSlot(i, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(i, RIBBON_LEFT_EDGE),
             0,
-            (i * 2) + 1,
-            (i * 2) + 2,
-            (i * 2) + 3,
+            RibbonSlot(i, RIBBON_RIGHT_EDGE),
+            NextRibbonSlot(i, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(i, RIBBON_RIGHT_EDGE),
             0
         );
     }
@@ -3833,14 +3847,19 @@ void DrawWindFlyGuy(Gfx **displayListHead) {
     // The second run reuses the vertex slots backwards from the last vertex of
     // the first
     for (i = WIND_STREAK_FIRST_RUN; i != WIND_STREAK_SECOND_RUN_END; i++) {
-        slotsBack = (i - WIND_STREAK_FIRST_RUN) * 2;
+        slotsBack = (i - WIND_STREAK_FIRST_RUN) * RIBBON_EDGE_COUNT;
         streakSlot = (f_WindStreakHead + i) % WIND_STREAK_LENGTH;
         gSPMatrix(
             gfx++,
             PhysicalAddress(&f_ContactMatrices[streakSlot]),
             G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH
         );
-        gSPVertex(gfx++, f_ContactVertices, 2, WIND_STREAK_LAST_SLOT - slotsBack);
+        gSPVertex(
+            gfx++,
+            f_ContactVertices,
+            ARRAY_COUNT(f_ContactVertices),
+            WIND_STREAK_LAST_SLOT - slotsBack
+        );
         gSPModifyVertex(
             gfx++,
             WIND_STREAK_LAST_SLOT - slotsBack,
@@ -3849,7 +3868,7 @@ void DrawWindFlyGuy(Gfx **displayListHead) {
         );
         gSPModifyVertex(
             gfx++,
-            WIND_STREAK_LAST_SLOT + 1 - slotsBack,
+            WIND_STREAK_LAST_SLOT + RIBBON_RIGHT_EDGE - slotsBack,
             G_MWO_POINT_ST,
             TextureCoordinateWord(WIND_STREAK_TEXTURE_S, i << WIND_STREAK_TEXTURE_T_SHIFT)
         );
@@ -3858,13 +3877,13 @@ void DrawWindFlyGuy(Gfx **displayListHead) {
     for (i = 0; i != WIND_STREAK_QUADS_PER_RUN; i++) {
         gSP2Triangles(
             gfx++,
-            (i * 2) + 1,
-            i * 2,
-            (i * 2) + 2,
+            RibbonSlot(i, RIBBON_RIGHT_EDGE),
+            RibbonSlot(i, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(i, RIBBON_LEFT_EDGE),
             0,
-            (i * 2) + 1,
-            (i * 2) + 2,
-            (i * 2) + 3,
+            RibbonSlot(i, RIBBON_RIGHT_EDGE),
+            NextRibbonSlot(i, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(i, RIBBON_RIGHT_EDGE),
             0
         );
     }
