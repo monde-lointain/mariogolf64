@@ -2459,7 +2459,10 @@ s32 DrawGame(void) {
                                     SCREEN_WIDTH,
                                     RenderTargetAddress(osVirtualToPhysical(nuGfxCfb_ptr))
                                 );
-                                gDPSetFillColor(g_DisplayListHead++, 0xFFFFFFFF);
+                                gDPSetFillColor(
+                                    g_DisplayListHead++,
+                                    FillColor16(0xFF, 0xFF, 0xFF, 1)
+                                );
                                 gDPPipeSync(g_DisplayListHead++);
                                 gDPPipeSync(g_DisplayListHead++);
                                 gDPSetCycleType(g_DisplayListHead++, G_CYC_1CYCLE);
@@ -2492,7 +2495,7 @@ s32 DrawGame(void) {
                                     g_Cameras[INSET_CAMERA].view.scissorHeight - 1
                             );
                             gDPPipeSync(g_DisplayListHead++);
-                            gDPSetFillColor(g_DisplayListHead++, 0xFFFFFFFF);
+                            gDPSetFillColor(g_DisplayListHead++, FillColor16(0xFF, 0xFF, 0xFF, 1));
                             gDPSetColorImage(
                                 g_DisplayListHead++,
                                 G_IM_FMT_RGBA,
