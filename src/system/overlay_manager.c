@@ -172,7 +172,9 @@ s32 GetOverlayIndex(s32 overlayId) {
         return 0;
     }
 
-    return overlayId & 0xFF;
+    // GetOverlayOfModule makes an ID by setting OVERLAY_ID_BASE's bit over the
+    // index, so the index is the bits below it
+    return overlayId & (OVERLAY_ID_BASE - 1);
 }
 
 // Whether the overlay is loaded or can be: no loaded overlay may overlap its
