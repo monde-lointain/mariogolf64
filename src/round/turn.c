@@ -150,10 +150,15 @@
 #define HOLE_RECORD_STROKES_MAX 5
 #define RING_SHOT_RECORD_STROKES_MAX 6
 #define IMPACT_SOUND_VOLUME 0x64
-// The order in which players' lies come up, from the first: the tee, then off
-// the green (1) and on it (0), which comparing the lie's surface kind with
-// SURFACE_KIND_GREEN gives
-#define LIE_PRIORITY_TEE 2
+
+// How soon a player's lie comes up, the highest first: the tee, then off the
+// green, then on it
+enum LiePriority {
+    LIE_PRIORITY_ON_GREEN,
+    LIE_PRIORITY_OFF_GREEN,
+    LIE_PRIORITY_TEE
+};
+
 // Under GAME_FLAG_FEWEST_STROKES_FIRST, a priority that falls with each stroke
 #define STROKE_PRIORITY_BASE 200
 // The stick turns the aim by half its tilt, times a quarter (a sixth for
@@ -2663,8 +2668,13 @@ void ChooseNextPlayer(void) {
         }
         else {
             if (g_Players[playerIndex].strokeCount != 0) {
-                priority = GetSurfaceTraits(g_Players[playerIndex].ballSurface)->kind !=
-                    SURFACE_KIND_GREEN;
+                if (GetSurfaceTraits(g_Players[playerIndex].ballSurface)->kind ==
+                    SURFACE_KIND_GREEN) {
+                    priority = LIE_PRIORITY_ON_GREEN;
+                }
+                else {
+                    priority = LIE_PRIORITY_OFF_GREEN;
+                }
             }
 
             distance = IntLength2D(
