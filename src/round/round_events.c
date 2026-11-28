@@ -180,8 +180,9 @@ typedef struct LakituVelocity {
 #define SHRINKING_IMAGE_CENTER_X (SCREEN_WIDTH / 2)
 #define SHRINKING_IMAGE_CENTER_Y 104
 #define SHRINKING_IMAGE_STRIPS_ABOVE_CENTER 4
-// The effect sits a little below the ball's center
-#define CONTACT_DROP_PER_PIN_SCALE 0.3f
+// The effect sits this far above the ball's position, per pin scale: as high
+// as golf_balls.c raises the ball's model, a fifth of the ball's radius
+#define CONTACT_RISE_PER_PIN_SCALE 0.3f
 #define CONTACT_STYLE_SOUND_CHANNEL 15
 #define CONTACT_PUTT_Y (-2)
 // The banner that shows "+N", which BANNER_STROKES_OVER_PAR + N starts
@@ -2962,7 +2963,7 @@ void StartContactEffect(ContactEffect effect) {
                 &f_ContactMatrices[matrixIndex],
                 g_CurrentShot.ballPosition[AXIS_X] * COURSE_TO_WORLD_SCALE,
                 (g_CurrentShot.ballPosition[AXIS_Y] * COURSE_TO_WORLD_SCALE) -
-                    (g_PinVertexScale * CONTACT_DROP_PER_PIN_SCALE),
+                    (g_PinVertexScale * CONTACT_RISE_PER_PIN_SCALE),
                 g_CurrentShot.ballPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE
             );
         }
@@ -3272,7 +3273,7 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
                     &f_ContactMatrices[sharedIndex],
                     g_CurrentShot.ballPosition[AXIS_X] * COURSE_TO_WORLD_SCALE,
                     (g_CurrentShot.ballPosition[AXIS_Y] * COURSE_TO_WORLD_SCALE) -
-                        (g_PinVertexScale * CONTACT_DROP_PER_PIN_SCALE),
+                        (g_PinVertexScale * CONTACT_RISE_PER_PIN_SCALE),
                     g_CurrentShot.ballPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE
                 );
             }
@@ -3282,7 +3283,7 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
                 &f_ContactMatrices[f_ContactTrailHead],
                 g_TurnBallSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE,
                 (g_TurnBallSimulation.position[AXIS_Y] * COURSE_TO_WORLD_SCALE) -
-                    (g_PinVertexScale * CONTACT_DROP_PER_PIN_SCALE),
+                    (g_PinVertexScale * CONTACT_RISE_PER_PIN_SCALE),
                 g_TurnBallSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE
             );
         }
