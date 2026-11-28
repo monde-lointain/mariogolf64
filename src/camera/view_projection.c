@@ -415,33 +415,33 @@ void SetTriangleNormal(
 
     switch (placement) {
         case NORMAL_ON_FIRST:
-            first->n[0] = normalX * scale;
-            first->n[1] = normalY * scale;
-            first->n[2] = normalZ * scale;
+            first->n[AXIS_X] = normalX * scale;
+            first->n[AXIS_Y] = normalY * scale;
+            first->n[AXIS_Z] = normalZ * scale;
             break;
         case NORMAL_ON_SECOND:
-            second->n[0] = normalX * scale;
-            second->n[1] = normalY * scale;
-            second->n[2] = normalZ * scale;
+            second->n[AXIS_X] = normalX * scale;
+            second->n[AXIS_Y] = normalY * scale;
+            second->n[AXIS_Z] = normalZ * scale;
             break;
         case NORMAL_ON_THIRD:
-            third->n[0] = normalX * scale;
-            third->n[1] = normalY * scale;
-            third->n[2] = normalZ * scale;
+            third->n[AXIS_X] = normalX * scale;
+            third->n[AXIS_Y] = normalY * scale;
+            third->n[AXIS_Z] = normalZ * scale;
             break;
         case NORMAL_ON_ALL:
             scaledX = normalX * scale;
             scaledY = normalY * scale;
             scaledZ = normalZ * scale;
-            first->n[0] = scaledX;
-            first->n[1] = scaledY;
-            first->n[2] = scaledZ;
-            second->n[0] = scaledX;
-            second->n[1] = scaledY;
-            second->n[2] = scaledZ;
-            third->n[0] = scaledX;
-            third->n[1] = scaledY;
-            third->n[2] = scaledZ;
+            first->n[AXIS_X] = scaledX;
+            first->n[AXIS_Y] = scaledY;
+            first->n[AXIS_Z] = scaledZ;
+            second->n[AXIS_X] = scaledX;
+            second->n[AXIS_Y] = scaledY;
+            second->n[AXIS_Z] = scaledZ;
+            third->n[AXIS_X] = scaledX;
+            third->n[AXIS_Y] = scaledY;
+            third->n[AXIS_Z] = scaledZ;
             break;
     }
 }
