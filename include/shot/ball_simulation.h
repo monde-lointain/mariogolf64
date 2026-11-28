@@ -87,7 +87,8 @@ typedef s32 BallState;
 #define BALL_SIMULATION_COUNT 1
 
 // The place that ResetBallSimulations starts each ball from, and the speeds
-// it gives it: a random one up to the mask across, and a fall
+// it gives it: a random one up to the mask across, and an upward one, as
+// course y grows downward
 #define RESET_BALL_X 0x800
 #define RESET_BALL_Y (-1000)
 #define RESET_BALL_Z 0x1000
