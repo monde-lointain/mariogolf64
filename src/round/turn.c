@@ -185,15 +185,16 @@ enum LiePriority {
 #define MINI_GOLF_PAUSE_CAMERA_RADIUS 15360.0f
 #define MINI_GOLF_PAUSE_CAMERA_RISE 890880.0f
 #define MINI_GOLF_PAUSE_CAMERA_DISTANCE 0x1A400
-// The aim camera keeps above the lowest ground of this many points behind it
+// The aim camera keeps above the highest ground of this many points behind it
 #define AIM_GROUND_PROBE_COUNT 4
 #define AIM_GROUND_PROBE_STEP 0x12C00
-// Without an impact point, the camera drops 37 cm lower and rises less with its
-// height
-#define NO_IMPACT_POINT_DROP (3.7f * UNITS_PER_DECIMETER)
+// Without an impact point, the camera starts 37 cm above the ground and rises
+// only this fraction of its height above that
+#define NO_IMPACT_POINT_RISE (3.7f * UNITS_PER_DECIMETER)
 #define NO_IMPACT_POINT_HEIGHT_SCALE 0.4f
-// The camera rises at most the square of its distance in thousands, over this
-#define AIM_CAMERA_RISE_DIVISOR 4
+// The camera sits at most the square of its distance in thousands, over this,
+// below the ball
+#define AIM_CAMERA_DROP_DIVISOR 4
 // On the green, the camera looks this far past the ball and this far above the
 // ground
 #define GREEN_LOOK_AHEAD 0x4B000
@@ -603,8 +604,8 @@ void KeepAimCameraOnCourse(void) {
 // screen, behind the ball while aiming, or looking back at it from past the
 // ball.
 //
-// The camera's greatest rise above the ball is the distance in thousands,
-// squared, over AIM_CAMERA_RISE_DIVISOR.
+// The camera sits at most the distance in thousands, squared, over
+// AIM_CAMERA_DROP_DIVISOR below the ball.
 void PlaceShotCamera(void) {
     Vec3 point;
     CoursePoint center;
@@ -675,11 +676,11 @@ void PlaceShotCamera(void) {
     }
     else if (g_LetterboxState == LETTERBOX_STATE_MOVING_CAMERA ||
         g_LetterboxState == LETTERBOX_STATE_LOOKING_DOWN_RANGE) {
-        s32 lowestGround;
+        s32 highestGround;
         s32 ground;
         s32 probe;
         s32 offset;
-        s32 riseMax;
+        s32 dropMax;
         f32 tilt;
         // The tilt in world units
         f32 worldTilt;
@@ -707,7 +708,7 @@ void PlaceShotCamera(void) {
             g_IsAimCameraEasing = FALSE;
         }
 
-        lowestGround = GetAimCameraGround(point[AXIS_X], point[AXIS_Z]);
+        highestGround = GetAimCameraGround(point[AXIS_X], point[AXIS_Z]);
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_X] = point[AXIS_X] * COURSE_TO_WORLD_SCALE;
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_Z] = point[AXIS_Z] * COURSE_TO_WORLD_SCALE;
         for (probe = 0; probe != AIM_GROUND_PROBE_COUNT; probe++) {
@@ -717,24 +718,24 @@ void PlaceShotCamera(void) {
             point[AXIS_Z] = (sinf(heading) * (g_CurrentShot.aimCameraDistance + offset)) +
                 g_CurrentShot.ballPosition[AXIS_Z];
             ground = GetAimCameraGround(point[AXIS_X], point[AXIS_Z]);
-            if (ground < lowestGround) {
-                lowestGround = ground;
+            if (ground < highestGround) {
+                highestGround = ground;
             }
         }
 
         if (g_ShotFlags & SHOT_FLAG_NO_IMPACT_POINT) {
-            point[AXIS_Y] = lowestGround - NO_IMPACT_POINT_DROP +
+            point[AXIS_Y] = highestGround - NO_IMPACT_POINT_RISE +
                 (g_CurrentShot.aimCameraHeight * NO_IMPACT_POINT_HEIGHT_SCALE);
         }
         else {
-            point[AXIS_Y] = lowestGround + g_CurrentShot.aimCameraHeight;
+            point[AXIS_Y] = highestGround + g_CurrentShot.aimCameraHeight;
         }
 
-        riseMax = g_CurrentShot.aimCameraDistance / 1000;
-        riseMax *= riseMax;
-        riseMax /= AIM_CAMERA_RISE_DIVISOR;
-        if (g_CurrentShot.ballPosition[AXIS_Y] + riseMax < point[AXIS_Y]) {
-            point[AXIS_Y] = g_CurrentShot.ballPosition[AXIS_Y] + riseMax;
+        dropMax = g_CurrentShot.aimCameraDistance / 1000;
+        dropMax *= dropMax;
+        dropMax /= AIM_CAMERA_DROP_DIVISOR;
+        if (g_CurrentShot.ballPosition[AXIS_Y] + dropMax < point[AXIS_Y]) {
+            point[AXIS_Y] = g_CurrentShot.ballPosition[AXIS_Y] + dropMax;
         }
 
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_Y] = point[AXIS_Y] * COURSE_TO_WORLD_SCALE;
@@ -743,7 +744,7 @@ void PlaceShotCamera(void) {
                 g_CurrentShot.ballPosition[AXIS_X];
             point[AXIS_Z] = (sinf(heading) * (g_CurrentShot.aimCameraDistance + GREEN_LOOK_AHEAD)) +
                 g_CurrentShot.ballPosition[AXIS_Z];
-            point[AXIS_Y] = (lowestGround - GREEN_LOOK_RISE) -
+            point[AXIS_Y] = (highestGround - GREEN_LOOK_RISE) -
                 (g_CurrentShot.aimCameraHeight * GREEN_LOOK_HEIGHT_SCALE);
             g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Y] = point[AXIS_Y] * COURSE_TO_WORLD_SCALE;
         }
