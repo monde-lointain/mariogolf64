@@ -212,6 +212,18 @@ void ResetBallSimulations(void) {
     }
 }
 
+// Sends a rolling ball flying: it spins along its velocity, leaves the
+// ground and has its lift rotation rebuilt. It is a macro because
+// BuildLiftRotation is nested in StepBallSimulation.
+#define TakeOff(simulation, velocity, contact) \
+    { \
+        (simulation)->state = BALL_STATE_FLYING; \
+        (simulation)->spinHeading = atan2((velocity)[AXIS_Z], (velocity)[AXIS_X]); \
+        (contact) = 0; \
+        (simulation)->spinSpeed = IntLength2D((velocity)[AXIS_X], (velocity)[AXIS_Z]); \
+        BuildLiftRotation(); \
+    }
+
 // Moves the simulated ball through one step, with a second substep when the
 // ball bounces within the first 40% of its path. Each substep tests the path
 // against rings, the ground, billboards, the pin, the cup, walls and hole
@@ -1820,18 +1832,12 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                     velocity[AXIS_X] *= BURIED_BALL_SPEED_SCALE;
                     velocity[AXIS_Y] *= BURIED_BALL_SPEED_SCALE;
                     velocity[AXIS_Z] *= BURIED_BALL_SPEED_SCALE;
-                    simulation->state = BALL_STATE_FLYING;
-                    goto TAKE_OFF;
+                    TakeOff(simulation, velocity, contact);
+                    goto ROLLED;
                 }
 
                 if (simulation->position[AXIS_Y] + TAKE_OFF_HEIGHT < groundHeight) {
-                    simulation->state = BALL_STATE_FLYING;
-
-TAKE_OFF:
-                    simulation->spinHeading = atan2(velocity[AXIS_Z], velocity[AXIS_X]);
-                    contact = 0;
-                    simulation->spinSpeed = IntLength2D(velocity[AXIS_X], velocity[AXIS_Z]);
-                    BuildLiftRotation();
+                    TakeOff(simulation, velocity, contact);
                     goto ROLLED;
                 }
             }
