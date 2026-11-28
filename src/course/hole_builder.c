@@ -2364,11 +2364,11 @@ void PaintGroundTiles(void) {
 
     for (row = 0; row < MAP_ROW_COUNT; row++) {
         for (column = 0; column < MAP_COLUMN_COUNT;) {
-            texel = &(
-                (u16 *)&g_WorkArea.hole.tiles
-                    [(column / GROUND_TILE_TEXEL_SPAN) +
-                        (row / GROUND_TILE_TEXEL_SPAN * GROUND_TILE_COLUMN_COUNT)]
-            )[(row & MAP_TILE_MASK) * GROUND_TILE_TEXEL_SPAN];
+            texel = &TileTexelRun(g_WorkArea.hole
+                    .tiles
+                        [(column / GROUND_TILE_TEXEL_SPAN) +
+                            ((row / GROUND_TILE_TEXEL_SPAN) * GROUND_TILE_COLUMN_COUNT)]
+                    .texels)[(row & MAP_TILE_MASK) * GROUND_TILE_TEXEL_SPAN];
             for (texelIndex = 0; texelIndex < GROUND_TILE_TEXEL_SPAN; texelIndex++, column++) {
                 nearestCode = *nextCode++;
                 code = nearestCode;
