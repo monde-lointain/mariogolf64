@@ -124,9 +124,10 @@ typedef s8 HoleAssetKind8;
 // Where hole files are read to
 #define HOLE_FILE_BUFFER ((u8 *)FixedAddress(0x8030F800))
 
-#define TEXEL_RED_MASK 0xF800
-#define TEXEL_GREEN_MASK 0x7C0
-#define TEXEL_BLUE_MASK 0x3E
+// Each channel's bits, in place, in an RGBA16 texel
+#define TEXEL_RED_MASK (RGBA16_CHANNEL_MASK << RGBA16_RED_SHIFT)
+#define TEXEL_GREEN_MASK (RGBA16_CHANNEL_MASK << RGBA16_GREEN_SHIFT)
+#define TEXEL_BLUE_MASK (RGBA16_CHANNEL_MASK << RGBA16_BLUE_SHIFT)
 #define TEXEL_ALPHA_MASK 1
 // The texels in a tile's border: one before its texels and three after
 #define TILE_BORDER_BEFORE 1
