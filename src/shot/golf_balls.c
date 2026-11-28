@@ -864,6 +864,13 @@ enum BallSprite {
 
 typedef s32 BallSprite;
 
+// Per pin scale, a ball's sprite is centered this far above the ball's
+// position, as high as its model; its shadow, this far above the ground; and
+// its afterimages and the route points, this far above their positions
+#define BALL_SPRITE_RISE_PER_PIN_SCALE 0.3f
+#define SHADOW_RISE_PER_PIN_SCALE 0.06f
+#define AFTERIMAGE_RISE_PER_PIN_SCALE 0.27f
+
 // Balls nearer than this are not drawn
 #define BALL_NEAREST_DEPTH (-5)
 #define BALL_FULL_SPRITE_DEPTH (-86)
@@ -1145,13 +1152,14 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
 
             ballDepth = ProjectPoint(
                 ball->position[AXIS_X],
-                ball->position[AXIS_Y] - (g_PinVertexScale * 0.3f),
+                ball->position[AXIS_Y] - (g_PinVertexScale * BALL_SPRITE_RISE_PER_PIN_SCALE),
                 ball->position[AXIS_Z],
                 &ballPoint
             );
             shadowDepth = ProjectPoint(
                 ball->position[AXIS_X],
-                (groundHeight * COURSE_TO_WORLD_SCALE) - (g_PinVertexScale * 0.06f),
+                (groundHeight * COURSE_TO_WORLD_SCALE) -
+                    (g_PinVertexScale * SHADOW_RISE_PER_PIN_SCALE),
                 ball->position[AXIS_Z],
                 &shadowPoint
             );
@@ -1545,7 +1553,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         if (afterimage->alpha > 0) {
             afterimageProjectedDepth = ProjectPoint(
                 afterimage->position[AXIS_X],
-                afterimage->position[AXIS_Y] - (g_PinVertexScale * 0.27f),
+                afterimage->position[AXIS_Y] - (g_PinVertexScale * AFTERIMAGE_RISE_PER_PIN_SCALE),
                 afterimage->position[AXIS_Z],
                 &ballPoint
             );
@@ -1638,7 +1646,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
             routePointDepth = ProjectPoint(
                 g_HolePoints.routePoints[i][AXIS_X] * COURSE_TO_WORLD_SCALE,
                 (g_HolePoints.routePoints[i][AXIS_Y] * COURSE_TO_WORLD_SCALE) -
-                    (g_PinVertexScale * 0.27f),
+                    (g_PinVertexScale * AFTERIMAGE_RISE_PER_PIN_SCALE),
                 g_HolePoints.routePoints[i][AXIS_Z] * COURSE_TO_WORLD_SCALE,
                 &shadowPoint
             );
