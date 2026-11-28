@@ -2583,7 +2583,6 @@ void UsePrimitiveDepth(Boolean isPrimitiveDepthSet) {
 #define SUN_GLOW_IMAGE_SIZE 64
 #define SUN_GLOW_MASK 6
 #define SUN_MASK_TMEM 0x100
-#define LIGHT_YAW_TO_RADIANS ((f32)(FULL_TURN_RADIANS / 0x10000))
 static Mtx f_SkyModelMatrix;
 
 static u8 f_UnusedBufferAfterSkyMatrix[0x88] UNUSED;
@@ -2751,7 +2750,7 @@ void DrawSky(Gfx **displayListHead, f32 eyeY UNUSED, s32 unusedSetting UNUSED, s
     gDPPipeSync(gfx++);
     if (colors->hasLensFlare == TRUE) {
         angle = -g_SkyState.yaws[cameraIndex] - SUN_YAW_OFFSET -
-            (g_HoleSetup.conditions.lightYaw * LIGHT_YAW_TO_RADIANS);
+            BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw);
         if (angle > FULL_TURN_RADIANS) {
             angle -= FULL_TURN_RADIANS;
         }
