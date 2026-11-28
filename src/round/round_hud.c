@@ -2350,12 +2350,6 @@ void ResetBallTrail(void) {
 #define BallTrailSegmentColor(segment) \
     ((BALL_TRAIL_ALPHA - ((segment) / BALL_TRAIL_SEGMENTS_PER_FADE)) | BALL_TRAIL_COLOR)
 
-// Whether a trail segment from one point to the next has no length, and so
-// is left undrawn. Testing for a length with != and || changes the code.
-static inline Boolean IsZeroLengthSegment(f32 deltaX, f32 deltaY) {
-    return deltaX == 0.0f && deltaY == 0.0f;
-}
-
 // Draws the ball's trail through its recent positions as screen-space quads
 // that fade out with age. While g_BallTrailState is BALL_TRAIL_RECORDING it
 // also adds the ball's current position.
@@ -2443,7 +2437,7 @@ void DrawBallTrail(Gfx **displayListHead, CameraMatrices *matrices) {
                     f_BallTrailPoints[pointIndex + 1].depth != BALL_TRAIL_HIDDEN) {
                     deltaX = f_BallTrailPoints[pointIndex].x - f_BallTrailPoints[pointIndex + 1].x;
                     deltaY = f_BallTrailPoints[pointIndex].y - f_BallTrailPoints[pointIndex + 1].y;
-                    if (!IsZeroLengthSegment(deltaX, deltaY)) {
+                    if (!IsZeroLength2D(deltaX, deltaY)) {
                         scale =
                             BALL_TRAIL_HALF_WIDTH / sqrtf((deltaX * deltaX) + (deltaY * deltaY));
                         // The delta, scaled to the trail's half width and turned a

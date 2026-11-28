@@ -8,6 +8,8 @@
 
 #include <ultra64.h>
 
+#include "system/c_language.h"
+
 // Converts binary angles, where 0x10000 is a turn, to radians
 #define BINARY_ANGLE_TO_RADIANS (3.1415927f / 32768.0f)
 // Keeps a binary angle within one turn
@@ -99,6 +101,13 @@ typedef s32 WideBinaryAngle;
 #define HalfTowardZero(value) ((value) < 0.0f ? (value) + 0.5f : (value) - 0.5f)
 // value rounded up to a multiple of alignment, which is a power of two
 #define RoundUpTo(value, alignment) (((value) + (alignment) - 1) & ~((alignment) - 1))
+
+// Whether a 2D delta is zero on both axes, and so has no length. The game
+// tests this to skip drawing a line of no length; testing for a length with
+// != and || instead changes the code.
+static inline Boolean IsZeroLength2D(f32 x, f32 y) {
+    return x == 0.0f && y == 0.0f;
+}
 
 u32 IntLength3D(s32 x, s32 y, s32 z);
 u32 IntLength2D(s32 x, s32 y);

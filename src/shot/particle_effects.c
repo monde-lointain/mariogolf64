@@ -2689,10 +2689,7 @@ void DrawRain(Gfx **displayListHead, CameraMatrices *matrices) {
             if (streak->flags == 0) {
                 lengthX = streak->headScreenX - streak->tailScreenX;
                 lengthY = streak->headScreenY - streak->tailScreenY;
-                if (lengthX == 0.0f && lengthY == 0.0f) {
-                    // A streak with no length isn't drawn
-                }
-                else {
+                if (!IsZeroLength2D(lengthX, lengthY)) {
                     widthScale = RAINDROP_WIDTH / sqrtf((lengthX * lengthX) + (lengthY * lengthY));
                     gDPPipeSync(gfx++);
                     gDPSetPrimDepth(gfx++, streak->tailDepth, 0);
