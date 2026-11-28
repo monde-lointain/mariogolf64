@@ -304,11 +304,11 @@ static UNUSED_FUNCTION void ResetOpeningBallSimulations(void) {
 // cup's floor bounce is an integer division
 #define OPENING_LIFT_ANGLE_DEGREES 90.0f
 #define OPENING_CUP_SEARCH_SPAN 0xC00
-#define OPENING_CUP_IN_SOUND_SPEED_MAX 268.8f
+#define OPENING_CUP_IN_SOUND_SPEED_MAX (0.175f * UNITS_PER_DECIMETER)
 #define OPENING_CUP_IN_SOUND_FALL_SPEED_MAX KilometersPerHour(5)
 #define OPENING_CUP_PULL_DIRECTION_TILT 8384.0f
-#define OPENING_LIP_OUT_HEIGHT_MAX 307.2f
-#define OPENING_LIP_OUT_SPEED_MAX 4300.8f
+#define OPENING_LIP_OUT_HEIGHT_MAX (0.2f * UNITS_PER_DECIMETER)
+#define OPENING_LIP_OUT_SPEED_MAX (2.8f * UNITS_PER_DECIMETER)
 #define OPENING_WATER_STOP_DEPTH 0x12C00
 // Its cup floor halves the ball's falling speed in whole units
 #define OPENING_CUP_FLOOR_BOUNCE_DIVISOR 2
@@ -317,7 +317,7 @@ static UNUSED_FUNCTION void ResetOpeningBallSimulations(void) {
 // then this share of the way there.
 #define OPENING_BILLBOARD_HIT_SPEED_DIVISOR 2
 #define OPENING_FOLIAGE_RISE_SCALE 1.2f
-#define OPENING_WALL_BACK_OFF 614.4f
+#define OPENING_WALL_BACK_OFF (0.4f * UNITS_PER_DECIMETER)
 #define OPENING_WALL_HIT_STEP_SHARE 0.99f
 // A ball skips off the water only when it hits it faster than this and
 // its speed along the ground, at this ratio, is more than its impact's; a
