@@ -88,6 +88,10 @@ typedef struct RingCorners {
 static Boolean8 f_DimsTranslucentTriangles = FALSE;
 static s32 f_UnusedWordAfterDimmingFlag UNUSED = 0;
 static Boolean f_HasTestRing = FALSE;
+// How far DrawHoleTriangles has scrolled the blended texture's tiles, in the
+// quarter texels that tile sizes take. Each tile ends BLENDED_TEXTURE_SIZE
+// quarter texels past where it starts, a quarter of the texture's size, but the
+// tiles wrap without clamping, so their ends go unused.
 static s32 f_TextureScroll = 0;
 static Degrees f_RingAngle = 0.0f;
 static s32 f_UnusedWordAfterRingAngle UNUSED = 0;
