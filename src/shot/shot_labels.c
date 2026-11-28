@@ -129,9 +129,11 @@ typedef struct ShotLabel {
 // Per frame
 #define PIN_FLAG_WAVE_TICKS 4
 #define PIN_FLAG_WAVE_HALF 8
-// Off the green, the flag sits at this height over the cup
+// The flag marks a point this far above the cup, or the cup itself in free
+// look. It is drawn no higher on the screen than PIN_FLAG_TOP_Y, and there
+// when the point is below the screen.
+#define PIN_FLAG_RISE 0xB400
 #define PIN_FLAG_TOP_Y 40
-#define PIN_FLAG_DROP 0xB400
 
 // The images that the flag uses
 enum PinFlagImage {
@@ -964,7 +966,7 @@ void DrawAimGuides(CameraMatrices *matrices) {
         }
         else {
             position[AXIS_Y] =
-                (g_HoleSetup.cupPosition[AXIS_Y] - PIN_FLAG_DROP) * COURSE_TO_WORLD_SCALE;
+                (g_HoleSetup.cupPosition[AXIS_Y] - PIN_FLAG_RISE) * COURSE_TO_WORLD_SCALE;
         }
 
         if (ProjectPoint(position[AXIS_X], position[AXIS_Y], position[AXIS_Z], &point) < 0) {
