@@ -181,6 +181,26 @@ void FreeTextAssets(void);
 void ClearTextSlots(void);
 void PlaceGlyphGroup(s32 group, s32 fontSize, TextFlags flags, s32 x, s32 y, READ_ONLY char *text);
 void SetTextPaletteColor(s32 red, s32 green, s32 blue, s32 colorIndex);
+// Sets the text palette's first color to the player's own: red, cyan, yellow
+// or green for players one to four
+#define SetPlayerTextColor(playerIndex) \
+    { \
+        if ((playerIndex) == 0) { \
+            SetTextPaletteColor(255, 127, 127, 0); \
+        } \
+\
+        if ((playerIndex) == 1) { \
+            SetTextPaletteColor(0, 255, 255, 0); \
+        } \
+\
+        if ((playerIndex) == 2) { \
+            SetTextPaletteColor(255, 255, 0, 0); \
+        } \
+\
+        if ((playerIndex) == 3) { \
+            SetTextPaletteColor(63, 255, 63, 0); \
+        } \
+    }
 void SetTextSlotValue(s32 value, s32 slot, s32 valueIndex);
 void SetTextName(char *name);
 // SetTextSlot reads only each color's low byte, but its callers pass the

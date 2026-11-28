@@ -1747,21 +1747,7 @@ void DrawHandicaps(
         SetTextSlotValue(memory->handicapPlayer + 1, 0, 0);
 
         // The prompt names the player in the player's own color
-        if (memory->handicapPlayer == 0) {
-            SetTextPaletteColor(255, 127, 127, 0);
-        }
-
-        if (memory->handicapPlayer == 1) {
-            SetTextPaletteColor(0, 255, 255, 0);
-        }
-
-        if (memory->handicapPlayer == 2) {
-            SetTextPaletteColor(255, 255, 0, 0);
-        }
-
-        if (memory->handicapPlayer == 3) {
-            SetTextPaletteColor(63, 255, 63, 0);
-        }
+        SetPlayerTextColor(memory->handicapPlayer);
 
         SetTextSlot(
             HANDICAP_PROMPT_X,

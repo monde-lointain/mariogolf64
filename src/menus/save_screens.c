@@ -2652,21 +2652,7 @@ void DrawSavedGames(Gfx **displayListHead) {
                 SetTextSlotValue(f_HumanPlayerIndices[f_AssignedHumanCount] + 1, 0, 0);
 
                 // The prompt names the player in the player's own color
-                if (f_HumanPlayerIndices[f_AssignedHumanCount] == 0) {
-                    SetTextPaletteColor(255, 127, 127, 0);
-                }
-
-                if (f_HumanPlayerIndices[f_AssignedHumanCount] == 1) {
-                    SetTextPaletteColor(0, 255, 255, 0);
-                }
-
-                if (f_HumanPlayerIndices[f_AssignedHumanCount] == 2) {
-                    SetTextPaletteColor(255, 255, 0, 0);
-                }
-
-                if (f_HumanPlayerIndices[f_AssignedHumanCount] == 3) {
-                    SetTextPaletteColor(63, 255, 63, 0);
-                }
+                SetPlayerTextColor(f_HumanPlayerIndices[f_AssignedHumanCount]);
 
                 SetTextSlot(
                     CONTROLLER_PROMPT_X,
