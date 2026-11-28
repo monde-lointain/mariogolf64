@@ -4671,7 +4671,6 @@ void DrawClubTournamentResults(Gfx **displayListHead) {
 #define FINAL_RESULTS_TITLE_BOB_STEP (M_PI / 18)
 // A texture coordinate of this many units steps one texel
 #define TEXEL_UNITS 32
-#define SUBTEXEL_STEPS 16.0f
 // The portrait animations load their faces only every fourth draw
 #define FACE_FRAME_DRAWS_MASK 3
 #define RESULTS_FACE_ANIMATION_FRAME_COUNT 5
@@ -4848,8 +4847,8 @@ void DrawRoundResults(Gfx **displayListHead) {
         gDPSetTextureLUT(gfx++, G_TT_RGBA16);
         gDPPipeSync(gfx++);
         gDPSetTextureFilter(gfx++, G_TF_AVERAGE);
-        titleSubtexelS = (s32)(SUBTEXEL_STEPS - ((titleX - left) * SUBTEXEL_STEPS));
-        titleSubtexelT = (s32)(SUBTEXEL_STEPS - ((titleY - top) * SUBTEXEL_STEPS));
+        titleSubtexelS = (s32)(HALF_TEXEL - ((titleX - left) * HALF_TEXEL));
+        titleSubtexelT = (s32)(HALF_TEXEL - ((titleY - top) * HALF_TEXEL));
         textureS = titleSubtexelS * 2;
         textureT = titleSubtexelT * 2;
         f_TitleBobAngle += FINAL_RESULTS_TITLE_BOB_STEP;
