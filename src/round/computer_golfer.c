@@ -2007,7 +2007,7 @@ void ChooseLongShot(
     s32 *targetZ,
     ShotMode *shotMode
 ) {
-    s32 pad[44] UNUSED;
+    s32 unusedWords[44] UNUSED;
     ShotMode shotModes[STROKE_SHOT_MODE_COUNT];
     s32 index;
     ShotMode normalMode;
