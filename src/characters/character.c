@@ -2254,12 +2254,17 @@ void DrawCharacterAndShadow(CameraMatrices *matrices, s32 cameraIndex, s32 slotI
         }
 
         if (g_ImpactFlashState != IMPACT_FLASH_NONE) {
-            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.col[0] = g_ImpactFlashLevel;
-            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.col[1] = g_ImpactFlashLevel;
-            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.col[2] = g_ImpactFlashLevel / 2;
-            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.colc[0] = g_ImpactFlashLevel;
-            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.colc[1] = g_ImpactFlashLevel;
-            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.colc[2] = g_ImpactFlashLevel / 2;
+            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.col[RED_CHANNEL] = g_ImpactFlashLevel;
+            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.col[GREEN_CHANNEL] =
+                g_ImpactFlashLevel;
+            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.col[BLUE_CHANNEL] =
+                g_ImpactFlashLevel / 2;
+            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.colc[RED_CHANNEL] =
+                g_ImpactFlashLevel;
+            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.colc[GREEN_CHANNEL] =
+                g_ImpactFlashLevel;
+            f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.colc[BLUE_CHANNEL] =
+                g_ImpactFlashLevel / 2;
             f_ImpactFlashLights[g_DrawBufferIndex ^ 1].l[1].l.dir[AXIS_X] =
                 sinf(GetImpactFlashYaw(
                     slot->rotation[AXIS_Y],
