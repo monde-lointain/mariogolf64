@@ -768,7 +768,7 @@ void UpdateGolfBalls(void) {
                 newestAfterimage->position[AXIS_Y] = ball->position[AXIS_Y];
                 newestAfterimage->position[AXIS_Z] = ball->position[AXIS_Z];
                 if (ball->isInCup == TRUE) {
-                    newestAfterimage->isInCup = ball->isInCup;
+                    newestAfterimage->isInCup = TRUE;
                 }
                 else {
                     newestAfterimage->isInCup = FALSE;
