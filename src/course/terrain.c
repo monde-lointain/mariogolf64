@@ -1839,8 +1839,8 @@ s32 CrossProductXZ(s32 originX, s32 originZ, s32 firstX, s32 firstZ, s32 secondX
 #define GROUND_ERROR_ROW 11
 
 // Finds the ground triangle under a point and copies its corners. Returns
-// 0, or -1 off the ground.
-s32 FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle) {
+// OUTCOME_FAILED off the ground.
+Outcome FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle) {
     s32 baseColumn;
     s32 baseRow;
     s32 slotColumn;
@@ -1859,7 +1859,7 @@ s32 FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle) {
             0;
     }
 
-    inline s32 ContainsPoint(Vtx * first, Vtx * second, Vtx * third) {
+    inline Boolean ContainsPoint(Vtx * first, Vtx * second, Vtx * third) {
         if (IsOutsideEdge(first, second) ||
             IsOutsideEdge(second, third) ||
             IsOutsideEdge(third, first)) {
@@ -1880,15 +1880,15 @@ s32 FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle) {
 
     if (g_GameState.isMiniGolf) {
         if ((u32)x > MINI_GOLF_GROUND_SIZE - 1) {
-            return -1;
+            return OUTCOME_FAILED;
         }
 
         if ((u32)z > MINI_GOLF_GROUND_SIZE - 1) {
-            return -1;
+            return OUTCOME_FAILED;
         }
     }
     else if ((u32)x > GROUND_WIDTH - 1 || (u32)z > GROUND_LENGTH - 1) {
-        return -1;
+        return OUTCOME_FAILED;
     }
 
     if (g_GameState.isMiniGolf) {
@@ -1919,18 +1919,18 @@ s32 FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle) {
             corners[1] = GetGroundPoint(column + 1, row);
             corners[2] = GetGroundPoint(column, row + 1);
             if (ContainsPoint(corners[0], corners[1], corners[2])) {
-                return 0;
+                return OUTCOME_OK;
             }
 
             corners[3] = GetGroundPoint(column + 1, row + 1);
             if (ContainsPoint(corners[1], corners[3], corners[2])) {
-                return 0;
+                return OUTCOME_OK;
             }
         }
     }
 
     PrintDebugText("GetHeightInfo", GROUND_ERROR_COLUMN, GROUND_ERROR_ROW);
-    return -1;
+    return OUTCOME_FAILED;
 }
 
 Boolean AreTrianglesDifferent(PlaneTriangle *first, PlaneTriangle *second) {

@@ -1691,7 +1691,7 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                 simulation->position[AXIS_X],
                 simulation->position[AXIS_Z],
                 &triangle
-            ) == 0) {
+            ) == OUTCOME_OK) {
             contact = STEP_FLAG_GROUND_HIT;
         }
 
@@ -2161,7 +2161,7 @@ SETTLE:
                         simulation->position[AXIS_X],
                         simulation->position[AXIS_Z],
                         &ground
-                    ) == 0 &&
+                    ) == OUTCOME_OK &&
                     GetTrianglePlane(&ground, &plane) == OUTCOME_OK &&
                     IsDropSlope(plane)) {
                     simulation->dropPosition[AXIS_X] = simulation->position[AXIS_X];
