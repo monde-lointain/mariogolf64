@@ -1664,8 +1664,7 @@ void UpdateClubWindow(void) {
                 StartLoadingChosenHole();
                 g_ChoosingPlayerIndex = 1;
                 g_GameState.playerCount = 1;
-                buttons = g_ControllerStates[0].buttons | g_ControllerStates[1].buttons |
-                    g_ControllerStates[2].buttons | g_ControllerStates[3].buttons;
+                buttons = OnAnyController(buttons);
                 // The held C buttons pick the player's colors
                 if (buttons & L_CBUTTONS) {
                     g_Players[0].paletteIndex = LEFT_C_PALETTE;
@@ -1885,8 +1884,7 @@ void DrawClubTournament(Gfx **displayListHead) {
             // The held C buttons pick which of the tournament's pictures shows
             if (windowStyle == (CLUB_WINDOW_STYLE_PICTURE | CLUB_WINDOW_STYLE_NINTENDO) &&
                 GetWipeKind() == WIPE_NONE) {
-                buttons = g_ControllerStates[0].buttons | g_ControllerStates[1].buttons |
-                    g_ControllerStates[2].buttons | g_ControllerStates[3].buttons;
+                buttons = OnAnyController(buttons);
                 if (buttons & L_CBUTTONS) {
                     LoadMenuWindowPalette(GetClubTournamentCharacter(), MENU_WINDOW_PALETTE_C_LEFT);
                 }
@@ -1921,8 +1919,7 @@ void DrawClubTournament(Gfx **displayListHead) {
                 CLUB_WINDOW_STYLE_PICTURE :
                 CLUB_WINDOW_STYLE_PLAIN;
             if (windowStyle != CLUB_WINDOW_STYLE_PLAIN && GetWipeKind() == WIPE_NONE) {
-                buttons = g_ControllerStates[0].buttons | g_ControllerStates[1].buttons |
-                    g_ControllerStates[2].buttons | g_ControllerStates[3].buttons;
+                buttons = OnAnyController(buttons);
                 if (buttons & L_CBUTTONS) {
                     LoadMenuWindowPalette(GetClubTournamentCharacter(), MENU_WINDOW_PALETTE_C_LEFT);
                 }

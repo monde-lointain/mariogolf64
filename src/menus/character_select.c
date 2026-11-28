@@ -495,9 +495,7 @@ StickDiagonal GetStickDiagonal(void) {
     s8 anyStick;
 
     GetMenuMemory();
-    anyStick = g_ControllerStates[3].stickX |
-        (g_ControllerStates[2].stickX |
-            (g_ControllerStates[0].stickX | g_ControllerStates[1].stickX));
+    anyStick = OnAnyController(stickX);
     stickX = f_PreviousStickX ^ anyStick;
     stickX &= anyStick;
     if (f_PreviousStickX == stickX) {
@@ -511,9 +509,7 @@ StickDiagonal GetStickDiagonal(void) {
         f_PreviousStickX = stickX;
     }
 
-    anyStick = g_ControllerStates[3].stickY |
-        (g_ControllerStates[2].stickY |
-            (g_ControllerStates[0].stickY | g_ControllerStates[1].stickY));
+    anyStick = OnAnyController(stickY);
     stickY = f_PreviousStickY ^ anyStick;
     stickY &= anyStick;
     if (f_PreviousStickY == stickY) {
@@ -1239,9 +1235,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
         f_PreviewedPalette = NO_PALETTE;
     }
     else {
-        button = g_ControllerStates[3].buttons |
-            (g_ControllerStates[2].buttons |
-                (g_ControllerStates[0].buttons | g_ControllerStates[1].buttons));
+        button = OnAnyController(buttons);
         if (button & U_CBUTTONS) {
             paletteIndex = UP_C_PALETTE;
         }
@@ -1325,10 +1319,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
         }
 
         // Set only where A with R would leave the player without a controller
-        if (((g_ControllerStates[3].buttons |
-                 (g_ControllerStates[2].buttons |
-                     (g_ControllerStates[0].buttons | g_ControllerStates[1].buttons))) &
-                R_TRIG) &&
+        if ((OnAnyController(buttons) & R_TRIG) &&
             memory->characterRows[playerIndex] != GAME_BOY_CHARACTER_ROW &&
             (u8)canChooseMarked == FALSE) {
             if (g_ChosenPlayerCount >= PLAYER_COUNT_WITHOUT_CONTROLLER_MIN) {
@@ -1352,10 +1343,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
             f_IsComputerButtonHeld = FALSE;
         }
 
-        if (((g_ControllerStates[3].buttons |
-                 (g_ControllerStates[2].buttons |
-                     (g_ControllerStates[0].buttons | g_ControllerStates[1].buttons))) &
-                Z_OR_L_BUTTONS) &&
+        if ((OnAnyController(buttons) & Z_OR_L_BUTTONS) &&
             memory->characterRows[playerIndex] != GAME_BOY_CHARACTER_ROW) {
             f_IsLeftyButtonHeld = TRUE;
         }

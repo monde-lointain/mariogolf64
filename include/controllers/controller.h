@@ -48,6 +48,12 @@ typedef struct MenuRepeatState {
 // The game's view of the controller in each port
 extern ControllerState g_ControllerStates[MAXCONTROLLERS];
 
+// A ControllerState member's bits ORed across the four ports, such as the
+// buttons held on any controller
+#define OnAnyController(member) \
+    (g_ControllerStates[0].member | g_ControllerStates[1].member | g_ControllerStates[2].member | \
+        g_ControllerStates[3].member)
+
 // Readings of each port this frame and the last
 extern NUContData g_ControllerData[MAXCONTROLLERS];
 extern NUContData g_PreviousControllerData[MAXCONTROLLERS];
