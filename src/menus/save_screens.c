@@ -2415,7 +2415,7 @@ void DrawSavedGames(Gfx **displayListHead) {
                     gDPLoadTextureBlock(
                         gfx++,
                         TextureAddress(
-                            modeImage + LARGE_PALETTED_TEXELS_OFFSET +
+                            LargeImageTexels(modeImage) +
                             (index * MODE_ICON_WIDTH * MODE_ICON_STRIP_HEIGHT)
                         ),
                         G_IM_FMT_CI,

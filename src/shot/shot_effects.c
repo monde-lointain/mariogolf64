@@ -260,7 +260,7 @@ void LoadShotEffectImages(void) {
     OpenEncodedAsset(ASSET_SHARED_EFFECT_IMAGE, &asset);
     ReadEncodedAsset(g_SharedEffectImages, &asset);
     OpenEncodedAsset(ASSET_SHARED_EFFECT_SECOND_IMAGE, &asset);
-    ReadEncodedAsset(g_SharedEffectImages + SHARED_EFFECT_SECOND_IMAGE_OFFSET, &asset);
+    ReadEncodedAsset(ImageAt(g_SharedEffectImages, SHARED_EFFECT_SECOND_IMAGE_OFFSET), &asset);
 }
 
 void FreeShotEffectImages(void) {

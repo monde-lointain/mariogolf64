@@ -3475,8 +3475,10 @@ void DrawShotEffect(Gfx **displayListHead) {
             f_SparkTrailFrame = (f_SparkTrailFrame + 1) % SPARK_TRAIL_FRAME_COUNT;
             OpenEncodedAsset(f_SparkTrailFrameAssets[f_SparkTrailFrame], &asset);
             ReadEncodedAsset(
-                g_SharedEffectImages + SPARK_TRAIL_FRAMES_OFFSET +
-                    (f_SparkTrailBufferIndex * SPARK_TRAIL_FRAME_SIZE),
+                ImageAt(
+                    g_SharedEffectImages,
+                    SPARK_TRAIL_FRAMES_OFFSET + (f_SparkTrailBufferIndex * SPARK_TRAIL_FRAME_SIZE)
+                ),
                 &asset
             );
             f_SparkTrailBufferIndex ^= 1;
@@ -3536,7 +3538,7 @@ void DrawShotEffect(Gfx **displayListHead) {
         gSPVertex(gfx++, f_SparkTrailVertices, ARRAY_COUNT(f_SparkTrailVertices), 0);
         gDPLoadTextureBlock_4b(
             gfx++,
-            TextureAddress(ImageBody(g_SharedEffectImages + SPARK_TRAIL_FRAMES_OFFSET)),
+            TextureAddress(ImageBodyAt(g_SharedEffectImages, SPARK_TRAIL_FRAMES_OFFSET)),
             G_IM_FMT_I,
             SPARK_TRAIL_FRAME_WIDTH,
             SPARK_TRAIL_FRAME_HEIGHT,
@@ -3566,9 +3568,10 @@ void DrawShotEffect(Gfx **displayListHead) {
         gDPPipeSync(gfx++);
         gDPLoadTextureBlock_4b(
             gfx++,
-            TextureAddress(
-                ImageBody(g_SharedEffectImages + SPARK_TRAIL_FRAMES_OFFSET + SPARK_TRAIL_FRAME_SIZE)
-            ),
+            TextureAddress(ImageBodyAt(
+                g_SharedEffectImages,
+                SPARK_TRAIL_FRAMES_OFFSET + SPARK_TRAIL_FRAME_SIZE
+            )),
             G_IM_FMT_I,
             SPARK_TRAIL_FRAME_WIDTH,
             SPARK_TRAIL_FRAME_HEIGHT,

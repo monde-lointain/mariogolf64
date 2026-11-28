@@ -1882,7 +1882,7 @@ void InitSkyColors(void) {
         OpenEncodedAsset(ASSET_SKY_IMAGE_2_FIRST_HALF, &asset);
         ReadEncodedAsset(g_SkyImage, &asset);
         OpenEncodedAsset(ASSET_SKY_IMAGE_2_SECOND_HALF, &asset);
-        ReadEncodedAsset(g_SkyImage + SKY_IMAGE_HALF_OFFSET, &asset);
+        ReadEncodedAsset(ImageAt(g_SkyImage, SKY_IMAGE_HALF_OFFSET), &asset);
     }
 
     OpenEncodedAsset(f_CourseSkyImageAssets[GetCourseRecordIndex()], &asset);
@@ -2841,7 +2841,7 @@ void DrawSky(Gfx **displayListHead, f32 eyeY UNUSED, s32 unusedSetting UNUSED, s
                 );
                 gDPLoadMultiBlock_4b(
                     gfx++,
-                    TextureAddress(ImageBody(g_SkyImage + SKY_IMAGE_HALF_OFFSET)),
+                    TextureAddress(ImageBodyAt(g_SkyImage, SKY_IMAGE_HALF_OFFSET)),
                     SUN_MASK_TMEM,
                     1,
                     G_IM_FMT_I,

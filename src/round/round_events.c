@@ -3058,21 +3058,21 @@ void LoadContactImages(Player *player) {
         case CONTACT_STYLE_WARIO:
         case CONTACT_STYLE_GAME_BOY_BALL_7:
             OpenEncodedAsset(ASSET_WARIO_CONTACT_IMAGE, &asset);
-            ReadEncodedAsset(g_SharedEffectImages + CONTACT_IMAGE_OFFSET, &asset);
+            ReadEncodedAsset(ImageAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET), &asset);
             OpenEncodedAsset(ASSET_WARIO_CONTACT_SECOND_IMAGE, &asset);
-            ReadEncodedAsset(g_SharedEffectImages + CONTACT_SECOND_IMAGE_OFFSET, &asset);
+            ReadEncodedAsset(ImageAt(g_SharedEffectImages, CONTACT_SECOND_IMAGE_OFFSET), &asset);
             break;
         case CONTACT_STYLE_RAINBOW:
             OpenEncodedAsset(ASSET_RAINBOW_CONTACT_IMAGE, &asset);
-            ReadEncodedAsset(g_SharedEffectImages + CONTACT_IMAGE_OFFSET, &asset);
+            ReadEncodedAsset(ImageAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET), &asset);
             break;
         case CONTACT_STYLE_MARIO:
             OpenEncodedAsset(ASSET_MARIO_CONTACT_IMAGE, &asset);
-            ReadEncodedAsset(g_SharedEffectImages + CONTACT_IMAGE_OFFSET, &asset);
+            ReadEncodedAsset(ImageAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET), &asset);
             break;
         case CONTACT_STYLE_BOWSER:
             OpenEncodedAsset(ASSET_BOWSER_CONTACT_IMAGE, &asset);
-            ReadEncodedAsset(g_SharedEffectImages + CONTACT_IMAGE_OFFSET, &asset);
+            ReadEncodedAsset(ImageAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET), &asset);
             break;
     }
 }
@@ -3095,9 +3095,6 @@ void LoadContactImages(Player *player) {
 // f_ContactTrailHead
 #define CONTACT_TRAIL_LENGTH 80
 #define CONTACT_RIBBON_SCALE 0.1f
-#define CONTACT_PALETTE_SIZE 0x200
-#define CONTACT_IMAGE_PIXELS_OFFSET \
-    (CONTACT_IMAGE_OFFSET + IMAGE_HEADER_SIZE + CONTACT_PALETTE_SIZE)
 #define CONTACT_PUTT_IMAGE_OFFSET 0x648
 #define CONTACT_SPIN_DEGREES_PER_FRAME 70.0f
 #define CONTACT_SPIN_SCALE_PER_ALPHA (1.0f / 512)
@@ -3391,11 +3388,11 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
             gDPSetTextureLUT(gfx++, G_TT_RGBA16);
             gDPLoadTLUT_pal256(
                 gfx++,
-                TextureAddress(ImagePalette(g_SharedEffectImages + CONTACT_IMAGE_OFFSET))
+                TextureAddress(ImagePaletteAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET))
             );
             gDPLoadTextureBlock(
                 gfx++,
-                TextureAddress(g_SharedEffectImages + CONTACT_IMAGE_PIXELS_OFFSET),
+                TextureAddress(LargeImageTexelsAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET)),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 RAINBOW_CONTACT_IMAGE_WIDTH,
@@ -3417,11 +3414,11 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
             gDPSetTextureLUT(gfx++, G_TT_RGBA16);
             gDPLoadTLUT_pal256(
                 gfx++,
-                TextureAddress(ImagePalette(g_SharedEffectImages + CONTACT_IMAGE_OFFSET))
+                TextureAddress(ImagePaletteAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET))
             );
             gDPLoadTextureBlock(
                 gfx++,
-                TextureAddress(g_SharedEffectImages + CONTACT_IMAGE_PIXELS_OFFSET),
+                TextureAddress(LargeImageTexelsAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET)),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 BOWSER_CONTACT_IMAGE_WIDTH,
@@ -3439,7 +3436,7 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
             f_ContactStyle == CONTACT_STYLE_GAME_BOY_BALL_7) {
             gDPLoadTextureBlock_4b(
                 gfx++,
-                TextureAddress(ImageBody(g_SharedEffectImages + CONTACT_IMAGE_OFFSET)),
+                TextureAddress(ImageBodyAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET)),
                 G_IM_FMT_I,
                 WARIO_CONTACT_IMAGE_WIDTH,
                 WARIO_CONTACT_IMAGE_HEIGHT,
@@ -3473,7 +3470,7 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
         else if (f_ContactStyle == CONTACT_STYLE_PUTT) {
             gDPLoadTextureBlock_4b(
                 gfx++,
-                TextureAddress(ImageBody(g_SharedEffectImages + CONTACT_PUTT_IMAGE_OFFSET)),
+                TextureAddress(ImageBodyAt(g_SharedEffectImages, CONTACT_PUTT_IMAGE_OFFSET)),
                 G_IM_FMT_I,
                 PUTT_CONTACT_IMAGE_WIDTH,
                 PUTT_CONTACT_IMAGE_HEIGHT,
@@ -3514,7 +3511,7 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
                 f_ContactStyle == CONTACT_STYLE_GAME_BOY_BALL_7) {
                 gDPLoadTextureBlock_4b(
                     gfx++,
-                    TextureAddress(ImageBody(g_SharedEffectImages + CONTACT_SECOND_IMAGE_OFFSET)),
+                    TextureAddress(ImageBodyAt(g_SharedEffectImages, CONTACT_SECOND_IMAGE_OFFSET)),
                     G_IM_FMT_I,
                     WARIO_CONTACT_IMAGE_WIDTH,
                     WARIO_CONTACT_IMAGE_HEIGHT,
@@ -3547,12 +3544,12 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
             gDPSetTextureLUT(gfx++, G_TT_RGBA16);
             gDPLoadTLUT_pal256(
                 gfx++,
-                TextureAddress(ImagePalette(g_SharedEffectImages + CONTACT_IMAGE_OFFSET))
+                TextureAddress(ImagePaletteAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET))
             );
             gDPSetPrimColor(gfx++, 0, 0, 255, 255, 255, CONTACT_SPIN_ALPHA);
             gDPLoadTextureBlock(
                 gfx++,
-                TextureAddress(g_SharedEffectImages + CONTACT_IMAGE_PIXELS_OFFSET),
+                TextureAddress(LargeImageTexelsAt(g_SharedEffectImages, CONTACT_IMAGE_OFFSET)),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 MARIO_CONTACT_IMAGE_WIDTH,
