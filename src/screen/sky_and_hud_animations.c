@@ -3163,8 +3163,10 @@ void DrawBackdrop(Gfx **displayListHead, CameraView *view, s32 cameraIndex) {
     else {
         // A smaller view scales the strips by its zoom
         inverseZoom = 1.0f / view->zoom;
-        texelStepX = inverseZoom * 1024.0f;
-        texelStepY = inverseZoom * 2048.0f;
+        texelStepX = inverseZoom * TEXEL_STEP_ONE;
+        // At a zoom of 1, each line steps down two of the image's rows, where
+        // the full view steps down one
+        texelStepY = inverseZoom * (2 * TEXEL_STEP_ONE);
         if (f_IsPrimitiveDepthSet) {
             gDPSetPrimDepth(gfx++, 0x7FF3, 0);
             gDPPipeSync(gfx++);
