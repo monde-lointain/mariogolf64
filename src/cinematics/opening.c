@@ -83,7 +83,7 @@ typedef s32 OpeningBallImage;
 #define OPENING_BALL_STRIP_SIZE (OPENING_BALL_IMAGE_WIDTH * OPENING_BALL_STRIP_HEIGHT)
 // The scale that a slot starts at
 #define OPENING_BALL_NORMAL_SCALE 1.0f
-// A ball at this scale sits a little higher, with its shadow lower
+// A ball at this scale sits a little lower, with its shadow higher
 #define OPENING_BALL_LARGE_SCALE 3.0f
 
 // Ends the opening
@@ -3761,15 +3761,15 @@ void LoadOpeningBall(OpeningBallImage image, s32 slot) {
 
 // Every ball model is scaled by this much
 #define OPENING_BALL_MODEL_SCALE 0.7f
-// How far below the ground an in-air or large ball's shadow sits
-#define OPENING_BALL_IN_AIR_SHADOW_DROP 0.25f
-#define OPENING_BALL_LARGE_SHADOW_DROP 1.0f
-#define PROJECTED_BALL_LARGE_SHADOW_DROP 2.0f
-// How far above the ground a large ball sits
-#define OPENING_BALL_LARGE_LIFT 0.5f
-// The Mario image turns about a point this far below the logo ball
-#define LOGO_BALL_MARIO_DROP 1.5f
-#define PROJECTED_LOGO_BALL_MARIO_DROP 1.7f
+// How far above the ground an in-air or large ball's shadow sits
+#define OPENING_BALL_IN_AIR_SHADOW_RISE 0.25f
+#define OPENING_BALL_LARGE_SHADOW_RISE 1.0f
+#define PROJECTED_BALL_LARGE_SHADOW_RISE 2.0f
+// How much lower than a smaller ball a large ball is drawn
+#define OPENING_BALL_LARGE_DROP 0.5f
+// The Mario image turns about a point this far above the logo ball's position
+#define LOGO_BALL_MARIO_RISE 1.5f
+#define PROJECTED_LOGO_BALL_MARIO_RISE 1.7f
 #define LOGO_BALL_MARIO_SCALE 0.55f
 #define PROJECTED_LOGO_BALL_MARIO_SCALE 0.6f
 // The Mario image's offset from the point it turns about, before scaling
@@ -3821,7 +3821,7 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
                     guTranslate(
                         &f_OpeningBallShadowMatrices[slot][g_DrawBufferIndex],
                         position[AXIS_X],
-                        position[AXIS_Y] - OPENING_BALL_IN_AIR_SHADOW_DROP,
+                        position[AXIS_Y] - OPENING_BALL_IN_AIR_SHADOW_RISE,
                         position[AXIS_Z]
                     );
                 }
@@ -3829,7 +3829,7 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
                     guTranslate(
                         &f_OpeningBallShadowMatrices[slot][g_DrawBufferIndex],
                         position[AXIS_X],
-                        position[AXIS_Y] - OPENING_BALL_LARGE_SHADOW_DROP,
+                        position[AXIS_Y] - OPENING_BALL_LARGE_SHADOW_RISE,
                         position[AXIS_Z]
                     );
                 }
@@ -3920,7 +3920,7 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
                 }
 
                 if (f_OpeningBallScales[slot] == OPENING_BALL_LARGE_SCALE) {
-                    position[AXIS_Y] += OPENING_BALL_LARGE_LIFT;
+                    position[AXIS_Y] += OPENING_BALL_LARGE_DROP;
                 }
 
                 guTranslate(
@@ -4086,7 +4086,7 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
                     guTranslate(
                         &f_LogoBallMarioTranslations[g_DrawBufferIndex],
                         f_OpeningBallPositions[slot][AXIS_X],
-                        f_OpeningBallPositions[slot][AXIS_Y] - LOGO_BALL_MARIO_DROP,
+                        f_OpeningBallPositions[slot][AXIS_Y] - LOGO_BALL_MARIO_RISE,
                         f_OpeningBallPositions[slot][AXIS_Z]
                     );
                     gDPPipeSync(gfx++);
@@ -4230,14 +4230,14 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
                         ) *
                         COURSE_TO_WORLD_SCALE;
                     if (f_OpeningBallScales[slot] == OPENING_BALL_LARGE_SCALE) {
-                        f_ProjectedBallPosition[AXIS_Y] -= PROJECTED_BALL_LARGE_SHADOW_DROP;
+                        f_ProjectedBallPosition[AXIS_Y] -= PROJECTED_BALL_LARGE_SHADOW_RISE;
                     }
 
                     if (f_OpeningBallStates[slot] == OPENING_BALL_IN_AIR) {
                         guTranslate(
                             &f_ProjectedShadowMatrices[g_DrawBufferIndex][slot],
                             f_ProjectedBallPosition[AXIS_X],
-                            f_ProjectedBallPosition[AXIS_Y] - OPENING_BALL_IN_AIR_SHADOW_DROP,
+                            f_ProjectedBallPosition[AXIS_Y] - OPENING_BALL_IN_AIR_SHADOW_RISE,
                             f_ProjectedBallPosition[AXIS_Z]
                         );
                     }
@@ -4532,7 +4532,7 @@ void DrawOpeningBalls(Gfx **displayListHead, CameraMatrices *matrices) {
                         guTranslate(
                             &f_ProjectedLogoBallMarioTranslations[g_DrawBufferIndex],
                             f_OpeningBallPositions[slot][AXIS_X],
-                            f_OpeningBallPositions[slot][AXIS_Y] - PROJECTED_LOGO_BALL_MARIO_DROP,
+                            f_OpeningBallPositions[slot][AXIS_Y] - PROJECTED_LOGO_BALL_MARIO_RISE,
                             f_OpeningBallPositions[slot][AXIS_Z]
                         );
                         gDPPipeSync(gfx++);
