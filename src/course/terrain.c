@@ -129,9 +129,10 @@ typedef struct FlagPanel {
 #define WATER_PROBE_REACH 3072000
 #define MINI_GOLF_WATER_PROBE_REACH 614400
 #define WaterProbeHeight(fraction, reach) (((fraction) * (2.0f * (reach))) + -(f32)(reach))
-// Raises the water's height for the surface test, or lowers it when asked
+// Lowers the water's surface for the surface test, or raises it when asked.
+// Course y grows downward, so the bias that lowers it is positive.
 #define WATER_BIAS 0x266
-#define LOWERED_WATER_BIAS (-0x600)
+#define RAISED_WATER_BIAS (-0x600)
 
 // A point within this of the ground's edges, 1 m, has no surface
 #define SURFACE_EDGE_MARGIN ((s32)UNITS_PER_METER)
@@ -483,7 +484,7 @@ void GetSurfacePercentRange(SurfaceTraits *surfaceTraits, Club *club, s32 *range
 
 // Mini-golf's GetSurface. It weighs the four nearest codes like
 // FindSurface but returns the first.
-Surface GetMiniGolfSurface(s32 x, s32 z, Boolean lowersWaterLevel) {
+Surface GetMiniGolfSurface(s32 x, s32 z, Boolean raisesWaterLevel) {
     s8 surfaces[NEAREST_CODE_COUNT];
     f32 weights[NEAREST_CODE_COUNT] UNUSED;
     PlaneTriangle hit;
@@ -519,8 +520,8 @@ Surface GetMiniGolfSurface(s32 x, s32 z, Boolean lowersWaterLevel) {
             &fraction
         )) {
         waterBias = WATER_BIAS;
-        if (lowersWaterLevel) {
-            waterBias = LOWERED_WATER_BIAS;
+        if (raisesWaterLevel) {
+            waterBias = RAISED_WATER_BIAS;
         }
 
         if (IsGameFlagSet(GAME_FLAG_RANDOM_FRAMEBUFFER_COUNT)) {
@@ -630,7 +631,7 @@ f32 ConvertToFloat(s32 value) {
 
 // Returns the surface at a point: water if the water is above the ground,
 // otherwise the heaviest of the four nearest codes' surfaces.
-Surface FindSurface(s32 x, s32 z, Boolean lowersWaterLevel) {
+Surface FindSurface(s32 x, s32 z, Boolean raisesWaterLevel) {
     s8 surfaces[NEAREST_CODE_COUNT];
     f32 weights[NEAREST_CODE_COUNT];
     PlaneTriangle hit;
@@ -653,7 +654,7 @@ Surface FindSurface(s32 x, s32 z, Boolean lowersWaterLevel) {
     f32 bestWeight;
 
     if (g_GameState.isMiniGolf) {
-        return GetMiniGolfSurface(x, z, lowersWaterLevel);
+        return GetMiniGolfSurface(x, z, raisesWaterLevel);
     }
 
     if (IsInSurfaceEdgeMargin(x, GROUND_WIDTH)) {
@@ -668,8 +669,8 @@ Surface FindSurface(s32 x, s32 z, Boolean lowersWaterLevel) {
         char unusedText[0x80] UNUSED;
 
         waterBias = WATER_BIAS;
-        if (lowersWaterLevel) {
-            waterBias = LOWERED_WATER_BIAS;
+        if (raisesWaterLevel) {
+            waterBias = RAISED_WATER_BIAS;
         }
 
         if ((s32)(WaterProbeHeight(fraction, WATER_PROBE_REACH) + waterBias) <

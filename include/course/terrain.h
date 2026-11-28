@@ -403,7 +403,7 @@ s32 GetTerrainCodeColor(TerrainCode code);
 Outcome GetTriangleIntegerPlane(PlaneTriangle *triangle, IntegerPlane *plane);
 TerrainCode GetColorTerrainCode(s32 color);
 s32 BlendSurfaceMapColor(s32 x, s32 z, Surface surface);
-Surface FindSurface(s32 x, s32 z, Boolean lowersWaterLevel);
+Surface FindSurface(s32 x, s32 z, Boolean raisesWaterLevel);
 Surface GetSurface(s32 x, s32 z);
 Outcome FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle);
 s32 GetGroundOrWaterHeight(s32 x, s32 z);
