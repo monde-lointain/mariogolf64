@@ -224,7 +224,6 @@
 #define CAST_YAW_STEP 30
 // The putts are framed from three steps to the left of straight on
 #define PUTT_YAW_OFFSET 15
-#define DEGREES_TO_RADIANS_F ((f32)M_PI / 180)
 #define GOLFER_HEADING ((f32)DegreesToRadians(-30))
 // The putts are taken from this far along the x axis from the cup
 #define NEAR_CUP_DISTANCE (150 * 1024)
@@ -742,7 +741,7 @@ void RunStaffRollTimeline(s32 frame) {
 
     if (IsTeeShotFrame(frame)) {
         ChooseFramingPitch();
-        f_CastFramingYaw = (f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F;
+        f_CastFramingYaw = (f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS;
         FreeCharacterSlot(f_CastSlot);
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
@@ -770,7 +769,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS)
         );
         if (frame == TEE_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -808,7 +807,7 @@ void RunStaffRollTimeline(s32 frame) {
         ClearEffects();
         ChooseFramingPitch();
         g_HoleSetup.conditions.sceneColorIndex = SCENE_COLOR_INDEX_AFTERNOON;
-        f_CastFramingYaw = ((f_CastIndex - SHOTS_PER_STAGE) * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F;
+        f_CastFramingYaw = ((f_CastIndex - SHOTS_PER_STAGE) * CAST_YAW_STEP) * DEGREES_TO_RADIANS;
         FreeCharacterSlot(f_CastSlot);
         ResetStaffRollEase();
         f_IsReactionShown = FALSE;
@@ -849,7 +848,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS)
         );
         if (frame == FAIRWAY_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -870,7 +869,7 @@ void RunStaffRollTimeline(s32 frame) {
         point[AXIS_X] = g_HolePoints.aimPoints[TEE_SHOT_AIM_POINT][AXIS_X];
         point[AXIS_Y] = g_HolePoints.aimPoints[TEE_SHOT_AIM_POINT][AXIS_Y];
         point[AXIS_Z] = g_HolePoints.aimPoints[TEE_SHOT_AIM_POINT][AXIS_Z];
-        PlaceCharacter(slotIndex, point, -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F);
+        PlaceCharacter(slotIndex, point, -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS);
         f_CastSlot = slotIndex;
         f_CastIndex++;
     }
@@ -888,7 +887,7 @@ void RunStaffRollTimeline(s32 frame) {
         ChooseFramingPitch();
         g_HoleSetup.conditions.sceneColorIndex = SCENE_COLOR_INDEX_ROUND_LATE;
         f_CastFramingYaw =
-            ((f_CastIndex - (2 * SHOTS_PER_STAGE)) * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F;
+            ((f_CastIndex - (2 * SHOTS_PER_STAGE)) * CAST_YAW_STEP) * DEGREES_TO_RADIANS;
         FreeCharacterSlot(f_CastSlot);
         ResetStaffRollEase();
         f_IsReactionShown = FALSE;
@@ -929,7 +928,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS)
         );
         if (frame == APPROACH_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -950,7 +949,7 @@ void RunStaffRollTimeline(s32 frame) {
         point[AXIS_X] = g_HolePoints.aimPoints[SECOND_SHOT_AIM_POINT][AXIS_X];
         point[AXIS_Y] = g_HolePoints.aimPoints[SECOND_SHOT_AIM_POINT][AXIS_Y];
         point[AXIS_Z] = g_HolePoints.aimPoints[SECOND_SHOT_AIM_POINT][AXIS_Z];
-        PlaceCharacter(slotIndex, point, -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F);
+        PlaceCharacter(slotIndex, point, -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS);
         f_CastSlot = slotIndex;
         f_CastIndex++;
     }
@@ -965,7 +964,7 @@ void RunStaffRollTimeline(s32 frame) {
 
     if (IsPuttShotFrame(frame)) {
         ClearEffects();
-        f_CastFramingYaw = ((f_CastIndex - PUTT_YAW_OFFSET) * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F;
+        f_CastFramingYaw = ((f_CastIndex - PUTT_YAW_OFFSET) * CAST_YAW_STEP) * DEGREES_TO_RADIANS;
         ChooseFramingPitch();
         g_HoleSetup.conditions.sceneColorIndex = SCENE_COLOR_INDEX_ROUND_END;
         f_UnreadValue = 15.0f;
@@ -1009,7 +1008,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS)
         );
         if (frame == PUTT_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -1140,7 +1139,7 @@ void RunStaffRollTimeline(s32 frame) {
     }
 
     if (frame == FINALE_APPROACH_FRAME) {
-        f_CastFramingYaw = DEGREES_TO_RADIANS_F * CAST_YAW_STEP;
+        f_CastFramingYaw = DEGREES_TO_RADIANS * CAST_YAW_STEP;
         ClearEffects();
         ChooseFramingPitch();
         FreeCharacterSlot(f_CastSlot);
