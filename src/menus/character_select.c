@@ -283,8 +283,8 @@ Outcome MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseM
     s16 oldRow = memory->characterRows[playerIndex];
     s16 column = oldColumn;
     s16 row = oldRow;
-    u16 faceSlot;
-    u16 characterIndex;
+    s16 faceSlot;
+    s16 characterIndex;
     ImageAsset *faceImage;
     s32 unused[2] UNUSED;
 
@@ -338,29 +338,26 @@ Outcome MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseM
             characterIndex += MARKED_CHARACTER_OFFSET;
         }
 
-        if ((s16)characterIndex >= FIRST_IMPORTED_CHARACTER) {
+        if (characterIndex >= FIRST_IMPORTED_CHARACTER) {
             faceSlot = characterIndex;
             characterIndex =
-                g_ImportedCharacters[(s16)faceSlot - FIRST_IMPORTED_CHARACTER].characterIndex;
+                g_ImportedCharacters[faceSlot - FIRST_IMPORTED_CHARACTER].characterIndex;
         }
         else {
             faceSlot = characterIndex;
         }
 
-        faceImage = g_CharacterFaceImages[(s16)faceSlot];
+        faceImage = g_CharacterFaceImages[faceSlot];
         if (IsGameFlagSet(GAME_FLAG_ALTERNATE_SELECT_FACES)) {
-            OpenEncodedAsset(
-                g_AlternateFaceAnimationAssets[(s16)characterIndex][f_FaceFrame],
-                &asset
-            );
+            OpenEncodedAsset(g_AlternateFaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }
         else {
-            OpenEncodedAsset(g_FaceAnimationAssets[(s16)characterIndex][f_FaceFrame], &asset);
+            OpenEncodedAsset(g_FaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }
 
         ReadEncodedAsset(faceImage, &asset);
-        OpenAssetFile(g_CharacterFacePaletteFiles[(s16)characterIndex][0], &file);
-        ReadAssetFile(g_CharacterFacePalettes[(s16)faceSlot], (s16)GetAssetFileSize(&file), &file);
+        OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][0], &file);
+        ReadAssetFile(g_CharacterFacePalettes[faceSlot], (s16)GetAssetFileSize(&file), &file);
     }
 
     return (column == oldColumn && row == oldRow) ? OUTCOME_FAILED : OUTCOME_OK;
@@ -382,8 +379,8 @@ Outcome MoveGridCursorDiagonal(
     s16 oldColumn = memory->characterColumns[playerIndex];
     s32 column = oldColumn;
     s32 row = oldRow;
-    u16 faceSlot;
-    u16 characterIndex;
+    s16 faceSlot;
+    s16 characterIndex;
     ImageAsset *faceImage;
     s32 unused[2] UNUSED;
 
@@ -460,29 +457,26 @@ Outcome MoveGridCursorDiagonal(
             characterIndex += MARKED_CHARACTER_OFFSET;
         }
 
-        if ((s16)characterIndex >= FIRST_IMPORTED_CHARACTER) {
+        if (characterIndex >= FIRST_IMPORTED_CHARACTER) {
             faceSlot = characterIndex;
             characterIndex =
-                g_ImportedCharacters[(s16)faceSlot - FIRST_IMPORTED_CHARACTER].characterIndex;
+                g_ImportedCharacters[faceSlot - FIRST_IMPORTED_CHARACTER].characterIndex;
         }
         else {
             faceSlot = characterIndex;
         }
 
-        faceImage = g_CharacterFaceImages[(s16)faceSlot];
+        faceImage = g_CharacterFaceImages[faceSlot];
         if (IsGameFlagSet(GAME_FLAG_ALTERNATE_SELECT_FACES)) {
-            OpenEncodedAsset(
-                g_AlternateFaceAnimationAssets[(s16)characterIndex][f_FaceFrame],
-                &asset
-            );
+            OpenEncodedAsset(g_AlternateFaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }
         else {
-            OpenEncodedAsset(g_FaceAnimationAssets[(s16)characterIndex][f_FaceFrame], &asset);
+            OpenEncodedAsset(g_FaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }
 
         ReadEncodedAsset(faceImage, &asset);
-        OpenAssetFile(g_CharacterFacePaletteFiles[(s16)characterIndex][0], &file);
-        ReadAssetFile(g_CharacterFacePalettes[(s16)faceSlot], GetAssetFileSize(&file), &file);
+        OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][0], &file);
+        ReadAssetFile(g_CharacterFacePalettes[faceSlot], GetAssetFileSize(&file), &file);
     }
 
     if (column == oldColumn && row == oldRow) {
@@ -590,11 +584,11 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
     s32 controllerIndex;
     u16 button;
     CButtonPalette paletteIndex;
-    u16 column;
+    s16 column;
     s8 chosenColumn;
-    u16 row;
-    u16 faceSlot;
-    u16 faceCharacter;
+    s16 row;
+    s16 faceSlot;
+    s16 faceCharacter;
     ImageAsset *faceImage;
     SoundChannel channel;
 
@@ -999,8 +993,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
         f_FaceFrameTime = 0;
         f_UnreadFaceToggle ^= 1;
         if (playerIndex != playerCount) {
-            gridMark = g_CharacterGrid[(s16)row][(s16)column];
-            faceCharacter = g_CharacterGrid[(s16)row][(s16)column];
+            gridMark = g_CharacterGrid[row][column];
+            faceCharacter = g_CharacterGrid[row][column];
             if (gridMark < CHOOSABLE_MARK_LIMIT) {
                 faceSlot = faceCharacter + MARKED_CHARACTER_OFFSET;
                 faceCharacter = faceSlot;
@@ -1014,20 +1008,20 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
                 faceSlot = faceCharacter;
             }
 
-            faceImage = g_CharacterFaceImages[(s16)faceSlot];
+            faceImage = g_CharacterFaceImages[faceSlot];
             if (IsGameFlagSet(GAME_FLAG_ALTERNATE_SELECT_FACES)) {
                 OpenEncodedAsset(
-                    g_AlternateFaceAnimationAssets[(s16)faceCharacter][f_FaceFrame],
+                    g_AlternateFaceAnimationAssets[faceCharacter][f_FaceFrame],
                     &asset
                 );
             }
             else {
-                OpenEncodedAsset(g_FaceAnimationAssets[(s16)faceCharacter][f_FaceFrame], &asset);
+                OpenEncodedAsset(g_FaceAnimationAssets[faceCharacter][f_FaceFrame], &asset);
             }
 
             ReadEncodedAsset(faceImage, &asset);
-            OpenAssetFile(g_CharacterFacePaletteFiles[(s16)faceCharacter][0], &file);
-            ReadAssetFile(g_CharacterFacePalettes[(s16)faceSlot], GetAssetFileSize(&file), &file);
+            OpenAssetFile(g_CharacterFacePaletteFiles[faceCharacter][0], &file);
+            ReadAssetFile(g_CharacterFacePalettes[faceSlot], GetAssetFileSize(&file), &file);
         }
 
         if (playerIndex == playerCount) {
@@ -1213,8 +1207,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
         }
 
         // Put back the first frame of the face the cursor left
-        gridMark = g_CharacterGrid[(s16)row][(s16)column];
-        faceCharacter = g_CharacterGrid[(s16)row][(s16)column];
+        gridMark = g_CharacterGrid[row][column];
+        faceCharacter = g_CharacterGrid[row][column];
         if (gridMark < CHOOSABLE_MARK_LIMIT) {
             faceSlot = faceCharacter + MARKED_CHARACTER_OFFSET;
             faceCharacter = faceSlot;
@@ -1228,20 +1222,17 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
             faceSlot = faceCharacter;
         }
 
-        faceImage = g_CharacterFaceImages[(s16)faceSlot];
+        faceImage = g_CharacterFaceImages[faceSlot];
         if (IsGameFlagSet(GAME_FLAG_ALTERNATE_SELECT_FACES)) {
-            OpenEncodedAsset(
-                g_AlternateFaceAnimationAssets[(s16)faceCharacter][f_FaceFrame],
-                &asset
-            );
+            OpenEncodedAsset(g_AlternateFaceAnimationAssets[faceCharacter][f_FaceFrame], &asset);
         }
         else {
-            OpenEncodedAsset(g_FaceAnimationAssets[(s16)faceCharacter][f_FaceFrame], &asset);
+            OpenEncodedAsset(g_FaceAnimationAssets[faceCharacter][f_FaceFrame], &asset);
         }
 
         ReadEncodedAsset(faceImage, &asset);
-        OpenAssetFile(g_CharacterFacePaletteFiles[(s16)faceCharacter][0], &file);
-        ReadAssetFile(g_CharacterFacePalettes[(s16)faceSlot], GetAssetFileSize(&file), &file);
+        OpenAssetFile(g_CharacterFacePaletteFiles[faceCharacter][0], &file);
+        ReadAssetFile(g_CharacterFacePalettes[faceSlot], GetAssetFileSize(&file), &file);
         g_ChoosingPlayerIndex = playerIndex;
         f_IsComputerButtonHeld = FALSE;
         f_IsLeftyButtonHeld = FALSE;
@@ -1632,9 +1623,9 @@ void DrawGridFaces(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
     MenuMemory *memory = GetMenuMemory();
     s16 row;
     s16 column;
-    u16 faceSlot;
+    s16 faceSlot;
     s16 gridMark;
-    u16 characterIndex;
+    s16 characterIndex;
     ImageAsset *faceImage;
     PaletteColor *facePalette;
 
@@ -1648,13 +1639,13 @@ void DrawGridFaces(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
                 faceSlot = column + FIRST_IMPORTED_CHARACTER;
             }
 
-            if ((s16)faceSlot >= 0) {
-                if ((s16)faceSlot >= CHARACTER_COUNT) {
+            if (faceSlot >= 0) {
+                if (faceSlot >= CHARACTER_COUNT) {
                     faceSlot = CHARACTER_COUNT - 1;
                 }
 
-                faceImage = g_CharacterFaceImages[(s16)faceSlot];
-                facePalette = g_CharacterFacePalettes[(s16)faceSlot];
+                faceImage = g_CharacterFaceImages[faceSlot];
+                facePalette = g_CharacterFacePalettes[faceSlot];
                 gDPLoadTLUT_pal256(gfx++, TextureAddress(facePalette));
                 gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
                 gDPLoadTextureBlock(
@@ -1688,8 +1679,8 @@ void DrawGridFaces(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
                 gDPPipeSync(gfx++);
             }
             else if (isSinglePlayer == TRUE && g_CharacterGrid[row][column] < HIDDEN_MARK_LIMIT) {
-                faceImage = g_CharacterFaceImages[(s16)faceSlot + MARKED_CHARACTER_OFFSET];
-                facePalette = g_CharacterFacePalettes[(s16)faceSlot + MARKED_CHARACTER_OFFSET];
+                faceImage = g_CharacterFaceImages[faceSlot + MARKED_CHARACTER_OFFSET];
+                facePalette = g_CharacterFacePalettes[faceSlot + MARKED_CHARACTER_OFFSET];
                 gDPLoadTLUT_pal256(gfx++, TextureAddress(facePalette));
                 gDPSetCombineMode(gfx++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
                 gDPSetPrimColor(gfx++, 0, 0, 10, 10, 10, OPAQUE_ALPHA);
@@ -1756,37 +1747,33 @@ void DrawGridFaces(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
             faceSlot = characterIndex;
         }
 
-        faceImage = g_CharacterFaceImages[(s16)faceSlot];
-        facePalette = g_CharacterFacePalettes[(s16)faceSlot];
+        faceImage = g_CharacterFaceImages[faceSlot];
+        facePalette = g_CharacterFacePalettes[faceSlot];
         if (f_PreviewedPalette == UP_C_PALETTE) {
-            OpenAssetFile(g_CharacterFacePaletteFiles[(s16)characterIndex][UP_C_PALETTE], &file);
+            OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][UP_C_PALETTE], &file);
         }
         else if (f_PreviewedPalette == LEFT_C_PALETTE) {
-            OpenAssetFile(g_CharacterFacePaletteFiles[(s16)characterIndex][LEFT_C_PALETTE], &file);
+            OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][LEFT_C_PALETTE], &file);
         }
         else if (f_PreviewedPalette == DOWN_C_PALETTE) {
-            OpenAssetFile(g_CharacterFacePaletteFiles[(s16)characterIndex][DOWN_C_PALETTE], &file);
+            OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][DOWN_C_PALETTE], &file);
         }
         else if (f_PreviewedPalette == RIGHT_C_PALETTE) {
-            OpenAssetFile(g_CharacterFacePaletteFiles[(s16)characterIndex][RIGHT_C_PALETTE], &file);
+            OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][RIGHT_C_PALETTE], &file);
         }
         else {
             OpenAssetFile(
-                g_CharacterFacePaletteFiles[(s16)characterIndex]
-                                           [(s16)GetUnusedPalette((s16)characterIndex)],
+                g_CharacterFacePaletteFiles[characterIndex][(s16)GetUnusedPalette(characterIndex)],
                 &file
             );
         }
 
         ReadAssetFile(facePalette, (s16)GetAssetFileSize(&file), &file);
         if (IsGameFlagSet(GAME_FLAG_ALTERNATE_SELECT_FACES)) {
-            OpenEncodedAsset(
-                g_AlternateFaceAnimationAssets[(s16)characterIndex][f_FaceFrame],
-                &asset
-            );
+            OpenEncodedAsset(g_AlternateFaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }
         else {
-            OpenEncodedAsset(g_FaceAnimationAssets[(s16)characterIndex][f_FaceFrame], &asset);
+            OpenEncodedAsset(g_FaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }
         ReadEncodedAsset(faceImage, &asset);
         f_UnreadFaceColumn = memory->characterColumns[g_ChoosingPlayerIndex];
