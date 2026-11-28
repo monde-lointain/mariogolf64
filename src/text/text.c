@@ -136,6 +136,11 @@ static void *f_MessageGlyphs;
 static MessageTable *f_Messages;
 static ImageAsset *f_TextIconImage;
 
+// The texels of the glyph file's glyph at index, which follow the file's header
+#define MessageGlyphTexels(index) \
+    (AddressPast(f_MessageGlyphs, FILE_HEADER_SIZE) + \
+        ((index) * MESSAGE_GLYPH_WIDTH * MESSAGE_GLYPH_HEIGHT))
+
 #define NO_GLYPH_GROUP (-1)
 // The texel row where a large glyph's bottom part starts
 #define LARGE_GLYPH_PART_ROW 7
@@ -643,10 +648,7 @@ void DrawLargeTextSlot(Gfx **displayListHead, s32 slot) {
         else if (code < MESSAGE_CODE_CONTROL) {
             gDPLoadTextureBlock(
                 gfx++,
-                TextureAddress(
-                    AddressPast(f_MessageGlyphs, FILE_HEADER_SIZE) +
-                    ((code - MESSAGE_CODE_GLYPH) * MESSAGE_GLYPH_WIDTH * MESSAGE_GLYPH_HEIGHT)
-                ),
+                TextureAddress(MessageGlyphTexels(code - MESSAGE_CODE_GLYPH)),
                 G_IM_FMT_I,
                 G_IM_SIZ_8b,
                 MESSAGE_GLYPH_WIDTH,
