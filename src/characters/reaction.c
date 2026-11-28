@@ -636,14 +636,14 @@ NO_RESULT PlayReactionSounds(void) {
 // Keeps the point CAMERA_GROUND_CLEARANCE above the ground, where heights grow
 // downward
 void KeepAboveGround(f32 *point) {
-    f32 highestHeight = (GetGroundHeight(
-                             point[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                             point[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                         ) - CAMERA_GROUND_CLEARANCE) *
+    f32 lowestHeight = (GetGroundHeight(
+                            point[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                            point[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                        ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
 
-    if (highestHeight < point[AXIS_Y]) {
-        point[AXIS_Y] = highestHeight;
+    if (lowestHeight < point[AXIS_Y]) {
+        point[AXIS_Y] = lowestHeight;
     }
 }
 
@@ -657,7 +657,7 @@ void FrameMarioReaction(u32 slotIndex, CameraView *view) {
     f32 lightDirection[AXIS_COUNT];
     f32 lightOrigin[AXIS_COUNT];
     f32 length;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     if (f_ReactionAnimation == REACTION_ANIMATION_PAR) {
         distance = BlendClamped(
@@ -703,13 +703,13 @@ void FrameMarioReaction(u32 slotIndex, CameraView *view) {
     }
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     if (f_ReactionAnimation == REACTION_ANIMATION_EAGLE) {
@@ -743,7 +743,7 @@ void FrameWarioReaction(u32 slotIndex, CameraView *view) {
     f32 distance;
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     if (f_ReactionAnimation == REACTION_ANIMATION_EAGLE) {
         distance = BlendClamped(
@@ -779,13 +779,13 @@ void FrameWarioReaction(u32 slotIndex, CameraView *view) {
         focus[AXIS_Y] += WARIO_BIRDIE_FOCUS_DROP;
     }
 
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -829,16 +829,16 @@ void FrameBabyMarioReaction(u32 slotIndex, CameraView *view) {
     f32 eastward;
     f32 southward;
     Radians heading;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - BABY_MARIO_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - BABY_MARIO_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -887,7 +887,7 @@ void FrameYoshiReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     if (f_ReactionAnimation == REACTION_ANIMATION_EAGLE) {
         if (f_ReactionFrame % YOSHI_SPARKLE_INTERVAL == 0) {
@@ -896,13 +896,13 @@ void FrameYoshiReaction(u32 slotIndex, CameraView *view) {
     }
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -944,7 +944,7 @@ void FrameBowserReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     if (f_ReactionAnimation == REACTION_ANIMATION_BOGEY) {
         if (f_ReactionFrame == BOWSER_FIRST_CIRCLE_FRAME ||
@@ -955,13 +955,13 @@ void FrameBowserReaction(u32 slotIndex, CameraView *view) {
     }
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -1012,16 +1012,16 @@ void FrameAzaleaReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     focus[AXIS_Y] += AZALEA_FOCUS_DROP;
@@ -1051,16 +1051,16 @@ void FrameDonkeyKongReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -1089,16 +1089,16 @@ void FrameReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -1127,16 +1127,16 @@ void FramePeachReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     if (f_ReactionAnimation != REACTION_ANIMATION_BOGEY) {
@@ -1169,7 +1169,7 @@ void FrameSherryReaction(u32 slotIndex, CameraView *view) {
     );
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     if (f_ReactionAnimation == REACTION_ANIMATION_EAGLE &&
         f_ReactionFrame >= SHERRY_EFFECT_START_FRAME &&
@@ -1185,13 +1185,13 @@ void FrameSherryReaction(u32 slotIndex, CameraView *view) {
     }
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
@@ -1221,20 +1221,20 @@ void FrameKidReaction(u32 slotIndex, CameraView *view) {
     f32 focus[AXIS_COUNT];
     u8 unusedBuffer[0x40] UNUSED;
     f32 turn = (f_ReactionFrame - f_ReactionFrameCount) * KID_TURN_STEP;
-    f32 highestHeight;
+    f32 lowestHeight;
 
     if (turn > 0.0f) {
         turn = 0.0f;
     }
 
     GetCharacterPointPosition(slotIndex, REACTION_FOCUS_POINT, focus);
-    highestHeight = (GetGroundHeight(
-                         focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
-                         focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
-                     ) - CAMERA_GROUND_CLEARANCE) *
+    lowestHeight = (GetGroundHeight(
+                        focus[AXIS_X] * WORLD_TO_COURSE_SCALE,
+                        focus[AXIS_Z] * WORLD_TO_COURSE_SCALE
+                    ) - CAMERA_GROUND_CLEARANCE) *
         COURSE_TO_WORLD_SCALE;
-    if (highestHeight < focus[AXIS_Y]) {
-        focus[AXIS_Y] = highestHeight;
+    if (lowestHeight < focus[AXIS_Y]) {
+        focus[AXIS_Y] = lowestHeight;
     }
 
     view->lookAt[AXIS_X] = focus[AXIS_X];
