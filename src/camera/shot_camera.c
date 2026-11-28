@@ -603,6 +603,8 @@ s32 RandomBelow(s32 limit);
 // f_BillboardHitCountdown's start for a hit found early, or found ahead
 #define EARLY_BILLBOARD_HIT_COUNTDOWN 40
 #define AHEAD_BILLBOARD_HIT_COUNTDOWN 70
+// f_BillboardHitCountdown before a hit is found
+#define NO_BILLBOARD_HIT_COUNTDOWN (-1)
 // The ground is probed at five points, 45 degrees apart, around the ball
 #define GROUND_PROBE_COUNT 5
 #define GROUND_PROBE_ANGLE_STEP (M_PI / 4)
@@ -755,7 +757,7 @@ void StartFlightCamera(s32 earlierFlightCount) {
 
     f_HitsBillboardEarly = FALSE;
     f_BillboardHitStep = NO_STEP;
-    f_BillboardHitCountdown = -1;
+    f_BillboardHitCountdown = NO_BILLBOARD_HIT_COUNTDOWN;
     for (i = 0; i != SCANNED_STEP_COUNT; i++) {
         if (i < g_SimulatedShot.stepCount &&
             (g_SimulatedShot.pathFlags[i] & STEP_FLAG_BILLBOARD_HIT)) {
