@@ -136,9 +136,9 @@ typedef struct FlagPanel {
 // A point within this of the ground's edges, 1 m, has no surface
 #define SURFACE_EDGE_MARGIN ((s32)UNITS_PER_METER)
 // Whether a coordinate lies within SURFACE_EDGE_MARGIN of either end of a
-// ground side; the unsigned compare catches both ends at once
+// ground side
 #define IsInSurfaceEdgeMargin(coordinate, sideSize) \
-    ((u32)((coordinate) - SURFACE_EDGE_MARGIN) > (sideSize) - (SURFACE_EDGE_MARGIN * 2) - 1)
+    ((coordinate) < SURFACE_EDGE_MARGIN || (coordinate) >= (sideSize) - SURFACE_EDGE_MARGIN)
 // FindSurface and GetMiniGolfSurface weigh the codes of the texels nearest a
 // point
 #define NEAREST_CODE_COUNT 4
@@ -839,11 +839,11 @@ u16 GetMapColor(s32 x, s32 z) {
     u32 column;
     u32 row;
 
-    if ((u32)x >= GROUND_WIDTH) {
+    if (x < 0 || x >= GROUND_WIDTH) {
         return 0;
     }
 
-    if ((u32)z >= GROUND_LENGTH) {
+    if (z < 0 || z >= GROUND_LENGTH) {
         return 0;
     }
 
@@ -1879,15 +1879,15 @@ Outcome FindGroundTriangle(s32 x, s32 z, PlaneTriangle *triangle) {
     }
 
     if (g_GameState.isMiniGolf) {
-        if ((u32)x > MINI_GOLF_GROUND_SIZE - 1) {
+        if (x < 0 || x >= MINI_GOLF_GROUND_SIZE) {
             return OUTCOME_FAILED;
         }
 
-        if ((u32)z > MINI_GOLF_GROUND_SIZE - 1) {
+        if (z < 0 || z >= MINI_GOLF_GROUND_SIZE) {
             return OUTCOME_FAILED;
         }
     }
-    else if ((u32)x > GROUND_WIDTH - 1 || (u32)z > GROUND_LENGTH - 1) {
+    else if (x < 0 || x >= GROUND_WIDTH || z < 0 || z >= GROUND_LENGTH) {
         return OUTCOME_FAILED;
     }
 
@@ -2094,7 +2094,7 @@ s32 GetTerrainHeight(s32 x, s32 z) {
     s32 firstEdgeEndY;
 
     if (g_GameState.isMiniGolf) {
-        if ((u32)x > MINI_GOLF_GROUND_SIZE - 1) {
+        if (x < 0 || x >= MINI_GOLF_GROUND_SIZE) {
             if (x < 0) {
                 x = 0;
             }
@@ -2103,7 +2103,7 @@ s32 GetTerrainHeight(s32 x, s32 z) {
             }
         }
 
-        if ((u32)z > MINI_GOLF_GROUND_SIZE - 1) {
+        if (z < 0 || z >= MINI_GOLF_GROUND_SIZE) {
             if (z < 0) {
                 z = 0;
             }
@@ -2113,7 +2113,7 @@ s32 GetTerrainHeight(s32 x, s32 z) {
         }
     }
     else {
-        if ((u32)x > GROUND_WIDTH - 1) {
+        if (x < 0 || x >= GROUND_WIDTH) {
             if (x < 0) {
                 x = 0;
             }
@@ -2122,7 +2122,7 @@ s32 GetTerrainHeight(s32 x, s32 z) {
             }
         }
 
-        if ((u32)z > GROUND_LENGTH - 1) {
+        if (z < 0 || z >= GROUND_LENGTH) {
             if (z < 0) {
                 z = 0;
             }
