@@ -50,6 +50,10 @@
 #define PUTT_TRY_COUNT_MAX 64
 // A test shot is stopped after this many steps
 #define TEST_SHOT_STEP_COUNT_MAX 900
+// GenerateClub's first power for a shot mode, for each yard of its distance,
+// or each foot for a club usable on the green, which its test shots then
+// correct
+#define CLUB_POWER_ESTIMATE_SCALE 260.096f
 
 // The stock club sets, whose parameters are in f_ClubParameters. The sets after
 // them are generated, with GenerateClubSet.
@@ -3894,7 +3898,7 @@ void GenerateClub(ClubIndex clubIndex) {
             shotMode,
             targetDistance
         );
-        club->power[shotMode] = targetDistance * 260.096f;
+        club->power[shotMode] = targetDistance * CLUB_POWER_ESTIMATE_SCALE;
         shortDistance = 0;
         shortPower = 0;
         longDistance = 0;
