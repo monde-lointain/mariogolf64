@@ -1051,6 +1051,10 @@ void DrawPauseArrows(Gfx **displayListHead, s32 x, s32 y, s32 gap) {
 #define PAUSE_TEES_T TexelCoordinate(POINTING_HAND_SIZE)
 #define PAUSE_TEE_RIGHT_FRAME 0
 #define PAUSE_TEE_LEFT_FRAME 1
+// How far above the selected label's top the glove and the tee frames are
+// drawn
+#define PAUSE_GLOVE_RISE 4
+#define PAUSE_TEE_RISE 8
 
 // Loads or frees the pause menu as RequestPauseMenu asked, then draws the menu
 // while it is loaded
@@ -1320,11 +1324,9 @@ void DrawPauseMenu(Gfx **displayListHead) {
         DrawTextureRectangle(
             &gfx,
             QuarterPixels(PAUSE_TEE_X),
-            QuarterPixels((f_PauseSelection * PAUSE_LABEL_SPACING) + PAUSE_LABELS_TOP - 8),
+            QuarterPixels(PauseLabelY(f_PauseSelection) - PAUSE_TEE_RISE),
             QuarterPixels(PAUSE_CURSOR_RIGHT),
-            QuarterPixels(
-                (f_PauseSelection * PAUSE_LABEL_SPACING) + PAUSE_LABELS_TOP - 8 + POINTING_HAND_SIZE
-            ),
+            QuarterPixels(PauseLabelY(f_PauseSelection) - PAUSE_TEE_RISE + POINTING_HAND_SIZE),
             G_TX_RENDERTILE,
             0,
             PAUSE_TEES_T + (teeFrame * TexelCoordinate(POINTING_HAND_SIZE)),
@@ -1336,11 +1338,9 @@ void DrawPauseMenu(Gfx **displayListHead) {
         DrawTextureRectangle(
             &gfx,
             QuarterPixels(PAUSE_TEE_X - sway),
-            QuarterPixels((f_PauseSelection * PAUSE_LABEL_SPACING) + PAUSE_LABELS_TOP - 4),
+            QuarterPixels(PauseLabelY(f_PauseSelection) - PAUSE_GLOVE_RISE),
             QuarterPixels(PAUSE_CURSOR_RIGHT - sway),
-            QuarterPixels(
-                (f_PauseSelection * PAUSE_LABEL_SPACING) + PAUSE_LABELS_TOP - 4 + POINTING_HAND_SIZE
-            ),
+            QuarterPixels(PauseLabelY(f_PauseSelection) - PAUSE_GLOVE_RISE + POINTING_HAND_SIZE),
             G_TX_RENDERTILE,
             0,
             0,
