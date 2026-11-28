@@ -329,10 +329,10 @@ static const char f_UnusedFloatFormat[] = "            %f";
 // green may instead be framed on the cup from its launch.
 #define FLIGHT_CAMERA_FLAG_CUP_VIEW_ALLOWED (1 << 1)
 
-// How near IsCupPassPoint's points are to the cup, how far below it they
+// How near IsCupPassPoint's points are to the cup, how far above it they
 // may be, and how near the cup the landing is
 #define CUP_PASS_RADIUS 0x1E00
-#define CUP_PASS_DEPTH_MAX 0x1A400
+#define CUP_PASS_HEIGHT_MAX 0x1A400
 #define CUP_PASS_LANDING_DISTANCE_MAX 0x4B000
 
 static s8 f_CameraPicks[CAMERA_PICK_COUNT];
@@ -894,7 +894,7 @@ s32 RandomBelow(s32 limit) {
 // that lands near it. Distances are in course units.
 Boolean IsCupPassPoint(s32 cupDistance, s32 height) {
     if (cupDistance < CUP_PASS_RADIUS &&
-        height > g_HoleSetup.cupPosition[AXIS_Y] - CUP_PASS_DEPTH_MAX &&
+        height > g_HoleSetup.cupPosition[AXIS_Y] - CUP_PASS_HEIGHT_MAX &&
         f_LandingCupDistance < CUP_PASS_LANDING_DISTANCE_MAX &&
         (f_FlightCameraFlags & FLIGHT_CAMERA_FLAG_CUP_VIEW_ALLOWED)) {
         return TRUE;
@@ -2885,7 +2885,8 @@ void ChooseFlightCameraKind(void) {
 #define BALL_SOUND_LATE_STEP 10
 #define BALL_SOUND_CHANNEL 8
 #define BALL_SOUND_REVERB 0x1E
-#define CUP_LOOK_AT_DEPTH 11520.0f
+// The close cup view looks at a point this far above the cup
+#define CUP_LOOK_AT_RISE 11520.0f
 #define CUP_CLOSE_VIEW_DISTANCE 60.0f
 #define CUP_CLOSE_VIEW_HEIGHT 11.700001f
 #define CUP_VIEW_FIELD_OF_VIEW 15.0f
@@ -3242,7 +3243,7 @@ Boolean UpdateFlightCamera(Boolean isAdvancing, s32 buttons) {
             g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_X] =
                 (f32)g_HoleSetup.cupPosition[AXIS_X] * COURSE_TO_WORLD_SCALE;
             g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Y] =
-                ((f32)g_HoleSetup.cupPosition[AXIS_Y] - CUP_LOOK_AT_DEPTH) * COURSE_TO_WORLD_SCALE;
+                ((f32)g_HoleSetup.cupPosition[AXIS_Y] - CUP_LOOK_AT_RISE) * COURSE_TO_WORLD_SCALE;
             g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Z] =
                 (f32)g_HoleSetup.cupPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
             g_Cameras[MAIN_CAMERA].view.eye[AXIS_X] = g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_X] +
