@@ -3394,6 +3394,12 @@ static inline u16 *GetShadowedTexel(u32 column, u32 row) {
     return (u16 *)((u8 *)g_WorkArea.hole.tiles + texelOffset + tileOffset);
 }
 
+// Whether viewY, a texel's height in the view from a billboard's base toward
+// the light, lies between width below the base and height above it
+static inline Boolean IsInShadowHeight(f32 viewY, f32 width, f32 height) {
+    return -width <= viewY && viewY < height;
+}
+
 /* clang-format off */
 
 // Darkens the map texels in the billboards' shadows. Each texel near a
@@ -3544,7 +3550,7 @@ void CastBillboardShadows(void) {
 
                 isRowInWidth = TRUE;
                 viewY = (lightView[0][1] * column) + rowPoint[AXIS_Y];
-                if (((-width <= viewY) & (viewY < height)) == 0)
+                if (!IsInShadowHeight(viewY, width, height))
                     continue;
 
                 litPercent = PERCENT_PER_WHOLE;
