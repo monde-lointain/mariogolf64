@@ -1672,7 +1672,7 @@ s32 ComputeSaveChecksum(u8 *save) {
 }
 
 // Rebuilds the list of cartridge characters that can still be brought over,
-// padding the rest with -1
+// padding the rest with NO_CARTRIDGE_CHARACTER
 void ListPresentCharacters(void) {
     GameBoyTransfer *transfer = &g_GameBoyTransfer;
     s32 listedCount = 0;
@@ -1685,7 +1685,7 @@ void ListPresentCharacters(void) {
     }
 
     for (; listedCount != CARTRIDGE_CHARACTER_COUNT; listedCount++) {
-        transfer->listedCharacters[listedCount] = -1;
+        transfer->listedCharacters[listedCount] = NO_CARTRIDGE_CHARACTER;
     }
 }
 

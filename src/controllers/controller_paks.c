@@ -55,7 +55,7 @@ void ResetGameBoyTransfer(TransferMode transferMode) {
             g_GameBoyCharacters[index].status = GAME_BOY_CHARACTER_STATUS_EMPTY;
             g_GameBoyCharacters[index].companyCode = -1;
             g_GameBoyCharacters[index].saveIndex = -1;
-            g_GameBoyTransfer.sourceIndices[index] = -1;
+            g_GameBoyTransfer.sourceIndices[index] = NO_CARTRIDGE_CHARACTER;
         }
 
         g_GameBoyTransfer.optionIndex = 0;

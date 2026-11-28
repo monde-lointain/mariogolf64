@@ -126,6 +126,8 @@ typedef s32 TransmitScreen;
 // Each controller's Game Boy cartridge holds up to three saved games
 #define CARTRIDGE_SAVE_COUNT 3
 #define CARTRIDGE_CHARACTER_COUNT (MAXCONTROLLERS * CARTRIDGE_SAVE_COUNT)
+// An index into the cartridge characters that names none
+#define NO_CARTRIDGE_CHARACTER (-1)
 
 // Random bytes written to each cartridge's RAM to tell the cartridges apart
 #define CARTRIDGE_TAG_SIZE 16
@@ -197,6 +199,8 @@ typedef struct GameBoyTransfer {
     NUContPakFile pakFile;
     OSGbpakId cartridgeHeader;
     GameBoyCharacter cartridgeCharacters[CARTRIDGE_CHARACTER_COUNT];
+    // The cartridge character that each Game Boy character was brought over
+    // from, or NO_CARTRIDGE_CHARACTER
     s32 sourceIndices[GAME_BOY_CHARACTER_COUNT];
     ListingState listingStates[CARTRIDGE_CHARACTER_COUNT];
     s32 listedCharacterCount;
@@ -218,7 +222,8 @@ typedef struct GameBoyTransfer {
     // Set when a cartridge read fails with PFS_ERR_CONTRFAIL; nothing reads
     // or clears it
     Boolean hasIgnoredControllerFailure;
-    s8 listedCharacters[CARTRIDGE_CHARACTER_COUNT]; // Present ones, then -1
+    // Present ones, then NO_CARTRIDGE_CHARACTER
+    s8 listedCharacters[CARTRIDGE_CHARACTER_COUNT];
     s32 chosenCartridgeIndex; // Into taggedControllers
     s32 taggedCartridgeCount;
     s32 taggedControllers[MAXCONTROLLERS];
