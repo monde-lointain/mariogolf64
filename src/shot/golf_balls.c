@@ -76,8 +76,10 @@
 // The textures wrap at 64 texels, the power of two above both sizes
 #define BOO_TEXTURE_MASK 6
 
-// The ball turns this many degrees as it rolls one course unit
-#define BALL_ROLL_DEGREES_PER_UNIT 0.09325484f
+// The ball turns this many degrees as it rolls one course unit, as though its
+// radius were BALL_ROLL_RADIUS
+#define BALL_ROLL_RADIUS (0.4f * UNITS_PER_DECIMETER)
+#define BALL_ROLL_DEGREES_PER_UNIT (DEGREES_PER_TURN / ((f32)FULL_TURN_RADIANS * BALL_ROLL_RADIUS))
 #define BALL_MODEL_SCALE 0.05f
 // The ball's radius in course units, at a pin scale of one
 #define BALL_RADIUS 0x600
