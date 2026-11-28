@@ -74,9 +74,9 @@ void SimulateShot(ShotLaunch *shot) {
         stepFlags = StepBallSimulation(simulation);
         if (step < PATH_STEP_COUNT) {
             g_SimulatedShot.pathFlags[step] = stepFlags;
-            g_SimulatedShot.path[step][0] = simulation->position[AXIS_X];
-            g_SimulatedShot.path[step][1] = simulation->position[AXIS_Y];
-            g_SimulatedShot.path[step][2] = simulation->position[AXIS_Z];
+            g_SimulatedShot.path[step][AXIS_X] = simulation->position[AXIS_X];
+            g_SimulatedShot.path[step][AXIS_Y] = simulation->position[AXIS_Y];
+            g_SimulatedShot.path[step][AXIS_Z] = simulation->position[AXIS_Z];
         }
 
         if (simulation->hasHitFlag && g_SimulatedShot.flagHitStep == NO_STEP) {
