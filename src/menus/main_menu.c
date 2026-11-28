@@ -2559,7 +2559,7 @@ void UpdateMenuTitleScreen(void) {
                 g_IsRingShotWipeOpening = FALSE;
             }
             else {
-                g_ChosenPlayerCount = titleChoice;
+                g_ChosenPlayerCount = 1;
                 StartHudAnimation(HUD_ANIMATION_SLIDE_APART);
                 g_MenuScreen = MENU_SCREEN_SAVED_GAMES;
             }
@@ -2570,7 +2570,7 @@ void UpdateMenuTitleScreen(void) {
                 g_MenuRepeatButtons == TRANSMIT_OTHER_BUTTONS) {
                 PlaySound(SOUND_CONTROLS_CLOSE, TRANSMIT_SOUND_CHANNEL, MENU_VOLUME_SOFT);
                 g_MenuMemory.isTransmitShown = TRUE;
-                g_MenuScreen = titleChoice;
+                g_MenuScreen = MENU_SCREEN_MAIN;
             }
             else {
                 g_MenuMemory.isTransmitShown = FALSE;
