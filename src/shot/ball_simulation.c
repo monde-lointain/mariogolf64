@@ -362,7 +362,7 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
         }
 
         if (++simulation->stepCount >= STEP_COUNT_MAX) {
-            simulation->position[AXIS_X] = g_HoleSetup.cupPosition[AXIS_X] + 614.4f;
+            simulation->position[AXIS_X] = g_HoleSetup.cupPosition[AXIS_X] + GIVEN_UP_CUP_OFFSET;
             simulation->position[AXIS_Z] = g_HoleSetup.cupPosition[AXIS_Z];
             simulation->velocity[AXIS_X] = 0;
             simulation->velocity[AXIS_Z] = 0;

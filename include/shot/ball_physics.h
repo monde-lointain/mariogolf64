@@ -37,6 +37,9 @@
 #define CUP_IN_SOUND_SPEED_MAX (1.05f * UNITS_PER_DECIMETER)
 // 7 cm: where the wall puts a ball that reaches it
 #define CUP_WALL_REBOUND_RADIUS (0.7f * UNITS_PER_DECIMETER)
+// 4 cm: each step past STEP_COUNT_MAX holds a ball this far along x from the
+// cup's center, inside it, with no speed across the ground
+#define GIVEN_UP_CUP_OFFSET (0.4f * UNITS_PER_DECIMETER)
 // 7 cm and 13 cm: a rolling ball between them is pulled toward the cup, and
 // a flying one landing there bounces off ground tilted toward it
 #define CUP_PULL_INNER_RADIUS (0.7f * UNITS_PER_DECIMETER)
