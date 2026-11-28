@@ -247,10 +247,11 @@ static u8 f_UnusedBytesAfterSpinMatrices[16] UNUSED;
 #define SAVED_FRAME_STRIP_COUNT 38
 #define SAVED_FRAME_LAST_STRIP_HEIGHT 2
 
-// The spin effect's mesh holds two vertices per row, loaded in batches of
-// up to SPIN_BATCH_VERTEX_COUNT
+// The spin effect's mesh is a ribbon of rows of two vertices, loaded in
+// batches of up to SPIN_BATCH_VERTEX_COUNT
 #define SPIN_BATCH_COUNT 3
 #define SPIN_BATCH_VERTEX_COUNT 32
+#define SPIN_BATCH_STRIP_COUNT ((SPIN_BATCH_VERTEX_COUNT / RIBBON_EDGE_COUNT) - 1)
 #define SPIN_LAST_BATCH_VERTEX_COUNT 18
 #define SPIN_LAST_BATCH_STRIP_COUNT 8
 // The mesh's model is scaled down by SPIN_MESH_SCALE, so it spans the screen
@@ -585,7 +586,7 @@ void DrawSpinMesh(Gfx **displayListHead) {
             );
         }
 
-        for (stripIndex = 0; stripIndex != (SPIN_BATCH_VERTEX_COUNT / 2) - 1; stripIndex++) {
+        for (stripIndex = 0; stripIndex != SPIN_BATCH_STRIP_COUNT; stripIndex++) {
             isLastStrip = IsLastSpinStrip(batchIndex, stripIndex);
             stripHeight = isLastStrip ? SAVED_FRAME_LAST_STRIP_HEIGHT : SAVED_FRAME_STRIP_HEIGHT;
             if (!isTileSetUp) {
@@ -649,25 +650,25 @@ void DrawSpinMesh(Gfx **displayListHead) {
             stripHeight = isLastStrip ? SAVED_FRAME_LAST_STRIP_HEIGHT : SAVED_FRAME_STRIP_HEIGHT;
             gSPModifyVertex(
                 gfx++,
-                stripIndex * 2,
+                RibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(TexelCoordinate(SCREEN_BORDER), 0)
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 1,
+                RibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(TexelCoordinate(SCREEN_WIDTH - SCREEN_BORDER), 0)
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 2,
+                NextRibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(TexelCoordinate(SCREEN_BORDER), TexelCoordinate(stripHeight))
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 3,
+                NextRibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(
                     TexelCoordinate(SCREEN_WIDTH - SCREEN_BORDER),
@@ -676,13 +677,13 @@ void DrawSpinMesh(Gfx **displayListHead) {
             );
             gSP2Triangles(
                 gfx++,
-                stripIndex * 2,
-                (stripIndex * 2) + 2,
-                (stripIndex * 2) + 1,
+                RibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
+                RibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 0,
-                (stripIndex * 2) + 1,
-                (stripIndex * 2) + 2,
-                (stripIndex * 2) + 3,
+                RibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
+                NextRibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 0
             );
             gDPPipeSync(gfx++);
@@ -864,9 +865,9 @@ void DrawSpinEffect(Gfx **displayListHead, CameraView *view) {
 
     vertex = &f_SpinVertices[g_DrawBufferIndex];
     for (row = 0; row != SPIN_MESH_ROW_COUNT; row++) {
-        vertex[0].v.ob[AXIS_X] = -SPIN_MESH_HALF_WIDTH;
-        vertex[1].v.ob[AXIS_X] = SPIN_MESH_HALF_WIDTH;
-        vertex += 2;
+        vertex[RIBBON_LEFT_EDGE].v.ob[AXIS_X] = -SPIN_MESH_HALF_WIDTH;
+        vertex[RIBBON_RIGHT_EDGE].v.ob[AXIS_X] = SPIN_MESH_HALF_WIDTH;
+        vertex += RIBBON_EDGE_COUNT;
     }
 
     gDPPipeSync(gfx++);
