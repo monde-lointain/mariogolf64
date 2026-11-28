@@ -296,8 +296,8 @@ enum LiePriority {
 #define SHORT_PUTT_DOLLY_STEP_COUNT 10
 #define MIDDLE_PUTT_DOLLY_STEP_COUNT 15
 #define LONG_PUTT_DOLLY_STEP_COUNT 20
-// The crane swings the camera forward only while it is below this height, and
-// back only above the other
+// The crane swings the camera forward only while it is above this height, and
+// back only below the other. Course y grows downward, so heights are negative.
 #define AIM_CAMERA_CRANE_FORWARD_HEIGHT (-0x5A00)
 #define AIM_CAMERA_CRANE_BACK_HEIGHT (-0x96000)
 // Shots count towards Course Points on their first flights only
