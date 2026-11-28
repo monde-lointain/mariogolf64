@@ -692,7 +692,8 @@ void InitRings(void) {
     if (g_GameState.isRoundContinued != ROUND_CONTINUED) {
         for (playerIndex = 0; playerIndex < PLAYER_COUNT_MAX; playerIndex++) {
             for (ringIndex = 0; ringIndex < RING_COUNT; ringIndex++) {
-                g_Players[playerIndex].ringStates[ringIndex] = ringIndex < ringCount;
+                g_Players[playerIndex].ringStates[ringIndex] =
+                    (ringIndex < ringCount) ? RING_STATE_SHOWN : RING_STATE_NONE;
             }
         }
     }
