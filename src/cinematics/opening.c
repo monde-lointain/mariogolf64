@@ -5106,8 +5106,8 @@ void LoadOpeningShotBall(void) {
 #define SHOT_BALL_HALF_WIDTH_PER_SCALE 2
 // Half the ball's width on the screen at f_ShotBallScale, in pixels
 #define ShotBallHalfWidth() (f_ShotBallScale * SHOT_BALL_HALF_WIDTH_PER_SCALE)
-// The ball is projected this far above the look-at point
-#define SHOT_BALL_LIFT 0.1f
+// The ball's image stands on a point this far below the ball's position
+#define SHOT_BALL_DROP 0.1f
 // Beyond this camera distance, the ball is a fading dot
 #define SHOT_BALL_FAR_DISTANCE 400.0f
 #define SHOT_BALL_DOT_SIZE 3
@@ -5117,9 +5117,10 @@ void LoadOpeningShotBall(void) {
 #define SHOT_BALL_SHADOW_SCALE 0.5
 
 // Draws the opening's ball while f_ShotBallScale is set: a shadow on the
-// ground below the look-at point, then the ball image above the point in
-// strips, at f_ShotBallScale times the image's size. When the camera is far
-// away, the ball is instead a dot that fades with distance.
+// ground below the ball, then the ball image in strips, standing on a point
+// just below the ball's position, at f_ShotBallScale times the image's size.
+// When the camera is far away, the ball is instead a dot that fades with
+// distance.
 void DrawOpeningShotBall(Gfx **displayListHead) {
     Gfx *gfx = *displayListHead;
     ScreenPoint ballPoint;
@@ -5138,7 +5139,7 @@ void DrawOpeningShotBall(Gfx **displayListHead) {
         f_ShotBallPosition[AXIS_Z] =
             f_OpeningShotSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE;
         f_ShotBallPosition[AXIS_Y] =
-            (f_OpeningShotSimulation.position[AXIS_Y] * COURSE_TO_WORLD_SCALE) + SHOT_BALL_LIFT;
+            (f_OpeningShotSimulation.position[AXIS_Y] * COURSE_TO_WORLD_SCALE) + SHOT_BALL_DROP;
         gDPPipeSync(gfx++);
         gDPPipeSync(gfx++);
         gDPSetCycleType(gfx++, G_CYC_1CYCLE);
