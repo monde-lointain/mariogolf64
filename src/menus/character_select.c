@@ -292,6 +292,7 @@ Outcome MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseM
     s16 faceSlot;
     s16 characterIndex;
     ImageAsset *faceImage;
+    s16 paletteSize;
     s32 unused[2] UNUSED;
 
     do {
@@ -363,7 +364,8 @@ Outcome MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseM
 
         ReadEncodedAsset(faceImage, &asset);
         OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][0], &file);
-        ReadAssetFile(g_CharacterFacePalettes[faceSlot], (s16)GetAssetFileSize(&file), &file);
+        paletteSize = GetAssetFileSize(&file);
+        ReadAssetFile(g_CharacterFacePalettes[faceSlot], paletteSize, &file);
     }
 
     return (column == oldColumn && row == oldRow) ? OUTCOME_FAILED : OUTCOME_OK;
@@ -1625,6 +1627,8 @@ void DrawGridFaces(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
     s16 faceSlot;
     s16 gridMark;
     s16 characterIndex;
+    s16 unusedPalette;
+    s16 paletteSize;
     ImageAsset *faceImage;
     PaletteColor *facePalette;
 
@@ -1761,13 +1765,12 @@ void DrawGridFaces(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
             OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][RIGHT_C_PALETTE], &file);
         }
         else {
-            OpenAssetFile(
-                g_CharacterFacePaletteFiles[characterIndex][(s16)GetUnusedPalette(characterIndex)],
-                &file
-            );
+            unusedPalette = GetUnusedPalette(characterIndex);
+            OpenAssetFile(g_CharacterFacePaletteFiles[characterIndex][unusedPalette], &file);
         }
 
-        ReadAssetFile(facePalette, (s16)GetAssetFileSize(&file), &file);
+        paletteSize = GetAssetFileSize(&file);
+        ReadAssetFile(facePalette, paletteSize, &file);
         if (IsGameFlagSet(GAME_FLAG_ALTERNATE_SELECT_FACES)) {
             OpenEncodedAsset(g_AlternateFaceAnimationAssets[characterIndex][f_FaceFrame], &asset);
         }

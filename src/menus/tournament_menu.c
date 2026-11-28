@@ -492,6 +492,7 @@ MenuWindowCheck IsMenuWindowClosed(void) {
 void LoadTournamentBuffer(void *buffer, TournamentBuffer bufferKind) {
     EncodedAsset asset;
     AssetFile file;
+    s16 paletteSize;
 
     GetMenuMemory();
     switch (bufferKind) {
@@ -529,7 +530,8 @@ void LoadTournamentBuffer(void *buffer, TournamentBuffer bufferKind) {
                 f_MenuWindowPaletteFiles[MENU_WINDOW_PICTURE_COUNT - 1][MENU_WINDOW_PALETTE_PLAIN],
                 &file
             );
-            ReadAssetFile(f_MenuWindowPalette, (s16)GetAssetFileSize(&file), &file);
+            paletteSize = GetAssetFileSize(&file);
+            ReadAssetFile(f_MenuWindowPalette, paletteSize, &file);
             break;
     }
 
@@ -573,6 +575,7 @@ void LoadMenuWindowImage(CharacterIndex characterIndex) {
 // in the color that column picks
 void LoadMenuWindowPalette(CharacterIndex characterIndex, MenuWindowPalette palette) {
     AssetFile file;
+    s16 paletteSize;
 
     if (characterIndex < 0) {
         characterIndex = 0;
@@ -591,7 +594,8 @@ void LoadMenuWindowPalette(CharacterIndex characterIndex, MenuWindowPalette pale
     }
 
     OpenAssetFile(f_MenuWindowPaletteFiles[characterIndex][palette], &file);
-    ReadAssetFile(f_MenuWindowPalette, (s16)GetAssetFileSize(&file), &file);
+    paletteSize = GetAssetFileSize(&file);
+    ReadAssetFile(f_MenuWindowPalette, paletteSize, &file);
 }
 
 // Fetches the save data and the menu memory but drops both; no routine calls it
