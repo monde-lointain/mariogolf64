@@ -1151,8 +1151,7 @@ void DrawPlaceIcon(Gfx **displayListHead, s32 x, s32 y, s32 place) {
     LoadLargePalette(&gfx, ImagePalette(f_ResultsPlacesImage));
     LoadTextureBlock(
         &gfx,
-        f_ResultsPlacesImage +
-            ((place * PLACE_PART_SIZE * PLACE_PART_SIZE) + LARGE_PALETTED_TEXELS_OFFSET),
+        LargeImageTexelsAt(f_ResultsPlacesImage, place * PLACE_PART_IMAGE_SIZE),
         G_IM_FMT_CI,
         G_IM_SIZ_8b,
         PLACE_PART_SIZE,
@@ -1228,9 +1227,10 @@ void DrawRank(Gfx **displayListHead, s32 x, s32 y, s32 rank) {
         LoadLargePalette(&gfx, ImagePalette(f_ResultsPlacesImage));
         LoadTextureBlock(
             &gfx,
-            f_ResultsPlacesImage +
-                ((suffix * PLACE_PART_SIZE * PLACE_PART_SIZE) + LARGE_PALETTED_TEXELS_OFFSET +
-                    (PLACE_NUMBER_PART_COUNT * PLACE_PART_SIZE * PLACE_PART_SIZE)),
+            LargeImageTexelsAt(
+                f_ResultsPlacesImage,
+                (suffix * PLACE_PART_IMAGE_SIZE) + (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
+            ),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,
             PLACE_PART_SIZE,
@@ -1347,9 +1347,10 @@ void DrawRank(Gfx **displayListHead, s32 x, s32 y, s32 rank) {
         LoadLargePalette(&gfx, ImagePalette(f_ResultsPlacesImage));
         LoadTextureBlock(
             &gfx,
-            f_ResultsPlacesImage +
-                ((rank * PLACE_PART_SIZE * PLACE_PART_SIZE) + LARGE_PALETTED_TEXELS_OFFSET +
-                    (PLACE_NUMBER_PART_COUNT * PLACE_PART_SIZE * PLACE_PART_SIZE)),
+            LargeImageTexelsAt(
+                f_ResultsPlacesImage,
+                (rank * PLACE_PART_IMAGE_SIZE) + (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
+            ),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,
             PLACE_PART_SIZE,
@@ -1386,11 +1387,10 @@ void DrawResultsLabel(Gfx **displayListHead, s32 x, s32 y, s32 label) {
     LoadSmallPalette(&gfx, 0, ImagePalette(f_ResultsLabelsImage));
     gDPLoadTextureTile_4b(
         gfx++,
-        TextureAddress(
-            f_ResultsLabelsImage +
-            ((label * (RESULTS_LABEL_STORED_WIDTH * RESULTS_LABEL_HEIGHT / 2)) +
-                PALETTED_TEXELS_OFFSET)
-        ),
+        TextureAddress(ImageTexelsAt(
+            f_ResultsLabelsImage,
+            label * (RESULTS_LABEL_STORED_WIDTH * RESULTS_LABEL_HEIGHT / 2)
+        )),
         G_IM_FMT_CI,
         RESULTS_LABEL_STORED_WIDTH,
         0,

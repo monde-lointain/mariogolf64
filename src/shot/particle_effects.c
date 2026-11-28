@@ -2174,8 +2174,7 @@ void DrawDivot(Gfx **displayListHead, Effect *effect) {
             gDPLoadTextureBlock_4b(
                 gfx++,
                 TextureAddress(
-                    f_DivotImage +
-                    ((f_PingPongFrameIndices[spinStep] * DIVOT_FRAME_SIZE) + PALETTED_TEXELS_OFFSET)
+                    ImageTexelsAt(f_DivotImage, f_PingPongFrameIndices[spinStep] * DIVOT_FRAME_SIZE)
                 ),
                 G_IM_FMT_CI,
                 DIVOT_IMAGE_SIZE,

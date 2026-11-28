@@ -1854,7 +1854,7 @@ void DrawCharacterBoard(Gfx **displayListHead) {
     }
 
     labelImage = GetMenuImageBuffer();
-    labelImage += CHARACTER_SELECT_FIRST_IMAGE_SIZE;
+    labelImage = ImageAt(labelImage, CHARACTER_SELECT_FIRST_IMAGE_SIZE);
     LoadSmallPalette(&gfx, 0, ImagePalette(labelImage));
     LoadNibbleTextureBlock(
         &gfx,

@@ -1440,7 +1440,7 @@ void DrawScorecardTable(Gfx **displayListHead, s32 pageCount, s32 pageIndex) {
         for (row = 0; row < TAB_HEIGHT; row += TABLE_LOAD_HEIGHT) {
             LoadTextureBlock(
                 &gfx,
-                g_Scorecard.tableImage + texelsOffset,
+                ImageAt(g_Scorecard.tableImage, texelsOffset),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 TABLE_WIDTH,
@@ -1481,7 +1481,7 @@ void DrawScorecardTable(Gfx **displayListHead, s32 pageCount, s32 pageIndex) {
             G_IM_FMT_CI,
             G_IM_SIZ_16b,
             1,
-            TextureAddress(g_Scorecard.tableImage + texelsOffset)
+            TextureAddress(ImageAt(g_Scorecard.tableImage, texelsOffset))
         );
         gDPLoadSync(gfx++);
         gDPLoadBlock(

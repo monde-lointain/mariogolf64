@@ -37,8 +37,7 @@
 // placesImage holds the four places' numbers, then their suffixes. A suffix is
 // drawn this far right of its number, over its right edge.
 #define PLACE_SUFFIX_X 24
-#define PLACE_SUFFIX_PARTS_OFFSET \
-    (LARGE_PALETTED_TEXELS_OFFSET + (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE))
+#define PLACE_SUFFIX_PARTS_OFFSET (PLACE_NUMBER_PART_COUNT * PLACE_PART_IMAGE_SIZE)
 
 // labelsImage holds four-bit labels of this size, one after another
 #define LABEL_WIDTH 80
@@ -257,7 +256,10 @@ void DrawPlace(Gfx **displayListHead, s32 left, s32 top, s32 place) {
     LoadLargePalette(&gfx, ImagePalette(g_Scorecard.placesImage));
     LoadTextureBlock(
         &gfx,
-        g_Scorecard.placesImage + ((place * PLACE_PART_IMAGE_SIZE) + PLACE_SUFFIX_PARTS_OFFSET),
+        LargeImageTexelsAt(
+            g_Scorecard.placesImage,
+            (place * PLACE_PART_IMAGE_SIZE) + PLACE_SUFFIX_PARTS_OFFSET
+        ),
         G_IM_FMT_CI,
         G_IM_SIZ_8b,
         PLACE_PART_SIZE,
@@ -1151,7 +1153,6 @@ void DrawMatchPage(Gfx **displayListHead) {
 #define CARRYOVER_ICON_TOP 46
 #define CARRYOVER_COUNT_LEFT 236
 #define CARRYOVER_COUNT_TOP 49
-#define SKIN_ICON_TEXELS_OFFSET LARGE_PALETTED_TEXELS_OFFSET
 // Only the star and the digits
 #define SKINS_DIGIT_FONT_HEIGHT (DIGIT_GLYPH_COLON * DIGIT_GLYPH_SIZE)
 // "Win" cycles through the colors, each channel a sine wave about mid-gray
@@ -1275,7 +1276,7 @@ void DrawSkinsPage(Gfx **displayListHead) {
     LoadLargePalette(&gfx, ImagePalette(g_Scorecard.winMarkImage));
     LoadTextureBlock(
         &gfx,
-        g_Scorecard.winMarkImage + SKIN_ICON_TEXELS_OFFSET,
+        LargeImageTexels(g_Scorecard.winMarkImage),
         G_IM_FMT_CI,
         G_IM_SIZ_8b,
         SKIN_ICON_SIZE,
@@ -2212,9 +2213,10 @@ void DrawLeaderboardPage(Gfx **displayListHead) {
             (s32)g_Scorecard.content.rowFlipAngles[row] == 0) {
             LoadTextureBlock(
                 &gfx,
-                g_Scorecard.flapNameImages +
-                    ((row * FLAP_NAME_IMAGE_WIDTH * ROW_IMAGE_HEIGHT) +
-                        LARGE_PALETTED_TEXELS_OFFSET),
+                LargeImageTexelsAt(
+                    g_Scorecard.flapNameImages,
+                    row * FLAP_NAME_IMAGE_WIDTH * ROW_IMAGE_HEIGHT
+                ),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 FLAP_NAME_IMAGE_WIDTH,
@@ -2395,9 +2397,10 @@ void DrawLeaderboardPage(Gfx **displayListHead) {
             gDPSetPrimColor(gfx++, 0, 0, shade, shade, shade, OPAQUE_ALPHA);
             LoadTextureBlock(
                 &gfx,
-                g_Scorecard.flapNameImages +
-                    ((row * FLAP_NAME_IMAGE_WIDTH * ROW_IMAGE_HEIGHT) +
-                        LARGE_PALETTED_TEXELS_OFFSET),
+                LargeImageTexelsAt(
+                    g_Scorecard.flapNameImages,
+                    row * FLAP_NAME_IMAGE_WIDTH * ROW_IMAGE_HEIGHT
+                ),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 FLAP_NAME_IMAGE_WIDTH,
@@ -2476,9 +2479,10 @@ void DrawLeaderboardPage(Gfx **displayListHead) {
             g_Scorecard.content.rowFlipAngles[row] < FLAP_EDGE_ON_ANGLE) {
             LoadTextureBlock(
                 &gfx,
-                g_Scorecard.flapNameImages +
-                    ((row * FLAP_NAME_IMAGE_WIDTH * ROW_IMAGE_HEIGHT) +
-                        LARGE_PALETTED_TEXELS_OFFSET),
+                LargeImageTexelsAt(
+                    g_Scorecard.flapNameImages,
+                    row * FLAP_NAME_IMAGE_WIDTH * ROW_IMAGE_HEIGHT
+                ),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 FLAP_NAME_IMAGE_WIDTH,

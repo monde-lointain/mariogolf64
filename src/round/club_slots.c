@@ -288,7 +288,7 @@ void LoadClubSlots(void) {
     f_Slots->symbolImages = AllocMemory(SYMBOL_COUNT * SYMBOL_IMAGE_SIZE);
     for (index = 0; index != SYMBOL_COUNT; index++) {
         ReadEncodedAsset(
-            f_Slots->symbolImages + (OpenEncodedAsset(f_SymbolAssets[index], &asset) * index),
+            ImageAt(f_Slots->symbolImages, OpenEncodedAsset(f_SymbolAssets[index], &asset) * index),
             &asset
         );
     }
@@ -848,7 +848,7 @@ void DrawClubSlots(Gfx **displayListHead) {
         if (!isStripLoaded) {
             LoadTextureBlock(
                 &gfx,
-                f_Slots->machineImage + texelOffset,
+                ImageAt(f_Slots->machineImage, texelOffset),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 MACHINE_WIDTH,
@@ -870,7 +870,7 @@ void DrawClubSlots(Gfx **displayListHead) {
                 G_IM_FMT_CI,
                 G_IM_SIZ_16b,
                 1,
-                TextureAddress(f_Slots->machineImage + texelOffset)
+                TextureAddress(ImageAt(f_Slots->machineImage, texelOffset))
             );
             gDPLoadSync(gfx++);
             gDPLoadBlock(
@@ -911,10 +911,12 @@ void DrawClubSlots(Gfx **displayListHead) {
         for (stripIndex = 0; stripIndex != BUTTON_STRIP_COUNT; stripIndex++) {
             LoadTextureBlock(
                 &gfx,
-                f_Slots->buttonsImage +
-                    (LARGE_PALETTED_TEXELS_OFFSET +
+                ImageAt(
+                    f_Slots->buttonsImage,
+                    LARGE_PALETTED_TEXELS_OFFSET +
                         (stripIndex * BUTTON_STRIP_HEIGHT * BUTTON_WIDTH) +
-                        (buttonOrStartStripIndex * BUTTON_HEIGHT * BUTTON_WIDTH)),
+                        (buttonOrStartStripIndex * BUTTON_HEIGHT * BUTTON_WIDTH)
+                ),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 BUTTON_WIDTH,
@@ -985,7 +987,7 @@ void DrawClubSlots(Gfx **displayListHead) {
                 START_LAST_STRIP_HEIGHT;
             gDPLoadTextureTile(
                 gfx++,
-                TextureAddress(f_Slots->startImage + texelOffset),
+                TextureAddress(ImageAt(f_Slots->startImage, texelOffset)),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 START_WIDTH,
