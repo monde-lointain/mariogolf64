@@ -184,7 +184,7 @@ static Boolean f_HasFlightPhaseChanged = FALSE;
 static s32 f_BallCupDistance = 0;
 static s32 f_BallCupGroundDistance = 0;
 static s32 f_LandingCupDistance = 0;
-// How far the simulated shot goes, at least MIN_SHOT_LENGTH
+// How far the simulated shot goes, at least SHOT_LENGTH_MIN
 static s32 f_ShotLength = 0;
 // How far the shot starts from the cup
 static s32 f_StartCupDistance = 0;
@@ -1432,7 +1432,7 @@ void EaseCameraPosition(Vec3 target) {
 
 // Places the camera at a random yaw around the shot's end, a random distance
 // away and a random height above the ground there, then snaps the look-at
-// point. The ground point is kept at least MIN_RISE_ABOVE_SHOT_END above the
+// point. The ground point is kept at least RISE_ABOVE_SHOT_END_MIN above the
 // shot's end. Course y points down, so heights are subtracted.
 void PlaceCameraAroundShotEnd(void) {
     CoursePoint point;

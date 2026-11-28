@@ -77,7 +77,7 @@
 #define CUP_DEBUG_TEXT_ROW 0xA
 // 20 cm: the depth of the cup's floor below the cup's position
 #define CUP_DEPTH 0xC00
-// 5 cm: a ball in the cup that rises faster than MIN_CUP_CEILING_SPEED above
+// 5 cm: a ball in the cup that rises faster than CUP_CEILING_SPEED_MIN above
 // this depth is held to it and sent toward the cup's middle
 #define CUP_CEILING_DEPTH 768.0f
 #define CUP_CEILING_SPEED_MIN KilometersPerHour(5)
@@ -153,7 +153,7 @@
 #define CUP_PULL_TILT 0.7f
 #define CUP_PULL_SLIDE_RATIO_MAX 0.5f
 // Off mini golf, a fast landing tilts the ground to one side or the other at
-// random, by at least MIN_LANDING_TILT
+// random, by at least LANDING_TILT_MIN
 #define LANDING_TILT_NOISE_SCALE 0.1f
 #define LANDING_TILT_MIN 0.02f
 // A slower ball takes a fixed slide along the ground
@@ -235,7 +235,7 @@ typedef s32 BunkerBurial;
 
 // The rolling sound's volume is its full scale at 100 km/h, times one more
 // than the frames rolled, up to ROLL_VOLUME_RAMP_FRAMES, and no more than
-// MAX_ROLL_VOLUME
+// ROLL_VOLUME_MAX
 #define ROLL_VOLUME_PER_SPEED (SOUND_FULL_SCALE / KilometersPerHour(100))
 #define ROLL_VOLUME_RAMP_FRAMES 5
 #define ROLL_VOLUME_MAX 0x37
@@ -277,8 +277,8 @@ typedef s32 BunkerBurial;
 // The slope's pull on the ball's velocity, before friction
 #define SLOPE_PULL_SCALE 0.4f
 // After its first frames rolling, a ball stops when slower than
-// MAX_STOP_SPEED with the slope's pull, times friction, under
-// MAX_STOP_SLOPE_PULL, off a steep slope. A ball that has been in the water
+// STOP_SPEED_MAX with the slope's pull, times friction, under
+// STOP_SLOPE_PULL_MAX, off a steep slope. A ball that has been in the water
 // stops after WATER_STOP_ROLL_FRAMES.
 #define STOP_ROLL_FRAMES_MIN 16
 #define WATER_STOP_ROLL_FRAMES 61

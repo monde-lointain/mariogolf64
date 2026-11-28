@@ -347,7 +347,7 @@ static UNUSED_FUNCTION void ResetOpeningBallSimulations(void) {
 // Its flight: the lift, like the curve, is weighted by how near the air
 // speed is to the spin's, at this scale, and falls off by this much per
 // ratio away from it; it is the spin times OPENING_LIFT_SPIN_SCALE times
-// OPENING_LIFT_PER_SPIN, at most 1/OPENING_MAX_LIFT_SPEED_RATIO of the air
+// OPENING_LIFT_PER_SPIN, at most 1/OPENING_LIFT_SPEED_RATIO_MAX of the air
 // speed. The spin decays more slowly than main's, and the wind grows with
 // the height half as fast.
 #define OPENING_SPIN_SPEED_SCALE 8.0f

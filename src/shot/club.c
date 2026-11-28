@@ -3446,7 +3446,7 @@ static Club f_NoClub = {
 static ShotLaunch f_ClubTestShot =
     {STRAIGHT_ANGLE, NO_CLUB, LAUNCH_POWER_MAX, 0, 0, 0, 0, SHOT_MODE_NORMAL};
 // A generated club's lieRatingPercent, by its set's lieRatingLevel
-// from -MAX_LIE_RATING_LEVEL to MAX_LIE_RATING_LEVEL; other levels give
+// from -LIE_RATING_LEVEL_MAX to LIE_RATING_LEVEL_MAX; other levels give
 // DEFAULT_LIE_RATING_PERCENT
 #define LIE_RATING_LEVEL_MAX 4
 #define DEFAULT_LIE_RATING_PERCENT PERCENT_PER_WHOLE
@@ -4107,7 +4107,7 @@ void InitClubs(void) {
 }
 
 // Returns the putter power for a putt of the fraction, out of
-// MAX_LAUNCH_POWER, of the shot mode's reach. With GAME_FLAG_GENERATE_CLUBS
+// LAUNCH_POWER_MAX, of the shot mode's reach. With GAME_FLAG_GENERATE_CLUBS
 // set, it is found by test-firing the first set's putter instead.
 // InterpolatePuttPower is a nested function, a GNU C extension.
 s32 GetPuttPower(s32 fraction, ShotMode shotMode) {
@@ -4309,7 +4309,7 @@ ClubSurfaceMask GetCurrentSurfaceClubMask(Boolean distinguishesKinds) {
     return GetSurfaceClubMask(distinguishesKinds, GetSurfaceTraits(g_CurrentShot.surface));
 }
 
-// Rates how well the club plays from the surface, from 1 to MAX_LIE_RATING,
+// Rates how well the club plays from the surface, from 1 to LIE_RATING_MAX,
 // scaled by the club's lieRatingPercent; the putter rates 0. Each kind
 // of surface has a digit for each club type, with its own digits for an
 // approach shot.

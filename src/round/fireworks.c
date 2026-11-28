@@ -59,7 +59,7 @@
 
 // After a launch, each particle's trail stretches from nothing to four times
 // its speed over TRAIL_STRETCH_FRAMES, shrinks back at the same rate, and from
-// TRAIL_REGROW_FRAME grows again from TRAIL_MIN_LENGTH, whatever the speed.
+// TRAIL_REGROW_FRAME grows again from TRAIL_LENGTH_MIN, whatever the speed.
 #define TRAIL_STRETCH_FRAMES 8
 #define TRAIL_STRETCH_PER_FRAME 0.5f
 #define TRAIL_STRETCH_MAX 4.0f

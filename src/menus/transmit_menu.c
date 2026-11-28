@@ -4061,7 +4061,7 @@ void DrawPressingHand(Gfx **displayListHead) {
     *displayListHead = gfx;
 }
 
-// Returns value rounded to tenths, times ten, up to MAX_STATUS_VALUE and nine
+// Returns value rounded to tenths, times ten, up to STATUS_VALUE_MAX and nine
 // tenths
 static inline s32 PackTenths(f32 value) {
     s32 wholePart = value;
@@ -4331,7 +4331,7 @@ void BuildStatusData(StatusData *status) {
     }
 }
 
-// The whole part of value once rounded to tenths, up to MAX_STATUS_VALUE
+// The whole part of value once rounded to tenths, up to STATUS_VALUE_MAX
 s32 RoundedWholePart(f32 value) {
     s32 wholePart = value;
 

@@ -2825,7 +2825,7 @@ void UpdateHeightEditor(void) {
 
 // Gathers the terrain codes on each side of the two diagonals of the rectangle from code column and
 // row (column, row) to (endColumn, endRow), keeping up to two different codes a side and skipping
-// cells within DIAGONAL_MIN_DISTANCE of the diagonal. Sides 0 and 1 are those of the diagonal
+// cells within DIAGONAL_DISTANCE_MIN of the diagonal. Sides 0 and 1 are those of the diagonal
 // through offsets (0, 0) and (width, height), and sides 2 and 3 those of the one through (0,
 // height) and (width, 0). Returns whether sides 0 and 1 both have two codes while side 2 or 3 does
 // not.

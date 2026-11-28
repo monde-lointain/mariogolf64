@@ -458,7 +458,7 @@ TerrainCode GetColorTerrainCode(s32 color) {
 
 // Writes a surface's two percents for a club. A club not meant for the
 // surface loses the penalty from each, down to no less than
-// MIN_SURFACE_PERCENT.
+// SURFACE_PERCENT_MIN.
 void GetSurfacePercentRange(SurfaceTraits *surfaceTraits, Club *club, s32 *range) {
     if (club->surfaceMask & GetSurfaceClubMask(TRUE, surfaceTraits)) {
         range[0] = surfaceTraits->percentMin;

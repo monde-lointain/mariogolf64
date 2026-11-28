@@ -1694,7 +1694,7 @@ u32 GetWarmthTint(s32 warmth, s32 alpha) {
 // For the longest putt
 #define GREEN_GRID_SHORT_ROW_COUNT 8
 #define GREEN_GRID_LANDING_ROW_COUNT 16
-// With GREEN_GRID_MAX_ROW_COUNT rows, only every other row is sampled, up to
+// With GREEN_GRID_ROW_COUNT_MAX rows, only every other row is sampled, up to
 // here
 #define GREEN_GRID_FIRST_FULL_ROW 30
 #define GREEN_GRID_PUTT_DISTANCE_MAX 30
@@ -3742,7 +3742,7 @@ void ResetShotOffsetMarker(void) {
 
 // Moves the shot offset marker to the given offset. The test is inverted, so
 // the length is only measured when it is zero and the offset is never
-// clamped to SHOT_OFFSET_MAX_RADIUS.
+// clamped to SHOT_OFFSET_RADIUS_MAX.
 void SetShotOffsetMarker(s32 x, s32 y) {
     f32 length;
     f32 scale;
@@ -3955,7 +3955,7 @@ void DrawAnimatedIcon(Gfx **displayListHead, s32 letterboxHeight) {
 }
 
 // Draws black bars at the top and bottom of the HUD's area, growing them each
-// frame up to LETTERBOX_MAX_HEIGHT. Returns their new height.
+// frame up to LETTERBOX_HEIGHT_MAX. Returns their new height.
 s32 DrawLetterbox(Gfx **displayListHead, s32 height) {
     Gfx *gfx = *displayListHead;
 

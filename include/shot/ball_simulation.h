@@ -131,7 +131,7 @@ typedef struct ImpactEffect {
 typedef struct ShotLaunch {
     SignedBinaryAngle heading;
     ClubSlot clubSlot;
-    s32 power; // Out of MAX_LAUNCH_POWER
+    s32 power; // Out of LAUNCH_POWER_MAX
     s32 impactTiming; // Gauge frames past the impact mark
     s32 offsetX; // CurrentShot's offsetX and offsetY
     s32 offsetY;

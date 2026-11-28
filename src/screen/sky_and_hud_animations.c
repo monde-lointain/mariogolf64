@@ -1582,7 +1582,7 @@ void UpdateSunGlare(void) {
 // edges, and the inset view isn't drawing the scene. The wider bounds that
 // are also tested can't fail after the narrower ones. The glare grows with the
 // sun's distance from the nearer side and from the top, or from the bottom
-// within GLARE_BOTTOM_ROWS of it, and nothing is drawn below MIN_VISIBLE_GLARE.
+// within GLARE_BOTTOM_ROWS of it, and nothing is drawn below VISIBLE_GLARE_MIN.
 #define LENS_FLARE_TOP_MARGIN 64.0f
 // Whether a point lies further above the screen than LENS_FLARE_TOP_MARGIN, or
 // further past its other edges than SUN_GLARE_MARGIN

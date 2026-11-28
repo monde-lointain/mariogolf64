@@ -432,7 +432,7 @@ Boolean IsStrokeLimitReached(void) {
 // Returns how the ground slopes across the line from the ball to the cup: the
 // count of points along the line where the ground is lower toward (-z, x) of
 // the line than the other way, less the count where it is higher, times
-// SIDE_SLOPE_STEP. It returns 0 for a cup within SIDE_SLOPE_MIN_DISTANCE.
+// SIDE_SLOPE_STEP. It returns 0 for a cup within SIDE_SLOPE_DISTANCE_MIN.
 s32 GetSideSlope(void) {
     f32 direction[AXIS_COUNT];
     f32 distance;
@@ -493,7 +493,7 @@ s32 GetSideSlope(void) {
 #define POOR_TRIAL_LEVEL_COUNT 8
 #define TRIAL_LEVEL_COUNT_MAX 30
 #define POOR_EVALUATION 0x10000
-// Whether PlanShot tries another level: until MIN_TRIAL_LEVEL_COUNT, then
+// Whether PlanShot tries another level: until TRIAL_LEVEL_COUNT_MIN, then
 // while the best evaluation is poor or there is none yet
 #define IsTrialLevelLeft() \
     (f_TrialLevel < TRIAL_LEVEL_COUNT_MIN || \
@@ -1004,7 +1004,7 @@ s32 GetBallCupDistance(void) {
 
 // Returns the distance to plan a shot to the cup for: the flat distance,
 // shortened by a following wind and lengthened by a head wind from
-// WIND_ALLOWANCE_MIN_DISTANCE out, plus a part of the ball's height above the
+// WIND_ALLOWANCE_DISTANCE_MIN out, plus a part of the ball's height above the
 // cup.
 s32 PlanCupDistance(ShotMode shotMode UNUSED) {
     s32 distance;

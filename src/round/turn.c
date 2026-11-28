@@ -1247,7 +1247,7 @@ void TurnAim(Boolean turnsLookBackHeading) {
     }
 }
 
-// Clamps the aim camera's height between minHeight and AIM_CAMERA_MAX_HEIGHT,
+// Clamps the aim camera's height between minHeight and AIM_CAMERA_HEIGHT_MAX,
 // and its distance between minDistance and maxDistance. Each view clamps all
 // four.
 #define ClampAimCamera(heightMin, distanceMin, distanceMax) \

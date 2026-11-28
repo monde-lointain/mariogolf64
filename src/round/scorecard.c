@@ -1137,7 +1137,7 @@ Boolean UpdateShownScorecard(u16 buttons) {
 }
 
 // Draws an eight-bit image at its own size. Images wider than
-// MAX_UNSPLIT_IMAGE_WIDTH are loaded and drawn as two strips, top then bottom.
+// UNSPLIT_IMAGE_WIDTH_MAX are loaded and drawn as two strips, top then bottom.
 void DrawLargeImage(Gfx **displayListHead, u8 *image, s32 left, s32 top) {
     Gfx *gfx = *displayListHead;
     s32 width = ReadImageWidth(image);

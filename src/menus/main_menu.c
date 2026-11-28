@@ -9136,7 +9136,7 @@ void DrawSpinningBadge(Gfx **displayListHead, ImageAsset *image, s32 x, s32 y) {
     *displayListHead = gfx;
 }
 
-// A row of starCount spinning stars, from one to MAX_STAR_COUNT, the chosen
+// A row of starCount spinning stars, from one to STAR_COUNT_MAX, the chosen
 // hole's one larger when enlargesChosenHole. Every second draw it shows the
 // next frame and starts reading the one after into the other buffer.
 void DrawSpinningStars(

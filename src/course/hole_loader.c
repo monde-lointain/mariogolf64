@@ -61,7 +61,7 @@
 #define RAIN_DRAW_MASK 3
 #define DRY_DRAW_COUNT 3
 
-// Wind speeds come in steps; lighter winds than MIN_WIND_SPEED are calm
+// Wind speeds come in steps; lighter winds than WIND_SPEED_MIN are calm
 #define WIND_SPEED_STEP 10000
 #define WIND_SPEED_MIN 0x18000
 #define DRIVING_RANGE_WIND_DIRECTION 0x4000

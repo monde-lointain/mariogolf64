@@ -2436,7 +2436,7 @@ void ToggleCodeMapCleanup(void) {
 
 // Sets each ground tile's center to the average of its ground points and its
 // height range to the spread of their heights, at least
-// MIN_GROUND_TILE_HEIGHT_RANGE, or FLAT_GROUND_TILE_HEIGHT_RANGE for a flat
+// GROUND_TILE_HEIGHT_RANGE_MIN, or FLAT_GROUND_TILE_HEIGHT_RANGE for a flat
 // tile. It returns the tile count as a float, which no caller uses.
 f32 MeasureGroundTiles(void) {
     s32 tileRow;

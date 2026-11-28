@@ -137,7 +137,7 @@ typedef s32 ClubSlotsState;
 #define START_STRIP_HEIGHT 12
 #define START_LAST_STRIP_HEIGHT 4
 #define START_SHOWN_HEIGHT 50
-// START! grows as f_StartAngle turns this far each frame, up to START_MAX_ANGLE
+// START! grows as f_StartAngle turns this far each frame, up to START_ANGLE_MAX
 #define START_ANGLE_STEP DegreesToRadians(20)
 
 #define START_ANGLE_MAX DegreesToRadians(120)
