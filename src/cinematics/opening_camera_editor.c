@@ -44,6 +44,17 @@ static Boolean f_IsSecondControllerOnEye = FALSE;
 
 Vec3 f_CameraSnapshots[SNAPSHOT_COUNT][SNAPSHOT_POINT_COUNT];
 
+// The top speeds and accelerations that the editor starts with, and that
+// StopEditorMoves puts back, in units or radians a frame
+#define EDITOR_POINT_TOP_SPEED 30.0f
+#define EDITOR_POINT_ACCELERATION 3.0f
+#define EDITOR_TURN_TOP_SPEED DegreesToRadians(6.0f)
+#define EDITOR_TURN_ACCELERATION DegreesToRadians(2.0f)
+#define EDITOR_TILT_TOP_SPEED DegreesToRadians(3.0f)
+#define EDITOR_TILT_ACCELERATION DegreesToRadians(1.0f)
+#define EDITOR_ZOOM_TOP_SPEED 10.0f
+#define EDITOR_ZOOM_ACCELERATION 1.0f
+
 // Starts the editor with its eye at (0, -100, 100) looking at the origin, and
 // its moves stopped
 void ResetCameraEditor(void) {
@@ -68,8 +79,8 @@ void ResetCameraEditor(void) {
         g_CameraEditor.pointVelocities[pointIndex][AXIS_X] = 0.0f;
         g_CameraEditor.pointVelocities[pointIndex][AXIS_Y] = 0.0f;
         g_CameraEditor.pointVelocities[pointIndex][AXIS_Z] = 0.0f;
-        g_CameraEditor.pointTopSpeeds[pointIndex] = 30.0f;
-        g_CameraEditor.pointAccelerations[pointIndex] = 3.0f;
+        g_CameraEditor.pointTopSpeeds[pointIndex] = EDITOR_POINT_TOP_SPEED;
+        g_CameraEditor.pointAccelerations[pointIndex] = EDITOR_POINT_ACCELERATION;
         g_CameraEditor.pointBrakingDistances[pointIndex] = 0.0f;
         g_CameraEditor.moveAxes[pointIndex] = EDITOR_MOVE_AXIS_NONE;
         g_CameraEditor.flags[pointIndex] = 0;
@@ -78,12 +89,12 @@ void ResetCameraEditor(void) {
     g_CameraEditor.tiltBrakingAngle = 0.0f;
     g_CameraEditor.turnBrakingAngle = 0.0f;
     g_CameraEditor.zoomBrakingDistance = 0.0f;
-    g_CameraEditor.turnTopSpeed = DegreesToRadians(6.0f);
-    g_CameraEditor.turnAcceleration = DegreesToRadians(2.0f);
-    g_CameraEditor.tiltTopSpeed = DegreesToRadians(3.0f);
-    g_CameraEditor.tiltAcceleration = DegreesToRadians(1.0f);
-    g_CameraEditor.zoomTopSpeed = 10.0f;
-    g_CameraEditor.zoomAcceleration = 1.0f;
+    g_CameraEditor.turnTopSpeed = EDITOR_TURN_TOP_SPEED;
+    g_CameraEditor.turnAcceleration = EDITOR_TURN_ACCELERATION;
+    g_CameraEditor.tiltTopSpeed = EDITOR_TILT_TOP_SPEED;
+    g_CameraEditor.tiltAcceleration = EDITOR_TILT_ACCELERATION;
+    g_CameraEditor.zoomTopSpeed = EDITOR_ZOOM_TOP_SPEED;
+    g_CameraEditor.zoomAcceleration = EDITOR_ZOOM_ACCELERATION;
     MeasureEditorCamera();
     g_LookAtMarkerScale = 1.0f;
 }
@@ -414,8 +425,8 @@ void StopEditorMoves(void) {
         g_CameraEditor.pointVelocities[pointIndex][AXIS_X] = 0.0f;
         g_CameraEditor.pointVelocities[pointIndex][AXIS_Y] = 0.0f;
         g_CameraEditor.pointVelocities[pointIndex][AXIS_Z] = 0.0f;
-        g_CameraEditor.pointTopSpeeds[pointIndex] = 30.0f;
-        g_CameraEditor.pointAccelerations[pointIndex] = 3.0f;
+        g_CameraEditor.pointTopSpeeds[pointIndex] = EDITOR_POINT_TOP_SPEED;
+        g_CameraEditor.pointAccelerations[pointIndex] = EDITOR_POINT_ACCELERATION;
         g_CameraEditor.pointBrakingDistances[pointIndex] = 0.0f;
         g_CameraEditor.moveAxes[pointIndex] = EDITOR_MOVE_AXIS_NONE;
         g_CameraEditor.flags[pointIndex] = 0;
@@ -424,12 +435,12 @@ void StopEditorMoves(void) {
     g_CameraEditor.tiltBrakingAngle = 0.0f;
     g_CameraEditor.turnBrakingAngle = 0.0f;
     g_CameraEditor.zoomBrakingDistance = 0.0f;
-    g_CameraEditor.turnTopSpeed = DegreesToRadians(6.0f);
-    g_CameraEditor.turnAcceleration = DegreesToRadians(2.0f);
-    g_CameraEditor.tiltTopSpeed = DegreesToRadians(3.0f);
-    g_CameraEditor.tiltAcceleration = DegreesToRadians(1.0f);
-    g_CameraEditor.zoomTopSpeed = 10.0f;
-    g_CameraEditor.zoomAcceleration = 1.0f;
+    g_CameraEditor.turnTopSpeed = EDITOR_TURN_TOP_SPEED;
+    g_CameraEditor.turnAcceleration = EDITOR_TURN_ACCELERATION;
+    g_CameraEditor.tiltTopSpeed = EDITOR_TILT_TOP_SPEED;
+    g_CameraEditor.tiltAcceleration = EDITOR_TILT_ACCELERATION;
+    g_CameraEditor.zoomTopSpeed = EDITOR_ZOOM_TOP_SPEED;
+    g_CameraEditor.zoomAcceleration = EDITOR_ZOOM_ACCELERATION;
     MeasureEditorCamera();
 }
 
