@@ -834,6 +834,9 @@ Boolean IsAnyBallInCup(void) {
 // The afterimage texture's bursts, stacked one above the next
 #define BALL_AFTERIMAGE_FRAME_COUNT 3
 #define BALL_AFTERIMAGE_FRAME_SIZE 16
+// A burst is stretched over a texel less than its size, so that the average
+// filter doesn't reach into the burst below
+#define BALL_AFTERIMAGE_STRETCHED_SIZE (BALL_AFTERIMAGE_FRAME_SIZE - 1)
 // The texture has room below the bursts for a fourth, which is left blank
 #define BALL_AFTERIMAGE_TEXTURE_HEIGHT 64
 // The small ball fills this many texels at the top left of its image
@@ -1615,8 +1618,8 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         TexelCoordinate(
                             (guRandom() % BALL_AFTERIMAGE_FRAME_COUNT) * BALL_AFTERIMAGE_FRAME_SIZE
                         ),
-                        15,
-                        15
+                        BALL_AFTERIMAGE_STRETCHED_SIZE,
+                        BALL_AFTERIMAGE_STRETCHED_SIZE
                     );
                 }
                 else {
@@ -1697,8 +1700,8 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         TexelCoordinate(
                             (guRandom() % BALL_AFTERIMAGE_FRAME_COUNT) * BALL_AFTERIMAGE_FRAME_SIZE
                         ),
-                        15,
-                        15
+                        BALL_AFTERIMAGE_STRETCHED_SIZE,
+                        BALL_AFTERIMAGE_STRETCHED_SIZE
                     );
                 }
                 else {
