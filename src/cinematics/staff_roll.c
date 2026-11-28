@@ -109,6 +109,9 @@
 #define STAFF_LINE_HEIGHT 24
 #define FIRST_TOP_LINE_INDEX (-10)
 #define DEBUG_SKIPPED_FRAMES 100
+// The debug restart's frame, one before the first, to which the update's
+// step adds one
+#define DEBUG_RESTART_FRAME (-1)
 
 #define EARLIER_SONG_FADE_FRAMES 40
 #define STAFF_SONG_FADE_FRAMES 200
@@ -1344,7 +1347,7 @@ void UpdateStaffRoll(void) {
                 g_Players[0].characterIndex = (g_Players[0].characterIndex + 1) % CHARACTER_COUNT;
                 ShuffleCastOrder(g_Players[0].characterIndex);
                 f_TopLineIndex = FIRST_TOP_LINE_INDEX;
-                f_StaffRollFrame = -1;
+                f_StaffRollFrame = DEBUG_RESTART_FRAME;
                 f_IsLeavingStaffRoll = FALSE;
                 f_TextScrollOffset = 0;
                 f_IsPaintingShown = TRUE;
