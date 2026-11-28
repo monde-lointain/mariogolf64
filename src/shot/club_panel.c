@@ -361,6 +361,9 @@ Boolean IsShotModeChangeDone(void) {
 #define SPAN_BAR_X (GAUGE_EMPTY_X + (GAUGE_MARKER_WIDTH / 2) - (SCREEN_WIDTH / 2))
 #define SPAN_BAR_Y (-103.0f)
 #define SPAN_BAR_Z (-100.0f)
+// The bar's model is 140 pixels wide, so this makes the bar 4.6 pixels wide for
+// each unit of the span: a little less than the gauge's 4.67 pixels for each
+// value, GAUGE_LENGTH / GAUGE_VALUE_MAX
 #define SPAN_BAR_SCALE_PER_SPAN 0.032857146f
 #define SPAN_BAR_THICKNESS 0.1f
 
