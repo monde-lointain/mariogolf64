@@ -73,8 +73,10 @@ typedef u8 HoleCreatureKind;
 #define HOLE_OBJECT_SOUND_CHANNEL 15
 #define SPLASH_SOUND_VOLUME 0x5A
 
-// The monkey is drawn as two halves, each loaded as one texture
-#define MONKEY_HALF_IMAGE_SIZE 0x1000
+// The monkey is drawn as two halves, each loaded as one 16-bit texture
+#define MONKEY_HALF_WIDTH 64
+#define MONKEY_HALF_HEIGHT 32
+#define MONKEY_HALF_IMAGE_SIZE (MONKEY_HALF_WIDTH * MONKEY_HALF_HEIGHT * sizeof(u16))
 
 typedef struct HoleCreature {
     Mtx matrices[DRAW_BUFFER_COUNT];
@@ -112,7 +114,7 @@ static Vtx f_CheepCheepVertices[QUAD_VERTEX_COUNT] = {
     {{{7, 7, 0}, 0, {0x7C0, 0x7C0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{7, -7, 0}, 0, {0x7C0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
 };
-static Vtx f_MonkeyVertices[8] = {
+static Vtx f_MonkeyVertices[2 * QUAD_VERTEX_COUNT] = {
     {{{-10, -12, 0}, 0, {0xFC0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{-10, -6, 0}, 0, {0xFC0, 0x7C0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{1, -6, 0}, 0, {0, 0x7C0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
@@ -490,14 +492,14 @@ void DrawHoleCreatures(Gfx **displayListHead) {
                 PhysicalAddress(&creature->matrices[g_MatrixBufferIndex]),
                 G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW
             );
-            gSPVertex(gfx++, f_MonkeyVertices, 8, 0);
+            gSPVertex(gfx++, f_MonkeyVertices, ARRAY_COUNT(f_MonkeyVertices), 0);
             gDPLoadTextureBlock(
                 gfx++,
                 TextureAddress(ImageBody(f_MonkeyImage)),
                 G_IM_FMT_RGBA,
                 G_IM_SIZ_16b,
-                64,
-                32,
+                MONKEY_HALF_WIDTH,
+                MONKEY_HALF_HEIGHT,
                 0,
                 G_TX_NOMIRROR | G_TX_WRAP,
                 G_TX_NOMIRROR | G_TX_WRAP,
@@ -514,8 +516,8 @@ void DrawHoleCreatures(Gfx **displayListHead) {
                 TextureAddress(ImageBody(f_MonkeyImage) + MONKEY_HALF_IMAGE_SIZE),
                 G_IM_FMT_RGBA,
                 G_IM_SIZ_16b,
-                64,
-                32,
+                MONKEY_HALF_WIDTH,
+                MONKEY_HALF_HEIGHT,
                 0,
                 G_TX_NOMIRROR | G_TX_WRAP,
                 G_TX_NOMIRROR | G_TX_WRAP,
