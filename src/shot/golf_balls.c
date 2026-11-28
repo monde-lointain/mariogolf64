@@ -834,8 +834,14 @@ Boolean IsAnyBallInCup(void) {
 // The afterimage texture's bursts, stacked one above the next
 #define BALL_AFTERIMAGE_FRAME_COUNT 3
 #define BALL_AFTERIMAGE_FRAME_SIZE 16
+// The texture has room below the bursts for a fourth, which is left blank
+#define BALL_AFTERIMAGE_TEXTURE_HEIGHT 64
+// The small ball fills this many texels at the top left of its image
 #define SMALL_BALL_TEXTURE_SIZE 8
+#define SMALL_BALL_IMAGE_SIZE 16
 #define MARKER_TEXTURE_SIZE 16
+// A quarter of the shadow, which the mirrored wrap repeats into the whole
+#define BALL_SHADOW_TEXTURE_SIZE 16
 
 // How a ball sits in its surface, from SurfaceTraits.sinkDepth
 enum BallLie {
@@ -1033,8 +1039,8 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         BALL_SHADOW_TMEM,
         BALL_TILE_SHADOW,
         G_IM_FMT_I,
-        16,
-        16,
+        BALL_SHADOW_TEXTURE_SIZE,
+        BALL_SHADOW_TEXTURE_SIZE,
         0,
         G_TX_MIRROR | G_TX_WRAP,
         G_TX_MIRROR | G_TX_WRAP,
@@ -1065,8 +1071,8 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         BALL_SMALL_TMEM,
         BALL_TILE_SMALL,
         G_IM_FMT_I,
-        16,
-        16,
+        SMALL_BALL_IMAGE_SIZE,
+        SMALL_BALL_IMAGE_SIZE,
         0,
         G_TX_NOMIRROR | G_TX_CLAMP,
         G_TX_NOMIRROR | G_TX_CLAMP,
@@ -1081,8 +1087,8 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         BALL_AFTERIMAGE_TMEM,
         BALL_TILE_AFTERIMAGE,
         G_IM_FMT_I,
-        16,
-        64,
+        BALL_AFTERIMAGE_FRAME_SIZE,
+        BALL_AFTERIMAGE_TEXTURE_HEIGHT,
         0,
         G_TX_NOMIRROR | G_TX_CLAMP,
         G_TX_NOMIRROR | G_TX_CLAMP,
