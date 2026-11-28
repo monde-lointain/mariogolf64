@@ -1034,6 +1034,9 @@ void DrawBandHeights(s16 *heights, s32 band) {
     }
 }
 
+// The terrain code cell at a byte offset into g_TerrainCodeCells
+#define CellAt(cellOffset) (*(s16 *)AddressPast(g_TerrainCodeCells, (cellOffset)))
+
 // Empties every terrain code cell and frees the packed code blocks
 void ResetTerrainCodeCells(void) {
     s32 row;
@@ -1044,7 +1047,7 @@ void ResetTerrainCodeCells(void) {
     for (row = 0; row < TERRAIN_CODE_CELL_ROW_COUNT; row++) {
         for (column = TERRAIN_CODE_CELL_COLUMN_COUNT - 1; column >= 0; column--) {
             cellOffset = (row * TERRAIN_CODE_CELL_ROW_SIZE) + (column * TERRAIN_CODE_CELL_SIZE);
-            *(s16 *)AddressPast(g_TerrainCodeCells, cellOffset) = -1;
+            CellAt(cellOffset) = NO_CELL_TERRAIN_CODE;
         }
     }
 }
@@ -2221,9 +2224,6 @@ static inline s32 GetCellOffset(u32 column, u32 row) {
     return ((column / TERRAIN_CODE_CELL_SPAN) * TERRAIN_CODE_CELL_SIZE) +
         ((row / TERRAIN_CODE_CELL_SPAN) * TERRAIN_CODE_CELL_ROW_SIZE);
 }
-
-// The cell at a byte offset from GetCellOffset
-#define CellAt(cellOffset) (*(s16 *)AddressPast(g_TerrainCodeCells, (cellOffset)))
 
 // The offset of a map texel's code in its cell's block of packed codes
 static inline s32 GetBlockCodeOffset(u32 column, u32 row) {
