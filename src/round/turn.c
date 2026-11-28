@@ -461,7 +461,7 @@ static s8 f_UnusedSecondByteAfterReplayFlag UNUSED = 0;
 static s8 f_UnusedThirdByteAfterReplayFlag UNUSED = 0;
 // The debug guts test's state, character and motion
 static Boolean8 f_HasReactionTestRun = FALSE;
-static CharacterIndex8 f_ReactionTestCharacter = 0;
+static CharacterIndex8 f_ReactionTestCharacter = CHARACTER_PLUM;
 static ReactionAnimation8 f_ReactionTestAnimation = 0;
 static Boolean8 f_ShouldUpdateReaction = FALSE;
 // The swings since aiming: the shot's, then one for each replay of it

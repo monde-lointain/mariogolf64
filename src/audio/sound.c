@@ -166,7 +166,7 @@ static u8 f_CharacterSoundIndexes[CHARACTER_SOUND_KIND_COUNT] = {
     CHARACTER_SOUND_CALL_OUT_C_LEFT,
     CHARACTER_SOUND_CALL_OUT_C_RIGHT,
 };
-static CharacterIndex f_DelayEditorCharacter = 0;
+static CharacterIndex f_DelayEditorCharacter = CHARACTER_PLUM;
 static CharacterSoundKind f_DelayEditorKind = CHARACTER_SOUND_KIND_FULL_SHOT;
 static SongChange f_PendingSongChange = {SONG_CHANGE_NONE, 0, 0, 0};
 static SongId f_SongId = NO_SONG;

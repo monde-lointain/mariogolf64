@@ -319,7 +319,7 @@ static s32 f_TrophySizes[COURSE_COUNT][TROPHY_SIZE_COUNT] = {
 };
 static s32 f_TrophyShineFrame = 0;
 static s32 f_TrophyFrame = 0;
-static CharacterIndex f_DebugUnlockCharacter = 0;
+static CharacterIndex f_DebugUnlockCharacter = CHARACTER_PLUM;
 static const char *f_UnusedModeNamesPointers[2] UNUSED = {NULL, f_UnusedModeNamesText};
 // The text color of each text slot, from slot 1
 static u8 f_TextSlotColors[][RGB_CHANNEL_COUNT] = {
