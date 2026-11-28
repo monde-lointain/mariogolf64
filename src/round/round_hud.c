@@ -1678,6 +1678,7 @@ u32 GetWarmthTint(s32 warmth, s32 alpha) {
     }
     else if (warmth > 0) {
         red = COLOR_CHANNEL_MAX;
+        // blue = red - warmth computes the same value, but in another register
         blue = warmth;
         blue = red - blue;
         green = blue;
