@@ -43,7 +43,8 @@ char *GetGameBoyCharacterName(s32 gameBoyCharacterIndex) {
     return g_GameBoyCharacters[gameBoyCharacterIndex].name;
 }
 
-// Records the transfer mode; mode 0 also empties every Game Boy character slot
+// Records the transfer mode; TRANSFER_MODE_AT_BOOT also empties every Game Boy
+// character slot
 void ResetGameBoyTransfer(TransferMode transferMode) {
     GameBoyTransfer *transfer = &g_GameBoyTransfer;
     s32 index;

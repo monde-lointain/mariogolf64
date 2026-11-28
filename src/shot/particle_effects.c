@@ -2599,9 +2599,10 @@ void UpdateRain(void) {
 #define RAIN_SPLASH_SMALLEST_HALF_SIZE 1.0f
 #define RAIN_SPLASH_LARGEST_HALF_SIZE 16
 
-// Updates the rain and draws it while it rains, unless the main camera is in
-// mode 2 or 8. Falling drops are drawn as streaks between their projected head
-// and tail, and landed drops and splashes as frames of f_RainSplashImage.
+// Updates the rain and draws it while it rains, unless the main camera is in a
+// close-up mode (free look or the hole intro). Falling drops are drawn as
+// streaks between their projected head and tail, and landed drops and splashes
+// as frames of f_RainSplashImage.
 void DrawRain(Gfx **displayListHead, CameraMatrices *matrices) {
     ScreenPoint point;
     ScreenPoint splashPoint;
