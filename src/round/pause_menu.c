@@ -585,8 +585,6 @@ typedef s32 PauseLie;
 #define PAUSE_ROUGH_LIES_OFFSET_X (-0x2D000)
 #define PAUSE_DEEP_ROUGH_OFFSET_X (-0x5A000)
 #define PAUSE_BUNKER_LIES_OFFSET_X 0x2D000
-// The tee holds the ball up off the ground
-#define PAUSE_TEE_UP_HEIGHT 307.2f
 
 #ifdef AVOID_UB
 // PAUSE_LAYOUT_NONE has no row in the layouts' tables, which the update
@@ -842,7 +840,7 @@ PauseAction UpdatePauseMenu(ControllerState *controller) {
             );
             switch (lie) {
                 case PAUSE_LIE_TEE_UP:
-                    g_CurrentShot.ballPosition[AXIS_Y] -= PAUSE_TEE_UP_HEIGHT;
+                    g_CurrentShot.ballPosition[AXIS_Y] -= TEE_HEIGHT;
                     surface = SURFACE_TEE_UP;
                     break;
                 case PAUSE_LIE_FAIRWAY:
