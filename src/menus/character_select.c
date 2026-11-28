@@ -274,8 +274,8 @@ void HideGameBoyCharacters(void) {
 
 // Moves the player's grid cursor a step in the given direction, wrapping
 // at the edges and skipping slots that can't be chosen, and reads the face of
-// the character it leaves. Returns -1 if it couldn't move, otherwise 0.
-Boolean MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseMarked) {
+// the character it leaves. Returns OUTCOME_FAILED if it couldn't move.
+Outcome MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseMarked) {
     EncodedAsset asset;
     AssetFile file;
     MenuMemory *memory = GetMenuMemory();
@@ -363,13 +363,13 @@ Boolean MoveGridCursor(s32 playerIndex, GridMove direction, UBoolean8 canChooseM
         ReadAssetFile(g_CharacterFacePalettes[(s16)faceSlot], (s16)GetAssetFileSize(&file), &file);
     }
 
-    return -(column == oldColumn && row == oldRow);
+    return (column == oldColumn && row == oldRow) ? OUTCOME_FAILED : OUTCOME_OK;
 }
 
 // Moves the player's grid cursor a step in the diagonal direction, then
 // sideways only if that slot can't be chosen, as MoveGridCursor does. Returns
-// -1 if it couldn't move, otherwise 0.
-Boolean MoveGridCursorDiagonal(
+// OUTCOME_FAILED if it couldn't move.
+Outcome MoveGridCursorDiagonal(
     s32 playerIndex,
     UStickDiagonal8 diagonal,
     UBoolean8 canChooseMarked
@@ -486,10 +486,10 @@ Boolean MoveGridCursorDiagonal(
     }
 
     if (column == oldColumn && row == oldRow) {
-        return -TRUE;
+        return OUTCOME_FAILED;
     }
 
-    return FALSE;
+    return OUTCOME_OK;
 }
 
 // Returns the diagonal direction of the controllers' sticks combined,
@@ -630,7 +630,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
     playerIndex = g_ChoosingPlayerIndex;
     if (g_MenuRepeatButtons == (U_JPAD | L_JPAD)) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_UP_LEFT, canChooseMarked)) {
+        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_UP_LEFT, canChooseMarked) !=
+            OUTCOME_OK) {
             return 0;
         }
 
@@ -654,7 +655,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
     if (g_MenuRepeatButtons == (U_JPAD | R_JPAD)) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_UP_RIGHT, canChooseMarked)) {
+        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_UP_RIGHT, canChooseMarked) !=
+            OUTCOME_OK) {
             return 0;
         }
 
@@ -678,7 +680,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
     if (g_MenuRepeatButtons == (D_JPAD | L_JPAD)) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_DOWN_LEFT, canChooseMarked)) {
+        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_DOWN_LEFT, canChooseMarked) !=
+            OUTCOME_OK) {
             return 0;
         }
 
@@ -702,7 +705,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
     if (g_MenuRepeatButtons == (D_JPAD | R_JPAD)) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_DOWN_RIGHT, canChooseMarked)) {
+        if (MoveGridCursorDiagonal(playerIndex, STICK_DIAGONAL_DOWN_RIGHT, canChooseMarked) !=
+            OUTCOME_OK) {
             return 0;
         }
 
@@ -727,7 +731,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
     if (g_MenuRepeatButtons & U_JPAD) {
         PrintDebugText("          ", BLANKED_DEBUG_TEXT_COLUMN, BLANKED_DEBUG_TEXT_ROW);
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursor(playerIndex, GRID_MOVE_UP, canChooseMarked)) {
+        if (MoveGridCursor(playerIndex, GRID_MOVE_UP, canChooseMarked) != OUTCOME_OK) {
             return 0;
         }
 
@@ -751,7 +755,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
     if (g_MenuRepeatButtons & D_JPAD) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursor(playerIndex, GRID_MOVE_DOWN, canChooseMarked)) {
+        if (MoveGridCursor(playerIndex, GRID_MOVE_DOWN, canChooseMarked) != OUTCOME_OK) {
             return 0;
         }
 
@@ -775,7 +779,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
     if (g_MenuRepeatButtons & L_JPAD) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursor(playerIndex, GRID_MOVE_LEFT, canChooseMarked)) {
+        if (MoveGridCursor(playerIndex, GRID_MOVE_LEFT, canChooseMarked) != OUTCOME_OK) {
             return 0;
         }
 
@@ -799,7 +803,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
     if (g_MenuRepeatButtons & R_JPAD) {
         PlaySound(SOUND_MENU_MOVE, MENU_SOUND_CHANNEL, MENU_VOLUME_MEDIUM);
-        if (MoveGridCursor(playerIndex, GRID_MOVE_RIGHT, canChooseMarked)) {
+        if (MoveGridCursor(playerIndex, GRID_MOVE_RIGHT, canChooseMarked) != OUTCOME_OK) {
             return 0;
         }
 
