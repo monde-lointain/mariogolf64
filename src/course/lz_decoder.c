@@ -32,7 +32,8 @@
 // Decodes the compressed words from stream->input to stream->inputEnd onto
 // the end of the output. Returns the output's size in bytes once the stream
 // ends. If the chunk runs low first and more is to come, moves the words left
-// to just before stream->nextInput, saves its place and returns -1.
+// to just before stream->nextInput, saves its place and returns
+// LZ_NEEDS_INPUT.
 s32 DecodeLzChunk(LzStream *stream) {
     u16 *input;
     u16 *output;
@@ -79,7 +80,7 @@ s32 DecodeLzChunk(LzStream *stream) {
 
                 stream->input = carriedInput;
                 stream->output = output;
-                return -1;
+                return LZ_NEEDS_INPUT;
             }
         }
 
@@ -288,7 +289,7 @@ s32 DecodePatchedLzChunk(LzStream *stream) {
                 stream->output = output;
                 stream->patchCount = patchCount;
                 stream->historyIndex = historyIndex;
-                return -1;
+                return LZ_NEEDS_INPUT;
             }
         }
 

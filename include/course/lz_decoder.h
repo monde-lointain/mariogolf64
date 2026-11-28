@@ -38,6 +38,10 @@ typedef u16 ULzStreamFlags16;
 #define LZ_PATCH_KIND_MASK 0xFF00
 #define LZ_PATCH_OFFSET_SHIFT 8
 
+// What the decoders return when the chunk runs low before the stream ends,
+// in place of the output's size
+#define LZ_NEEDS_INPUT (-1)
+
 typedef struct LzStream {
     u16 *input;
     u16 *outputStart;
