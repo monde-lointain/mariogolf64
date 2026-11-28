@@ -2424,13 +2424,12 @@ s32 LaunchBallSimulation(BallSimulation *simulation, LaunchPurpose purpose, Shot
 
     if (simulation->purpose != LAUNCH_PURPOSE_CLUB_TEST) {
         if ((club->surfaceMask & CLUB_SURFACE_GREEN) && !g_GameState.isMiniGolf) {
-            pitch += (u16)GetAimSlopeAngle(&g_Players[shot->playerIndex], shot) *
-                BINARY_ANGLE_TO_RADIANS;
+            pitch += BinaryAngleToRadians(GetAimSlopeAngle(&g_Players[shot->playerIndex], shot));
         }
         else {
-            slopePitch = (u16)(GetAimSlopeAngle(&g_Players[shot->playerIndex], shot) /
-                             AIM_SLOPE_PITCH_DIVISOR) *
-                BINARY_ANGLE_TO_RADIANS;
+            slopePitch = BinaryAngleToRadians(
+                GetAimSlopeAngle(&g_Players[shot->playerIndex], shot) / AIM_SLOPE_PITCH_DIVISOR
+            );
             pitch += slopePitch;
             speed = speed * (1.0f - sinf(slopePitch));
         }
@@ -2438,7 +2437,7 @@ s32 LaunchBallSimulation(BallSimulation *simulation, LaunchPurpose purpose, Shot
 
     if (simulation->purpose == LAUNCH_PURPOSE_CLUB_TEST ||
         (club->surfaceMask & CLUB_SURFACE_GREEN)) {
-        yawRadians = (u16)shot->heading * BINARY_ANGLE_TO_RADIANS;
+        yawRadians = BinaryAngleToRadians(shot->heading);
     }
     else {
         crossSlope = GetCrossSlopeAngle(&g_Players[shot->playerIndex], shot);
@@ -2458,7 +2457,7 @@ s32 LaunchBallSimulation(BallSimulation *simulation, LaunchPurpose purpose, Shot
             (sideSign *
                 ((club->deflection[shot->shotMode] * shot->power / LAUNCH_POWER_MAX) +
                     (impactEffect->yawChange * club->mishitScale)));
-        yawRadians = (u16)yaw * BINARY_ANGLE_TO_RADIANS;
+        yawRadians = BinaryAngleToRadians(yaw);
     }
 
     if (simulation->purpose == LAUNCH_PURPOSE_CLUB_TEST) {

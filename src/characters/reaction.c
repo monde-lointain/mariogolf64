@@ -1414,7 +1414,7 @@ void PlaceAtReactionSpot(Vec3 position, Vec3 rotation, Vec3 scale) {
     spot[AXIS_Y] = f_ReactionSpot[AXIS_Y];
     spot[AXIS_Z] = f_ReactionSpot[AXIS_Z];
     sidewaysHeading = shotHeading + BINARY_ANGLE_QUARTER_TURN;
-    heading = (BinaryAngle)sidewaysHeading * BINARY_ANGLE_TO_RADIANS;
+    heading = BinaryAngleToRadians(sidewaysHeading);
     ahead[AXIS_X] = (cosf(heading) * radius) + spot[AXIS_X];
     ahead[AXIS_Z] = (sinf(heading) * radius) + spot[AXIS_Z];
     ahead[AXIS_Y] = GetGroundHeight(ahead[AXIS_X], ahead[AXIS_Z]);

@@ -543,7 +543,7 @@ void KeepAimCameraOnCourse(void) {
         zMax = AIM_CAMERA_COURSE_Z_MAX;
     }
 
-    heading = (u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS;
+    heading = BinaryAngleToRadians(g_CurrentShot.heading);
     overshoot = 0.0f;
     offset = cosf(heading) * g_CurrentShot.aimCameraDistance;
     eye[AXIS_X] = offset + g_CurrentShot.ballPosition[AXIS_X];
@@ -625,7 +625,7 @@ void PlaceShotCamera(void) {
         point[AXIS_X] = g_CurrentShot.ballPosition[AXIS_X];
         point[AXIS_Y] = g_CurrentShot.ballPosition[AXIS_Y];
         point[AXIS_Z] = g_CurrentShot.ballPosition[AXIS_Z];
-        heading = (u16)g_FreeLookHeading * BINARY_ANGLE_TO_RADIANS;
+        heading = BinaryAngleToRadians(g_FreeLookHeading);
         if (!g_GameState.isMiniGolf) {
             g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_X] =
                 (point[AXIS_X] + (cosf(heading) * PAUSE_CAMERA_RADIUS)) * COURSE_TO_WORLD_SCALE;
@@ -684,7 +684,7 @@ void PlaceShotCamera(void) {
         // The tilt in world units
         f32 worldTilt;
 
-        heading = (u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS;
+        heading = BinaryAngleToRadians(g_CurrentShot.heading);
         IN_OWN_BLOCK(KeepAimCameraOnCourse());
         point[AXIS_X] =
             (cosf(heading) * g_CurrentShot.aimCameraDistance) + g_CurrentShot.ballPosition[AXIS_X];
@@ -781,7 +781,7 @@ void PlaceShotCamera(void) {
         // but the ball is used. Setting the components in turn keeps flow from
         // deleting the middle's stores, which it does when each store directly
         // follows another to the same component.
-        heading = ((u16)g_LookBackHeading * BINARY_ANGLE_TO_RADIANS) + M_PI;
+        heading = BinaryAngleToRadians(g_LookBackHeading) + M_PI;
         center[AXIS_X] = g_CurrentShot.ballPosition[AXIS_X] +
             ((g_HoleSetup.cupPosition[AXIS_X] - g_CurrentShot.ballPosition[AXIS_X]) * 0.5f);
         center[AXIS_Y] = g_HoleSetup.cupPosition[AXIS_Y];
@@ -831,7 +831,7 @@ void AimDownRange(void) {
         g_CurrentShot.aimCameraDistance = DOWN_RANGE_DISTANCE;
     }
 
-    heading = (u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS;
+    heading = BinaryAngleToRadians(g_CurrentShot.heading);
     lookAt[AXIS_X] =
         (cosf(heading) * g_CurrentShot.aimCameraDistance) + g_CurrentShot.ballPosition[AXIS_X];
     if (lookAt[AXIS_X] < 0.0f) {
@@ -867,7 +867,7 @@ void AimDownRange(void) {
 void PlaceAimCamera(void) {
     Vec3 eye;
     f32 scale;
-    Radians heading = (u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS;
+    Radians heading = BinaryAngleToRadians(g_CurrentShot.heading);
 
     eye[AXIS_X] =
         (cosf(heading) * g_CurrentShot.aimCameraDistance) + g_CurrentShot.ballPosition[AXIS_X];
@@ -5360,7 +5360,7 @@ void UpdateTurns(void) {
 
     if (g_RoundHud.isDistanceSignShown) {
         s32 distance = GetSelectedShotDistance();
-        Radians angle = (u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS;
+        Radians angle = BinaryAngleToRadians(g_CurrentShot.heading);
         if (GetSelectedClub()->surfaceMask & CLUB_SURFACE_GREEN) {
             PlaceTargetPoint(angle, distance, UNITS_PER_METER);
         }

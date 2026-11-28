@@ -486,7 +486,7 @@ SignedBinaryAngle GetAimSlopeAngle(Player *player, ShotLaunch *shot) {
     s32 aheadHeight;
     s32 behindHeight;
 
-    angle = (u16)shot->heading * BINARY_ANGLE_TO_RADIANS;
+    angle = BinaryAngleToRadians(shot->heading);
     step[GROUND_AXIS_X] = cosf(angle) * AIM_SLOPE_STEP;
     step[GROUND_AXIS_Z] = sinf(angle) * AIM_SLOPE_STEP;
     aheadHeight = GetGroundHeight(
@@ -773,12 +773,10 @@ void StartFlightCamera(s32 earlierFlightCount) {
     f_IsBallGroundLevel = TRUE;
     for (i = 0; i != GROUND_PROBE_COUNT; i++) {
         if (g_Players[g_CurrentShot.playerIndex].isLefty == TRUE) {
-            yaw = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) +
-                ((f32)i * GROUND_PROBE_ANGLE_STEP);
+            yaw = BinaryAngleToRadians(g_CurrentShot.heading) + ((f32)i * GROUND_PROBE_ANGLE_STEP);
         }
         else {
-            yaw = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) -
-                ((f32)i * GROUND_PROBE_ANGLE_STEP);
+            yaw = BinaryAngleToRadians(g_CurrentShot.heading) - ((f32)i * GROUND_PROBE_ANGLE_STEP);
         }
 
         probe[AXIS_X] = (cosf(yaw) * GROUND_PROBE_DISTANCE) + g_CurrentShot.ballPosition[AXIS_X];
@@ -1989,7 +1987,7 @@ void PlaceFlightCamera(s32 step) {
         case FLIGHT_CAMERA_BESIDE_TEE:
             if (f_IsCameraKindNew == TRUE) {
                 f_IsCameraKindNew = FALSE;
-                yaw = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) - TEE_VIEW_YAW_OFFSET;
+                yaw = BinaryAngleToRadians(g_CurrentShot.heading) - TEE_VIEW_YAW_OFFSET;
                 point[AXIS_X] = (cosf(yaw) * TEE_VIEW_DISTANCE) + f_ShotStartPosition[AXIS_X];
                 point[AXIS_Z] = (sinf(yaw) * TEE_VIEW_DISTANCE) + f_ShotStartPosition[AXIS_Z];
                 point[AXIS_Y] = GetGroundHeight(point[AXIS_X], point[AXIS_Z]) - TEE_VIEW_RISE;
@@ -2322,7 +2320,7 @@ void PlaceFlightCamera(s32 step) {
                 }
             }
 
-            circleYaw = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) + f_CircleAngle;
+            circleYaw = BinaryAngleToRadians(g_CurrentShot.heading) + f_CircleAngle;
             f_CameraPosition[AXIS_X] =
                 (cosf(circleYaw) * CIRCLE_DISTANCE) + g_CurrentShot.ballPosition[AXIS_X];
             f_CameraPosition[AXIS_Z] =
@@ -2348,10 +2346,10 @@ void PlaceFlightCamera(s32 step) {
                 GetCharacterPointPosition(0, 1, position);
                 f_IsCameraKindNew = FALSE;
                 if (g_Players[g_CurrentShot.playerIndex].isLefty == TRUE) {
-                    besideYaw = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) + (M_PI / 2);
+                    besideYaw = BinaryAngleToRadians(g_CurrentShot.heading) + (M_PI / 2);
                 }
                 else {
-                    besideYaw = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) - (M_PI / 2);
+                    besideYaw = BinaryAngleToRadians(g_CurrentShot.heading) - (M_PI / 2);
                 }
 
                 for (index = BESIDE_GOLFER_FIRST_STEP; index < BESIDE_GOLFER_STEP_LIMIT; index++) {

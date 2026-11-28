@@ -60,6 +60,10 @@ typedef s16 SignedBinaryAngle;
 // A binary angle held in a full word, as some routines take and return one
 typedef s32 WideBinaryAngle;
 
+// A binary angle in radians, taken as unsigned so that the result is from 0
+// up to a full turn
+#define BinaryAngleToRadians(angle) ((BinaryAngle)(angle) * BINARY_ANGLE_TO_RADIANS)
+
 // Conversions between degrees and radians
 #define DegreesToRadians(degrees) ((degrees) * (M_PI / 180))
 #define RADIANS_TO_DEGREES (1.0 / ((f32)M_PI / 180.0))

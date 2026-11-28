@@ -1839,7 +1839,7 @@ void DrawGreenGrid(Gfx **displayListHead, CameraMatrices *matrices) {
         }
     }
 
-    yaw = (u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS;
+    yaw = BinaryAngleToRadians(g_CurrentShot.heading);
     distance = GetSelectedShotDistance();
     worldDistance = GetSelectedShotWorldDistance();
     if (club->surfaceMask & CLUB_SURFACE_GREEN) {

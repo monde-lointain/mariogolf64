@@ -719,7 +719,7 @@ s32 PlanShot(CurrentShot *plannedShot) {
                             ) >>
                             3;
                         missAngle = ((rand() * 4) & BINARY_ANGLE_MASK) * BINARY_ANGLE_TO_RADIANS;
-                        aimAngle = (u16)f_Shot.heading * BINARY_ANGLE_TO_RADIANS;
+                        aimAngle = BinaryAngleToRadians(f_Shot.heading);
                         if (missDistance >= MISS_DISTANCE_MAX) {
                             missDistance = MISS_DISTANCE_MAX;
                         }
@@ -2558,8 +2558,8 @@ EVALUATE:
             );
         }
         else {
-            aimCos = cosf((u16)f_Shot.heading * BINARY_ANGLE_TO_RADIANS);
-            aimSin = sinf((u16)f_Shot.heading * BINARY_ANGLE_TO_RADIANS);
+            aimCos = cosf(BinaryAngleToRadians(f_Shot.heading));
+            aimSin = sinf(BinaryAngleToRadians(f_Shot.heading));
             flyDistance =
                 (aimCos *
                     ((((f_TrialSimulation.position[AXIS_X] * 3) + f_TrialEndPoint[AXIS_X]) / 4) -

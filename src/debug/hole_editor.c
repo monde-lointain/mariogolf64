@@ -303,7 +303,7 @@ enum HolePointMode {
 typedef s32 HolePointMode;
 
 #define HOLE_POINT_STEP_LENGTH 10.0
-#define HEADING_RADIANS ((u16)f_HolePointCameraYawAngle * BINARY_ANGLE_TO_RADIANS)
+#define HEADING_RADIANS BinaryAngleToRadians(f_HolePointCameraYawAngle)
 #define CURSOR_TEXT_COLUMN 3
 #define CURSOR_TEXT_ROW 5
 #define SURFACE_TEXT_COLUMN 2
@@ -1641,10 +1641,10 @@ void UpdateTriangleEditor(void) {
 
     PrintDebugHex(editKind, TRIANGLE_TEXT_COLUMN, EDIT_KIND_TEXT_ROW);
     if (editKind == TRIANGLE_EDIT_MOVE) {
-        stepX = (-cos((u16)f_TriangleCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepUp) -
-            (sin((u16)f_TriangleCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepRight);
-        stepZ = (-sin((u16)f_TriangleCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepUp) +
-            (cos((u16)f_TriangleCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepRight);
+        stepX = (-cos(BinaryAngleToRadians(f_TriangleCameraYawAngle)) * stepUp) -
+            (sin(BinaryAngleToRadians(f_TriangleCameraYawAngle)) * stepRight);
+        stepZ = (-sin(BinaryAngleToRadians(f_TriangleCameraYawAngle)) * stepUp) +
+            (cos(BinaryAngleToRadians(f_TriangleCameraYawAngle)) * stepRight);
         {
             f32 scaledX = stepX * CORNER_STEP_SCALE;
             f32 scaledY = stepY * CORNER_STEP_SCALE;
@@ -1873,10 +1873,10 @@ void UpdateRingEditor(void) {
 
     PrintDebugHex(editKind, TRIANGLE_TEXT_COLUMN, EDIT_KIND_TEXT_ROW);
     if (editKind == TRIANGLE_EDIT_MOVE) {
-        stepX = (-cos((u16)f_RingCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepUp) -
-            (sin((u16)f_RingCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepRight);
-        stepZ = (-sin((u16)f_RingCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepUp) +
-            (cos((u16)f_RingCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepRight);
+        stepX = (-cos(BinaryAngleToRadians(f_RingCameraYawAngle)) * stepUp) -
+            (sin(BinaryAngleToRadians(f_RingCameraYawAngle)) * stepRight);
+        stepZ = (-sin(BinaryAngleToRadians(f_RingCameraYawAngle)) * stepUp) +
+            (cos(BinaryAngleToRadians(f_RingCameraYawAngle)) * stepRight);
         {
             f32 scaledX = stepX * CORNER_STEP_SCALE;
             f32 scaledY = stepY * CORNER_STEP_SCALE;
@@ -2116,10 +2116,10 @@ void UpdateWallEditor(void) {
         // Left over from the triangle editor, though walls move along the world
         // axes: both turned steps are overwritten
         stepZ = stepUp;
-        stepX = (-cos((u16)f_WallCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepUp) -
-            (sin((u16)f_WallCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepRight);
-        stepX = (-sin((u16)f_WallCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepUp) +
-            (cos((u16)f_WallCameraYawAngle * BINARY_ANGLE_TO_RADIANS) * stepRight);
+        stepX = (-cos(BinaryAngleToRadians(f_WallCameraYawAngle)) * stepUp) -
+            (sin(BinaryAngleToRadians(f_WallCameraYawAngle)) * stepRight);
+        stepX = (-sin(BinaryAngleToRadians(f_WallCameraYawAngle)) * stepUp) +
+            (cos(BinaryAngleToRadians(f_WallCameraYawAngle)) * stepRight);
 
         {
             f32 scaledX = stepRight * CORNER_STEP_SCALE;
@@ -3572,13 +3572,13 @@ void UpdateTreeEditor(void) {
     // The u16 holds stick_x and stick_y
     if (!(g_ControllerData[EDITOR_CONTROLLER].button & Z_TRIG) &&
         *(u16 *)&g_MenuControllerData[EDITOR_CONTROLLER].stick_x != 0) {
-        s32 moveX = (-cos((u16)f_TreeCameraYawAngle * BINARY_ANGLE_TO_RADIANS) *
+        s32 moveX = (-cos(BinaryAngleToRadians(f_TreeCameraYawAngle)) *
                         g_MenuControllerData[EDITOR_CONTROLLER].stick_y) -
-            (sin((u16)f_TreeCameraYawAngle * BINARY_ANGLE_TO_RADIANS) *
+            (sin(BinaryAngleToRadians(f_TreeCameraYawAngle)) *
                 g_MenuControllerData[EDITOR_CONTROLLER].stick_x);
-        s32 moveZ = (-sin((u16)f_TreeCameraYawAngle * BINARY_ANGLE_TO_RADIANS) *
+        s32 moveZ = (-sin(BinaryAngleToRadians(f_TreeCameraYawAngle)) *
                         g_MenuControllerData[EDITOR_CONTROLLER].stick_y) +
-            (cos((u16)f_TreeCameraYawAngle * BINARY_ANGLE_TO_RADIANS) *
+            (cos(BinaryAngleToRadians(f_TreeCameraYawAngle)) *
                 g_MenuControllerData[EDITOR_CONTROLLER].stick_x);
 
         editKind = TRIANGLE_EDIT_MOVE;

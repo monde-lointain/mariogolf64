@@ -2025,7 +2025,7 @@ s32 LaunchOpeningBallSimulation(
 
     pitch +=
         (f32)club->offsetPitch * shot->offsetY * (DEGREES_TO_RADIANS / OFFSET_Y_PER_PITCH_STEP);
-    yawRadians = (u16)shot->heading * BINARY_ANGLE_TO_RADIANS;
+    yawRadians = BinaryAngleToRadians(shot->heading);
     // groundHeight holds the club's doubled side spin from here
     groundHeight = club->sideSpin;
     groundHeight *= CLUB_SIDE_SPIN_SCALE;

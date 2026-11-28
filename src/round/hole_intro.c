@@ -69,7 +69,7 @@ void StartHoleIntroCamera(void) {
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Z] =
         g_CurrentShot.ballPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
     if (g_GameState.holeIndex == GetFirstHoleIndex()) {
-        Radians heading = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) + (M_PI / 2);
+        Radians heading = BinaryAngleToRadians(g_CurrentShot.heading) + (M_PI / 2);
 
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_X] = g_Cameras[INSET_CAMERA].view.lookAt[AXIS_X] +
             (-sinf(heading) * INTRO_CAMERA_FIRST_DISTANCE);
@@ -80,8 +80,7 @@ void StartHoleIntroCamera(void) {
             (cosf(heading) * INTRO_CAMERA_FIRST_DISTANCE);
     }
     else {
-        Radians heading =
-            ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) + (M_PI / 2) - M_PI;
+        Radians heading = BinaryAngleToRadians(g_CurrentShot.heading) + (M_PI / 2) - M_PI;
 
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_X] = g_Cameras[INSET_CAMERA].view.lookAt[AXIS_X] +
             (-sinf(heading) * INTRO_CAMERA_FIRST_DISTANCE);
@@ -123,7 +122,7 @@ Boolean UpdateHoleIntroCamera(void) {
             heading = -(f32)M_PI;
         }
 
-        heading = heading + (((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) + (M_PI / 2));
+        heading = heading + (BinaryAngleToRadians(g_CurrentShot.heading) + (M_PI / 2));
     }
     else {
         if (f_IntroFrame < LATER_HOLE_INTRO_FRAMES) {
@@ -139,7 +138,7 @@ Boolean UpdateHoleIntroCamera(void) {
             f_IntroCameraHeight = INTRO_CAMERA_END_HEIGHT;
         }
 
-        heading = ((u16)g_CurrentShot.heading * BINARY_ANGLE_TO_RADIANS) + (M_PI / 2) + -(f32)M_PI;
+        heading = BinaryAngleToRadians(g_CurrentShot.heading) + (M_PI / 2) + -(f32)M_PI;
     }
 
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_X] =
