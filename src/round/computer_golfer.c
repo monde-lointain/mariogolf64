@@ -2353,7 +2353,7 @@ s32 StepTrialShot(void) {
                     break;
                 }
 
-                f_HasFirstFallHit = ballState;
+                f_HasFirstFallHit = TRUE;
             }
 
             if (f_IsPutting) {
@@ -2380,7 +2380,7 @@ s32 StepTrialShot(void) {
             else if ((stepFlagsCopy & STEP_FLAG_GROUND_HIT) &&
                 f_TrialSimulation.state == BALL_STATE_FLYING &&
                 !f_HasLanded) {
-                f_HasLanded = f_TrialSimulation.state;
+                f_HasLanded = TRUE;
                 f_LandingPosition[AXIS_X] = f_TrialSimulation.position[AXIS_X];
                 f_LandingPosition[AXIS_Y] = f_TrialSimulation.position[AXIS_Y];
                 f_LandingPosition[AXIS_Z] = f_TrialSimulation.position[AXIS_Z];
