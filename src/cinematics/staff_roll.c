@@ -759,7 +759,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F * RADIANS_TO_BINARY_ANGLE
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
         );
         if (frame == TEE_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -838,7 +838,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F * RADIANS_TO_BINARY_ANGLE
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
         );
         if (frame == FAIRWAY_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -918,7 +918,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F * RADIANS_TO_BINARY_ANGLE
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
         );
         if (frame == APPROACH_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;
@@ -998,7 +998,7 @@ void RunStaffRollTimeline(s32 frame) {
         ResetStaffRollEase();
         slotIndex = f_CastSlot ^ 1;
         g_CurrentShot.heading = TruncateToSignedBinaryAngle(
-            -(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F * RADIANS_TO_BINARY_ANGLE
+            RadiansToBinaryAngle(-(f_CastIndex * CAST_YAW_STEP) * DEGREES_TO_RADIANS_F)
         );
         if (frame == PUTT_REACTIONS_FRAME) {
             f_CastIndex -= SHOTS_PER_STAGE;

@@ -63,6 +63,8 @@ typedef s32 WideBinaryAngle;
 // A binary angle in radians, taken as unsigned so that the result is from 0
 // up to a full turn
 #define BinaryAngleToRadians(angle) ((BinaryAngle)(angle) * BINARY_ANGLE_TO_RADIANS)
+// Radians in binary angle units, as a double for the caller to convert
+#define RadiansToBinaryAngle(radians) ((radians) * RADIANS_TO_BINARY_ANGLE)
 
 // Conversions between degrees and radians
 #define DegreesToRadians(degrees) ((degrees) * (M_PI / 180))

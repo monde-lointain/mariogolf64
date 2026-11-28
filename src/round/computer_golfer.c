@@ -751,11 +751,10 @@ s32 PlanShot(CurrentShot *plannedShot) {
             }
 
             f_PlanTarget[AXIS_Y] = GetGroundHeight(f_PlanTarget[AXIS_X], f_PlanTarget[AXIS_Z]);
-            f_Shot.heading = atan2(
-                                 f_PlanTarget[AXIS_Z] - f_Shot.ballPosition[AXIS_Z],
-                                 f_PlanTarget[AXIS_X] - f_Shot.ballPosition[AXIS_X]
-                             ) *
-                RADIANS_TO_BINARY_ANGLE;
+            f_Shot.heading = RadiansToBinaryAngle(atan2(
+                f_PlanTarget[AXIS_Z] - f_Shot.ballPosition[AXIS_Z],
+                f_PlanTarget[AXIS_X] - f_Shot.ballPosition[AXIS_X]
+            ));
             if (GetClub(g_Players[f_Shot.playerIndex].clubs[f_Shot.clubSlot])->surfaceMask &
                 CLUB_SURFACE_GREEN) {
                 f_Shot.heading += GetSideSlope();
@@ -1746,9 +1745,9 @@ LandingRating GetLandingRating(SurfaceKind surfaceKind) {
 
 // Whether the direction from the ball to (x, z) is in an excluded sector
 static inline Boolean IsDirectionExcludedToward(s32 x, s32 z) {
-    BinaryAngle direction =
-        (s32)(atan2f(z - f_Shot.ballPosition[AXIS_Z], x - f_Shot.ballPosition[AXIS_X]) *
-            RADIANS_TO_BINARY_ANGLE);
+    BinaryAngle direction = (s32)RadiansToBinaryAngle(
+        atan2f(z - f_Shot.ballPosition[AXIS_Z], x - f_Shot.ballPosition[AXIS_X])
+    );
 
     return f_IsDirectionExcluded[direction >> DIRECTION_SECTOR_SHIFT];
 }
@@ -2679,16 +2678,14 @@ EVALUATE:
             }
         }
 
-        f_Shot.heading += (s32)(atan2(
-                                    f_PlanTarget[AXIS_Z] - f_Shot.ballPosition[AXIS_Z],
-                                    f_PlanTarget[AXIS_X] - f_Shot.ballPosition[AXIS_X]
-                                ) *
-                              RADIANS_TO_BINARY_ANGLE) -
-            (s32)(atan2(
-                      f_TrialEndPoint[AXIS_Z] - f_Shot.ballPosition[AXIS_Z],
-                      f_TrialEndPoint[AXIS_X] - f_Shot.ballPosition[AXIS_X]
-                  ) *
-                RADIANS_TO_BINARY_ANGLE);
+        f_Shot.heading += (s32)RadiansToBinaryAngle(atan2(
+                              f_PlanTarget[AXIS_Z] - f_Shot.ballPosition[AXIS_Z],
+                              f_PlanTarget[AXIS_X] - f_Shot.ballPosition[AXIS_X]
+                          )) -
+            (s32)RadiansToBinaryAngle(atan2(
+                f_TrialEndPoint[AXIS_Z] - f_Shot.ballPosition[AXIS_Z],
+                f_TrialEndPoint[AXIS_X] - f_Shot.ballPosition[AXIS_X]
+            ));
     }
     else {
         if (stepFlags & STEP_FLAG_GROUND_HIT) {

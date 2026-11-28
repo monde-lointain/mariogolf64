@@ -474,7 +474,7 @@ SignedBinaryAngle GetCrossSlopeAngle(Player *player, ShotLaunch *shot) {
         rise = -CROSS_SLOPE_CAPPED_RISE;
     }
 
-    return atan2(rise, sampleDistance) * RADIANS_TO_BINARY_ANGLE;
+    return RadiansToBinaryAngle(atan2(rise, sampleDistance));
 }
 
 // Returns the binary angle of the ground's slope along the shot's yaw, between
@@ -513,7 +513,7 @@ SignedBinaryAngle GetAimSlopeAngle(Player *player, ShotLaunch *shot) {
         behindHeight = player->ballPosition[AXIS_Y] + AIM_SLOPE_RISE_MAX;
     }
 
-    return atan2(aheadHeight - behindHeight, AIM_SLOPE_STEP * 1.5) * RADIANS_TO_BINARY_ANGLE;
+    return RadiansToBinaryAngle(atan2(aheadHeight - behindHeight, AIM_SLOPE_STEP * 1.5));
 }
 
 // Unreferenced

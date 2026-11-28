@@ -3969,11 +3969,10 @@ void GenerateClub(ClubIndex clubIndex) {
         }
 
         club->deflection[shotMode] = STRAIGHT_ANGLE -
-            (s32)(atan2(
-                      simulation.position[AXIS_Z] - simulation.startPosition[AXIS_Z],
-                      simulation.position[AXIS_X] - simulation.startPosition[AXIS_X]
-                  ) *
-                RADIANS_TO_BINARY_ANGLE);
+            (s32)RadiansToBinaryAngle(atan2(
+                simulation.position[AXIS_Z] - simulation.startPosition[AXIS_Z],
+                simulation.position[AXIS_X] - simulation.startPosition[AXIS_X]
+            ));
     }
 
     g_ClubTestMode = CLUB_TEST_NONE;

@@ -1303,12 +1303,10 @@ Boolean UpdateAimControls(void) {
 
     g_HasPressedShotButton = FALSE;
     if (g_TurnController.buttons == AIM_RESET_BUTTONS) {
-        g_CurrentShot.heading =
-            atan2(
-                g_HoleSetup.cupPosition[AXIS_Z] - g_CurrentShot.ballPosition[AXIS_Z],
-                g_HoleSetup.cupPosition[AXIS_X] - g_CurrentShot.ballPosition[AXIS_X]
-            ) *
-            RADIANS_TO_BINARY_ANGLE;
+        g_CurrentShot.heading = RadiansToBinaryAngle(atan2(
+            g_HoleSetup.cupPosition[AXIS_Z] - g_CurrentShot.ballPosition[AXIS_Z],
+            g_HoleSetup.cupPosition[AXIS_X] - g_CurrentShot.ballPosition[AXIS_X]
+        ));
     }
 
     if (IsGameFlagSet(GAME_FLAG_AIM_DOWN_RANGE)) {
@@ -1327,7 +1325,7 @@ Boolean UpdateAimControls(void) {
                         toCup[AXIS_Z] =
                             g_HoleSetup.cupPosition[AXIS_Z] - g_CurrentShot.ballPosition[AXIS_Z];
                         g_LookBackHeading =
-                            (atan2(toCup[AXIS_Z], toCup[AXIS_X]) + M_PI) * RADIANS_TO_BINARY_ANGLE;
+                            RadiansToBinaryAngle(atan2(toCup[AXIS_Z], toCup[AXIS_X]) + M_PI);
                         g_CurrentShot.aimCameraDistance =
                             -sqrtf(
                                 (toCup[AXIS_X] * toCup[AXIS_X]) + (toCup[AXIS_Z] * toCup[AXIS_Z])
@@ -2583,11 +2581,10 @@ void StartPlayerShot(s32 playerIndex) {
             target[AXIS_Z] = g_HoleSetup.cupPosition[AXIS_Z];
         }
 
-        g_CurrentShot.heading = atan2(
-                                    target[AXIS_Z] - player->ballPosition[AXIS_Z],
-                                    target[AXIS_X] - player->ballPosition[AXIS_X]
-                                ) *
-            RADIANS_TO_BINARY_ANGLE;
+        g_CurrentShot.heading = RadiansToBinaryAngle(atan2(
+            target[AXIS_Z] - player->ballPosition[AXIS_Z],
+            target[AXIS_X] - player->ballPosition[AXIS_X]
+        ));
         ChooseStartingClub(&g_HoleSetup);
     }
 
