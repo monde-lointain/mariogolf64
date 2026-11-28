@@ -8400,8 +8400,8 @@ void DrawOptionsScreen(Gfx **displayListHead) {
     Gfx *gfx = *displayListHead;
     MenuMemory *memory = GetMenuMemory();
     ImageAsset *marioImage = GetMenuImageBuffer();
-    u8 *arrows = AddressPast(GetMenuImageBuffer(), OPTIONS_ARROWS_OFFSET);
-    u8 *shadow = GetMenuImageBuffer();
+    ImageAsset *arrows = ImageAt(GetMenuImageBuffer(), OPTIONS_ARROWS_OFFSET);
+    ImageAsset *shadow = ImageAt(GetMenuImageBuffer(), OPTIONS_SHADOW_OFFSET);
     // Counts Mario's strips, the banners' strips, the rows, the arrows' passes
     s32 loopIndex;
     s32 toggleIndex;
@@ -8440,7 +8440,7 @@ void DrawOptionsScreen(Gfx **displayListHead) {
     );
     gDPLoadTextureTile_4b(
         gfx++,
-        TextureAddress(ImageBody(shadow + OPTIONS_SHADOW_OFFSET)),
+        TextureAddress(ImageBody(shadow)),
         G_IM_FMT_I,
         MARIO_SHADOW_WIDTH,
         MARIO_SHADOW_HEIGHT,
