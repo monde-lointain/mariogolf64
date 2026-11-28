@@ -48,7 +48,8 @@
 #define ASSET_FLAGSTICK_TEXTURE 0x703
 #define ASSET_PIN_SHADOW_TEXTURE 0x704
 
-#define PIN_SCALE 0.1f
+// The pin's matrix scales its vertices to world units by this
+#define PIN_SCALE 0.1
 // Turns the pin from facing away from the camera to facing it
 #define PIN_HEADING_OFFSET 3.14f
 
@@ -78,10 +79,11 @@
 #define FLAGSTICK_DEPTH_OFFSET 40.0f
 
 // When the cup or flagstick would be drawn smaller than these screen sizes,
-// its vertices are placed in screen space instead
+// its vertices are placed in screen space instead. The flagstick is measured
+// by its width at PIN_VERTEX_SCALE, between its vertices' x of -3 and 3.
 #define CUP_SCREEN_RADIUS 1.7999999999999998
 #define SCREEN_CUP_SIZE_MAX 10.0f
-#define FLAGSTICK_SCREEN_RADIUS 0.6000000000000001
+#define FLAGSTICK_WIDTH (6 * PIN_SCALE)
 #define SCREEN_FLAGSTICK_SIZE_MAX 2.0f
 // The screen-space cup's corners, in pixels from the cup's center
 #define SCREEN_CUP_LEFT (-4)
@@ -744,7 +746,7 @@ void DrawPin(CameraMatrices *matrices UNUSED, CameraView *view, s32 cameraIndex)
                 stickScreenScale = -stickScreenScale;
             }
 
-            if ((f32)(stickScreenScale * FLAGSTICK_SCREEN_RADIUS) < SCREEN_FLAGSTICK_SIZE_MAX) {
+            if ((f32)(stickScreenScale * FLAGSTICK_WIDTH) < SCREEN_FLAGSTICK_SIZE_MAX) {
                 gSPModifyVertex(
                     g_DisplayListHead++,
                     11,
