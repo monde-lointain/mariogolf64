@@ -224,10 +224,10 @@ enum PrizeBracket {
 #define SHOWN_MINUTES_LIMIT 99
 #define RESULTS_LABEL_BETS 4
 #define RESULTS_HEADING_Y 54
-// Bet totals of four digits all shift left, so that the column stays centered
+// Bet totals of four digits all shift left, so that the column stays centered.
+// The game shifts a total of 999 too.
 #define FOUR_DIGIT_BET_SHIFT (-16)
-#define FOUR_DIGIT_BET_MIN 999
-#define FOUR_DIGIT_BET_MAX 9999
+#define FOUR_DIGIT_BET_MIN (FOUR_DIGIT_FIRST - 1)
 
 // f_PlayerRanks of a match's players
 #define MATCH_RANK_WON 100
@@ -3776,7 +3776,7 @@ void DrawPlayersResults(Gfx **displayListHead) {
     s32 playerIndex;
 
     for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
-        if (f_PlayerBetTotals[playerIndex] > FOUR_DIGIT_BET_MAX) {
+        if (f_PlayerBetTotals[playerIndex] > FOUR_DIGIT_MAX) {
             betShift = 0;
         }
 
@@ -4039,7 +4039,7 @@ void DrawMatchResults(Gfx **displayListHead) {
     s32 playerIndex;
 
     for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
-        if (f_PlayerBetTotals[playerIndex] > FOUR_DIGIT_BET_MAX) {
+        if (f_PlayerBetTotals[playerIndex] > FOUR_DIGIT_MAX) {
             betShift = 0;
         }
 
