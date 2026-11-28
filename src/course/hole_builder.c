@@ -2020,7 +2020,8 @@ s32 PaintDrivingRange(
 
 // Returns the map texel at a column and row of the whole hole's map. The
 // callers have ruled out negative rows and columns, so dividing the row, as
-// the column is, finds the same tile as shifting it.
+// the column is, finds the same tile as shifting it. Indexing the tile and
+// its texels, rather than adding byte offsets, changes the code.
 static inline u16 *GetMapTexel(s32 column, s32 row) {
     s32 tileOffset = ((column / GROUND_TILE_TEXEL_SPAN) +
                          ((row / GROUND_TILE_TEXEL_SPAN) * GROUND_TILE_COLUMN_COUNT)) *
@@ -3394,6 +3395,8 @@ void OpenHoleAsset(CourseRecordIndex courseRecordIndex, s32 holeIndex, HoleAsset
 #define SHADOW_SCALE_FRACTION_BITS 16
 #define SHADOW_SCALE_ONE (1 << SHADOW_SCALE_FRACTION_BITS)
 
+// GetMapTexel for unsigned columns and rows, which divide as shifts. Calling
+// GetMapTexel from CastBillboardShadows changes its code.
 static inline u16 *GetShadowedTexel(u32 column, u32 row) {
     u32 tileOffset = ((column / GROUND_TILE_TEXEL_SPAN) +
                          ((row / GROUND_TILE_TEXEL_SPAN) * GROUND_TILE_COLUMN_COUNT)) *
