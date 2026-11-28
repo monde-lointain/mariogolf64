@@ -488,7 +488,7 @@ void PlacePlayersOnTee(void) {
             g_Players[playerIndex].pinDistance = UNMEASURED_DISTANCE;
             g_Players[playerIndex].hasBeenInBunker = FALSE;
             for (ringIndex = RING_COUNT - 1; ringIndex >= 0; ringIndex--) {
-                g_Players[playerIndex].ringStates[ringIndex] = 0;
+                g_Players[playerIndex].ringStates[ringIndex] = RING_STATE_NONE;
             }
 
             if (g_GameState.gameMode == GAME_MODE_RING_SHOT) {
