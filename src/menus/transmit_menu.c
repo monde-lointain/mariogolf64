@@ -4152,6 +4152,8 @@ void BuildStatusData(StatusData *status) {
 
                 course->places = 0;
 
+                // Each place is a Boolean, which the game tests for a value
+                // above 0
                 if (courseStats->hasPlace[THIRD_PLACE_INDEX] > 0) {
                     course->places |= STATUS_THIRD_PLACE;
                 }
