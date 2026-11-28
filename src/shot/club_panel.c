@@ -351,6 +351,8 @@ Boolean IsShotModeChangeDone(void) {
 #define GAUGE_FILL_SPAN (GAUGE_VALUE_MAX * GAUGE_FILL_SPAN_PER_VALUE)
 #define GAUGE_TICK_IMAGE_WIDTH 16
 #define GAUGE_TICK_IMAGE_HEIGHT 12
+// The ticks' alpha under HUD_FLAG_TRANSLUCENT_GAUGE
+#define GAUGE_TRANSLUCENT_ALPHA 127
 
 // The markers pulse at a twelfth of a turn per frame
 #define MARKER_PULSE_STEP (M_PI / 6)
@@ -409,7 +411,7 @@ void DrawClubPanel(Gfx **displayListHead) {
     gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 191);
     gDPPipeSync(gfx++);
     if (g_RoundHud.flags & HUD_FLAG_TRANSLUCENT_GAUGE) {
-        alpha = 127;
+        alpha = GAUGE_TRANSLUCENT_ALPHA;
         gDPPipeSync(gfx++);
         gDPSetRenderMode(gfx++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
     }
