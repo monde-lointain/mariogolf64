@@ -114,6 +114,10 @@ struct FireworkShape {
     u8 cells[TRAILING_ARRAY_LENGTH]; // width * height, by rows
 };
 
+// The cell of SHAPE at COLUMN and ROW, given the shape's width. Indexing
+// cells instead changes LaunchFirework's code.
+#define ShapeCell(shape, column, row, width) (*((shape)->cells + ((column) + ((row) * (width)))))
+
 struct FireworkParticle {
     Mtx matrices[MATRIX_BUFFER_COUNT];
     f32 x;
@@ -161,7 +165,6 @@ void LoadFireworks(CourseRecordIndex courseRecordIndex) {
     s32 height;
     s32 row;
     s32 column;
-    u8 *cell;
 
     f_FireworkShape = AllocMemory(OpenEncodedAsset(
         f_FireworkShapeAssetIds[courseRecordIndex % ARRAY_COUNT(f_FireworkShapeAssetIds)],
@@ -184,8 +187,7 @@ void LoadFireworks(CourseRecordIndex courseRecordIndex) {
         height = firework->shape->height;
         for (row = 0; row != height; row++) {
             for (column = 0; column != width; column++) {
-                cell = &firework->shape->cells[column + (row * width)];
-                if (*cell == SHAPE_PARTICLE_CELL) {
+                if (ShapeCell(firework->shape, column, row, width) == SHAPE_PARTICLE_CELL) {
                     firework->particleCount++;
                 }
             }
@@ -249,7 +251,7 @@ void LaunchFirework(Firework *firework, s32 fireworkIndex UNUSED) {
     originY = heightJitter + FIREWORK_LAUNCH_HEIGHT;
     for (row = 0; row != height; row++) {
         for (column = 0; column != width; column++) {
-            if (*(firework->shape->cells + (column + (row * width))) == SHAPE_PARTICLE_CELL) {
+            if (ShapeCell(firework->shape, column, row, width) == SHAPE_PARTICLE_CELL) {
                 firework->particles[particleIndex].x = originX;
                 firework->particles[particleIndex].y = originY;
                 firework->particles[particleIndex].velocityX =
