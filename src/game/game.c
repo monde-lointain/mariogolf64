@@ -1656,6 +1656,9 @@ typedef u32 DrawMode;
 #define COURSE_FAR_CLIP 32000.0
 #define CLOSE_UP_NEAR_CLIP 200.0f
 #define SHORT_FAR_CLIP 500.0f
+// How much farther than the farthest ground drawn DrawGame first puts the far
+// plane, before it takes the course's
+#define GROUND_FAR_CLIP_SCALE 1.2f
 
 // The shares of the camera's view direction in y that the billboards take
 // as they lean toward it; mini golf's stand more upright
@@ -2233,7 +2236,7 @@ s32 DrawGame(void) {
                     usesFloatMatrices = TRUE;
                     if (g_Cameras[cameraIndex].view.drawFlags != 0) {
                         nearZ = -COURSE_NEAR_CLIP;
-                        farClip = -g_GroundFarthestDepth * 1.2f;
+                        farClip = -g_GroundFarthestDepth * GROUND_FAR_CLIP_SCALE;
                         if (g_Cameras[cameraIndex].mode == CAMERA_MODE_HOLE_INTRO ||
                             g_Cameras[cameraIndex].mode == CAMERA_MODE_FREE_LOOK) {
                             nearZ = -CLOSE_UP_NEAR_CLIP;
