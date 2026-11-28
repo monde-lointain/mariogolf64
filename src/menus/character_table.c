@@ -693,6 +693,7 @@ void DrawTablePopup(Gfx **displayListHead) {
     Gfx *gfx = *displayListHead;
     SaveData *save = GetSaveData();
     MenuMemory *memory = GetMenuMemory();
+    // A banner strip, then how far right of the popup's left each wins count is
     s32 index;
     s32 row;
     CharacterIndex rowCharacter;
@@ -803,6 +804,8 @@ void DrawTablePopup(Gfx **displayListHead) {
         columnCharacter,
         faceMode
     );
+
+    // Each count starts farther left the more digits it has
     if (rowWins < 10) {
         index = 20;
     }
@@ -816,6 +819,8 @@ void DrawTablePopup(Gfx **displayListHead) {
         index = 4;
     }
 
+    // Every branch draws the row character's wins in red, as both of the next
+    // ones draw the column character's in green
     if (rowWins > columnWins) {
         DrawUnalignedMenuNumber(
             &gfx,
