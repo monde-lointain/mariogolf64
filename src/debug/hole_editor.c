@@ -3151,6 +3151,9 @@ void ShapeGroundFromCodes(void) {
         }
     }
 
+    // Every level of the search stops it once the trees fill the billboards,
+    // though only planting one can fill them. Testing once, after planting,
+    // with or without tests in the loops' conditions, changes the code.
     treeCount = 0;
     for (row = 0; row < CODE_GRID_ROW_COUNT; row++) {
         for (column = 0; column < CODE_GRID_COLUMN_COUNT; column++) {
