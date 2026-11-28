@@ -87,8 +87,8 @@
 // The buttons that hold the impact point mode
 #define IMPACT_POINT_BUTTONS (Z_TRIG | L_TRIG)
 
-// Course units to tenths of a meter, as METERS_PER_UNIT * 10
-#define DECIMETERS_PER_UNIT (1.0f / 1536)
+// Course units to tenths of a meter
+#define DECIMETERS_PER_UNIT (1.0f / UNITS_PER_DECIMETER)
 // Sixty meters
 #define NEAR_CUP_DECIMETERS_MAX 600.0f
 
