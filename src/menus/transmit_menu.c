@@ -360,8 +360,10 @@ typedef struct StatusData {
 // A Game Boy save in the cartridge RAM
 #define CARTRIDGE_SAVE_SIZE 0x200
 #define SAVE_CHECKSUM_OFFSET 0x30
-// The save's 16-bit values are little-endian
+// The save's 16-bit values are little-endian, and its checksums are kept to
+// 16 bits
 #define SAVE_HALFWORD_SIZE 2
+#define SAVE_HALFWORD_MASK 0xFFFF
 #define SAVE_HAS_STATUS_OFFSET 0xA0
 #define SAVE_STATUS_ADDRESS_OFFSET 0xA2
 #define SAVE_STATUS_SIZE_OFFSET 0xA4
@@ -2999,8 +3001,8 @@ ExperienceWriteResult WriteExperienceToCartridge(s32 gameBoyCharacterIndex) {
                 }
 
                 osSyncPrintf("PHASE 8\n");
-                checksum &= 0xFFFF;
-                storedChecksum &= 0xFFFF;
+                checksum &= SAVE_HALFWORD_MASK;
+                storedChecksum &= SAVE_HALFWORD_MASK;
                 if (checksum != storedChecksum) {
                     nuContGBPakPower(&transfer->pakFile, NU_CONT_GBPAK_POWER_OFF);
                     fault = CARTRIDGE_FAULT_CORRUPTED;
@@ -3040,7 +3042,7 @@ ExperienceWriteResult WriteExperienceToCartridge(s32 gameBoyCharacterIndex) {
                         checksum += characterData[index];
                     }
 
-                    checksum &= 0xFFFF;
+                    checksum &= SAVE_HALFWORD_MASK;
                     osSyncPrintf("write sum %04x\n", checksum);
                     osSyncPrintf("PHASE 12\n");
                     save[recordOffset + RECORD_CHECKSUM_OFFSET] = checksum;
@@ -3276,7 +3278,7 @@ StatusWriteResult WriteStatusToCartridge(s32 cartridgeIndex) {
             checksum += statusData[index];
         }
 
-        checksum &= 0xFFFF;
+        checksum &= SAVE_HALFWORD_MASK;
         osSyncPrintf("write sum %04x\n", checksum);
         save[SAVE_STATUS_CHECKSUM_OFFSET] = checksum;
         save[SAVE_STATUS_CHECKSUM_OFFSET + 1] = checksum >> BITS_PER_BYTE;
@@ -3292,7 +3294,7 @@ StatusWriteResult WriteStatusToCartridge(s32 cartridgeIndex) {
             return STATUS_WRITE_PAK_ERROR;
         }
 
-        checksum = ComputeSaveChecksum(save) & 0xFFFF;
+        checksum = ComputeSaveChecksum(save) & SAVE_HALFWORD_MASK;
         save[SAVE_CHECKSUM_OFFSET] = checksum;
         save[SAVE_CHECKSUM_OFFSET + 1] = checksum >> BITS_PER_BYTE;
         osSyncPrintf("write sum2 %04x\n", checksum);
@@ -3448,7 +3450,7 @@ PakResult ReadCartridgeCharacters(void) {
                             checksum += characterData[index];
                         }
 
-                        checksum &= 0xFFFF;
+                        checksum &= SAVE_HALFWORD_MASK;
                         if (checksum == storedChecksum) {
                             checkedState = DATA_CHECKED;
                             osSyncPrintf("checksum2 OK! \n");
