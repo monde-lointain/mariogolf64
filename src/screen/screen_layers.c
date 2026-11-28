@@ -167,8 +167,7 @@ typedef s32 PromptChoice;
 #define PROMPT_CENTER_X (SCREEN_WIDTH / 2)
 #define PROMPT_CLOUD_MIDDLE_Y 116
 // Yes and No are 72 by 24 images, one after the other
-#define YES_TEXELS_OFFSET LARGE_PALETTED_TEXELS_OFFSET
-#define NO_TEXELS_OFFSET (YES_TEXELS_OFFSET + (YES_NO_BUTTON_WIDTH * YES_NO_BUTTON_HEIGHT))
+#define NO_TEXELS_OFFSET (YES_NO_BUTTON_WIDTH * YES_NO_BUTTON_HEIGHT)
 #define YES_CENTER_X 128
 #define NO_CENTER_X 192
 // Below the cloud's middle by a quarter of its height more than this
@@ -975,7 +974,7 @@ void DrawPrompt(Gfx **displayListHead) {
         LoadLargePalette(&gfx, ImagePalette(f_YesNoImage));
         LoadTextureBlock(
             &gfx,
-            AddressPast(f_YesNoImage, YES_TEXELS_OFFSET),
+            LargeImageTexels(f_YesNoImage),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,
             YES_NO_BUTTON_WIDTH,
@@ -1012,7 +1011,7 @@ void DrawPrompt(Gfx **displayListHead) {
 
         LoadTextureBlock(
             &gfx,
-            AddressPast(f_YesNoImage, NO_TEXELS_OFFSET),
+            LargeImageTexelsAt(f_YesNoImage, NO_TEXELS_OFFSET),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,
             YES_NO_BUTTON_WIDTH,
