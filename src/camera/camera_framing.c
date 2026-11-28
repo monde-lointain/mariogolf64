@@ -18,8 +18,10 @@
 // How many spheres f_FramedSphereCenters has room for
 #define FRAMED_SPHERE_CAPACITY 8
 
-// A pitch whose cosine is closer to zero than this is turned further
+// A pitch whose cosine is closer to zero than this is turned further, by this
+// many degrees
 #define STEEP_PITCH_COSINE 0.1f
+#define STEEP_PITCH_TURN 20
 
 // The pi of these angles' conversions, rounded to six places
 #define FRAMING_PI 3.141593f
@@ -81,7 +83,7 @@ void SetFramingAngles(Radians pitch, Radians yaw) {
     Mat4 yawRotation;
 
     if (fabsf(cosf(pitch)) < STEEP_PITCH_COSINE) {
-        pitch += FramingDegreesToRadians(20);
+        pitch += FramingDegreesToRadians(STEEP_PITCH_TURN);
     }
 
     f_FramingPitch = pitch;
