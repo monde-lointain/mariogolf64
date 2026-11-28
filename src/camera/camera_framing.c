@@ -143,10 +143,8 @@ void FrameSpheres(f32 depthOffset) {
     s32 sphereIndex;
 
     margin = Z_MARGIN;
-    yMin = FAR_EXTENT;
-    xMin = yMin;
-    yMax = -FAR_EXTENT;
-    xMax = yMax;
+    xMin = yMin = FAR_EXTENT;
+    xMax = yMax = -FAR_EXTENT;
     zMin = margin;
     zMax = -margin;
     rightAngle = g_Cameras[MAIN_CAMERA].view.fieldOfView * 0.5f;
@@ -221,10 +219,8 @@ void FrameSpheres(f32 depthOffset) {
     }
 
     guTranslateF(rotation, -eyeX, -eyeY, eyeZ);
-    yMin = FAR_EXTENT;
-    xMin = yMin;
-    yMax = -FAR_EXTENT;
-    xMax = yMax;
+    xMin = yMin = FAR_EXTENT;
+    xMax = yMax = -FAR_EXTENT;
     guMtxCatF(f_FramingRotation, rotation, rotation);
     for (sphereIndex = 0; sphereIndex < f_FramedSphereCount; sphereIndex++) {
         TransformPoint(rotation, f_FramedSphereCenters[sphereIndex], point);
