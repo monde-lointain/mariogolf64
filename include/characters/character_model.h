@@ -408,6 +408,16 @@ s32 SetMultiTlb(
     u32 virtualAddress,
     UnsignedAddress physicalAddress
 );
+// Makes a slot's model readable at CHARACTER_MODEL_ADDRESS, where its segment
+// addresses point
+#define MapModelBuffer(slot) \
+    SetMultiTlb( \
+        0, \
+        TLB_PAGE_MODE_4K, \
+        CHARACTER_MODEL_PAGE_COUNT, \
+        CHARACTER_MODEL_ADDRESS, \
+        osVirtualToPhysical((slot)->modelBuffer) \
+    )
 Outcome SelectCharacterDisplayList(u32 slotIndex, s32 choiceIndex);
 ClubCategory GetCharacterClubCategory(u32 slotIndex, ClubIndex clubIndex);
 PointLookup GetCharacterPointModelPosition(u32 slotIndex, s32 pointId, f32 *position);

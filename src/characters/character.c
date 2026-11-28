@@ -152,17 +152,6 @@ static inline CharacterAnimation *ModelAnimations(const CharacterModel *model) {
 // way
 #define ANIMATED_TEXTURE_MASK 6
 
-// Makes a slot's model readable at CHARACTER_MODEL_ADDRESS, where its segment
-// addresses point
-#define MapModelBuffer(slot) \
-    SetMultiTlb( \
-        0, \
-        TLB_PAGE_MODE_4K, \
-        CHARACTER_MODEL_PAGE_COUNT, \
-        CHARACTER_MODEL_ADDRESS, \
-        osVirtualToPhysical((slot)->modelBuffer) \
-    )
-
 // Looks up the slot in use at slotIndex into *slot, and tells whether there is
 // one
 static inline Boolean FindUsedSlot(u32 slotIndex, CharacterSlot **slot) {

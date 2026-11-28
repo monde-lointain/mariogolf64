@@ -1460,13 +1460,7 @@ PointLookup GetCharacterPointModelPosition(u32 slotIndex, s32 pointId, f32 *posi
 
     slot = GetUsedCharacterSlot(slotIndex);
     if (slot != NULL) {
-        SetMultiTlb(
-            0,
-            TLB_PAGE_MODE_4K,
-            CHARACTER_MODEL_PAGE_COUNT,
-            CHARACTER_MODEL_ADDRESS,
-            osVirtualToPhysical(slot->modelBuffer)
-        );
+        MapModelBuffer(slot);
         point = (CharacterPoint *)CharacterModelTable(slot->model, CHARACTER_MODEL_POINTS);
         while (point->jointPath != NULL) {
             if (point->id == pointId) {
