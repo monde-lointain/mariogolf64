@@ -3309,6 +3309,12 @@ void DrawBackdrop(Gfx **displayListHead, CameraView *view, s32 cameraIndex) {
     *displayListHead = gfx;
 }
 
+// HUD_ANIMATION_NEGATIVE counts down from this by FADE_STEP each time
+// DrawFadeAnimation draws it, so it is drawn three times.
+// HUD_ANIMATION_MOTION_BLUR starts here too, but counts down only while
+// g_MenuBackdropState isn't MENU_BACKDROP_STATE_NONE.
+#define NEGATIVE_START_COUNT 32
+
 // Starts one of the HUD's animations, which lasts a given number of frames, or
 // stops it with HUD_ANIMATION_NONE
 void StartHudAnimation(HudAnimation animationId) {
@@ -3347,7 +3353,7 @@ void StartHudAnimation(HudAnimation animationId) {
             break;
         case HUD_ANIMATION_NEGATIVE:
         case HUD_ANIMATION_MOTION_BLUR:
-            f_HudAnimationFramesLeft = 32;
+            f_HudAnimationFramesLeft = NEGATIVE_START_COUNT;
             break;
     }
 
