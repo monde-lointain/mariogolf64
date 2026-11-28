@@ -364,8 +364,8 @@ void MultiplyMatrices(Mat4 a, Mat4 b, Mat4 product) {
 
 // Mtx keeps the integer halves of all sixteen elements before the fractions
 void ConvertMatrixToFixed(Mat4 matrix, Mtx *fixedMatrix) {
-    s32 *integerPart = (s32 *)fixedMatrix;
-    s32 *fractionPart = integerPart + 8;
+    s32 *integerPart = (s32 *)&fixedMatrix->m[0][0];
+    s32 *fractionPart = (s32 *)&fixedMatrix->m[2][0];
     s32 row;
     s32 pairIndex;
     s32 first;
