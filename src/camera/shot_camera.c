@@ -419,13 +419,15 @@ void PlaceGolferAtBall(Vec3 position, Vec3 rotation, Vec3 scale) {
 }
 
 #define CROSS_SLOPE_DISTANCE 0x3C00
-#define CROSS_SLOPE_CAPPED_RISE 0x1E00
+#define CROSS_SLOPE_CAPPED_DROP 0x1E00
 #define AIM_SLOPE_STEP 6144.0f
 #define AIM_SLOPE_RISE_MAX 0x1800
 
 // Returns the binary angle of the ground's slope from the ball to a point
 // CROSS_SLOPE_DISTANCE away, a quarter turn from the shot's yaw. The point is
 // on the other side when player->isLefty is set, and the slope is then negated.
+// Course y grows downward, so before that negation the angle is positive where
+// the point is below the ball.
 SignedBinaryAngle GetCrossSlopeAngle(Player *player, ShotLaunch *shot) {
     SurfaceTraits *surfaceTraits;
     s32 sampleDistance;
@@ -433,7 +435,7 @@ SignedBinaryAngle GetCrossSlopeAngle(Player *player, ShotLaunch *shot) {
     WideBinaryAngle yaw;
     Radians angle;
     s32 height;
-    s32 rise;
+    s32 drop;
 
     aimYaw = shot->heading;
 
@@ -463,24 +465,25 @@ SignedBinaryAngle GetCrossSlopeAngle(Player *player, ShotLaunch *shot) {
         height = player->ballPosition[AXIS_Y] + sampleDistance;
     }
 
-    rise = height - player->ballPosition[AXIS_Y];
+    drop = height - player->ballPosition[AXIS_Y];
     if (player->isLefty) {
-        rise = -rise;
+        drop = -drop;
     }
 
-    if (rise > CROSS_SLOPE_DISTANCE) {
-        rise = CROSS_SLOPE_CAPPED_RISE;
+    if (drop > CROSS_SLOPE_DISTANCE) {
+        drop = CROSS_SLOPE_CAPPED_DROP;
     }
-    else if (rise < -CROSS_SLOPE_DISTANCE) {
-        rise = -CROSS_SLOPE_CAPPED_RISE;
+    else if (drop < -CROSS_SLOPE_DISTANCE) {
+        drop = -CROSS_SLOPE_CAPPED_DROP;
     }
 
-    return RadiansToBinaryAngle(atan2(rise, sampleDistance));
+    return RadiansToBinaryAngle(atan2(drop, sampleDistance));
 }
 
 // Returns the binary angle of the ground's slope along the shot's yaw, between
 // points half an AIM_SLOPE_STEP ahead of the ball and an AIM_SLOPE_STEP behind
-// it.
+// it. Course y grows downward, so the angle is positive where the ground runs
+// downhill ahead.
 SignedBinaryAngle GetAimSlopeAngle(Player *player, ShotLaunch *shot) {
     Radians angle;
     Vec2 step;
