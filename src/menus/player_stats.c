@@ -1822,8 +1822,15 @@ void DrawBetLabel(Gfx **displayListHead, s32 centerX, s32 top, u8 labelIndex) {
     *displayListHead = gfx;
 }
 
+// Whether slide is one of the slides that move the rows, rather than
+// STATS_SLIDE_CURRENT or past the last
+static inline Boolean IsMovingSlide(UStatsSlide8 slide) {
+    return slide != STATS_SLIDE_CURRENT && slide < STATS_SLIDE_COUNT;
+}
+
 // Starts the brick wall's rows on slide once the last slide has ended, then
-// draws them; returns whether the rows have yet to line up
+// draws them. Returns whether the rows have yet to line up, or -1 without
+// drawing them for a slide that doesn't move them.
 s32 SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide) {
     Gfx *gfx = *displayListHead;
     s32 index;
@@ -1831,7 +1838,7 @@ s32 SlideBrickWall(Gfx **displayListHead, UStatsSlide8 slide) {
     s32 offset; // The slide's first target, then the first row's offset
     s32 firstRowOffset;
 
-    if ((slide != STATS_SLIDE_CURRENT && slide < STATS_SLIDE_COUNT) == FALSE) {
+    if (!IsMovingSlide(slide)) {
         return -1;
     }
 
