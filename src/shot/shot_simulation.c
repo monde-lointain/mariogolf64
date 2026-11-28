@@ -25,7 +25,7 @@ void SimulateShot(ShotLaunch *shot) {
     BallSimulation simulationState;
     BallSimulation *simulation;
     s32 step;
-    Boolean hasGroundHit;
+    Boolean hasGroundHit; // Set by the first ground hit; nothing uses it
     Boolean hasHoleTriangleBounce;
     StepFlags stepFlags;
     SurfaceKind firstBounceKind;
@@ -83,7 +83,7 @@ void SimulateShot(ShotLaunch *shot) {
             g_SimulatedShot.flagHitStep = step;
         }
 
-        if (stepFlags & STEP_FLAG_GROUND_HIT & !hasGroundHit) {
+        if ((stepFlags & STEP_FLAG_GROUND_HIT) && !hasGroundHit) {
             hasGroundHit = TRUE;
         }
 
