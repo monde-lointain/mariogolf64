@@ -239,7 +239,10 @@
 
 #define STAFF_ROLL_FIELD_OF_VIEW 65.0f
 #define CAST_FOCUS_POINT 1
-#define SHADOW_SCALE_TO_RADIUS 0.105000004f
+// A cast member is framed in a sphere 0.7 of its shadow's half side, which is
+// 0.15 world units for each unit of CharacterSlot.shadowScale, as character.c's
+// SHADOW_SCALE_UNIT and SHADOW_QUAD_HALF_SIZE give
+#define SHADOW_SCALE_TO_RADIUS (0.15f * 0.7f)
 #define DEFAULT_FRAMED_RADIUS 15.0f
 #define CAST_EASE_RATE 0.1f
 // Camera 0's view shrinks from the whole screen to its upper right
