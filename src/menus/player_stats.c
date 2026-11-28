@@ -2892,7 +2892,7 @@ void ReadBestShots(void) {
 }
 
 // Returns the column or row of the next shot from (column, row) in direction,
-// wrapping, or -1 if that line holds no shot
+// wrapping, or STATS_CELL_EMPTY if that line holds no shot
 s32 FindNextBestShotCell(s8 column, s8 row, StatsDirection direction) {
     s32 stepCount;
     s32 stepIndex;
@@ -2932,7 +2932,7 @@ s32 FindNextBestShotCell(s8 column, s8 row, StatsDirection direction) {
     }
 
     if (stepIndex == stepCount) {
-        return -1;
+        return STATS_CELL_EMPTY;
     }
 
     // Other directions step no cells, and so returned above
