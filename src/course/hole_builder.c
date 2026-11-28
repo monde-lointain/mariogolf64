@@ -780,6 +780,9 @@ s32 ListOffsetsByDistance(s32 span, GridOffset *offsets, s32 countMax) {
     return listedCount;
 }
 
+// DrawBandHeights's cached span before it has worked out any
+#define NO_CACHED_SPAN (-1)
+
 // Fills heights, a band of HEIGHT_BAND_ROW_COUNT map rows by MAP_COLUMN_COUNT
 // columns, with the ground's heights, by drawing the two triangles of each
 // ground grid square that covers the band. Where triangles overlap, it averages
@@ -955,7 +958,7 @@ void DrawBandHeights(s16 *heights, s32 band) {
         }
     }
 
-    cachedSpan = -1;
+    cachedSpan = NO_CACHED_SPAN;
     if (band < GROUND_TILE_ROW_COUNT) {
 #ifdef AVOID_UB
         // The matching build stores the shorts as pairs and copies them as
