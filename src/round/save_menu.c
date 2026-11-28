@@ -265,7 +265,7 @@ static Radians f_TitleSwayAngle = 0.0f;
 static Radians f_CursorPulseAngle = 0.0f;
 static Radians f_ReplayTitleBobAngle = 0.0f;
 
-static s32 f_SlideOffsets[4];
+static s32 f_SlideOffsets[SLIDE_ROW_COUNT];
 static u8 f_UnusedBytesAfterSlideOffsets[8] UNUSED;
 static PaletteColor *f_FacePalettes[FACE_IMAGE_COUNT];
 static ImageAsset *f_FaceImages[FACE_IMAGE_COUNT];
