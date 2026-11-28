@@ -2778,7 +2778,7 @@ void ResetMenuChoices(void) {
     g_IsMenuCharacterLoaded[3] = FALSE;
     memset(&g_MenuMemory, 0, sizeof(g_MenuMemory));
     g_TakenCharacters.unusedMenuValue = 0;
-    g_LastMenuScreen = 0;
+    g_LastMenuScreen = MENU_SCREEN_TITLE;
     g_LastMenuPlayerCountChoice = 0;
     g_ChosenLabelGrowthDirection = LABEL_GROWING;
     g_ChosenLabelGrowth = 0;
