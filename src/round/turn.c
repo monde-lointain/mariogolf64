@@ -4476,7 +4476,11 @@ void UpdateTurns(void) {
                         ResetBallRotation();
                     }
 
-                    LaunchBallSimulation(&g_TurnBallSimulation, 0, &f_ShotLaunch);
+                    LaunchBallSimulation(
+                        &g_TurnBallSimulation,
+                        LAUNCH_PURPOSE_STROKE,
+                        &f_ShotLaunch
+                    );
                     nextState = PLAYER_STATE_BALL_IN_FLIGHT;
                     if (f_ShotLaunch.impactTiming == 0 &&
                         f_ShotLaunch.power >= LAUNCH_POWER_MAX &&

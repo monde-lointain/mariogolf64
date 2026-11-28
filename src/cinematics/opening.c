@@ -1737,7 +1737,11 @@ void UpdateOpening(void) {
                     f_OpeningShotSimulation.isHoledOut = FALSE;
                     f_OpeningShotSimulation.state = BALL_STATE_STOPPED;
                     f_OpeningShotSimulation.surface = SURFACE_TEE_UP;
-                    LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningFirstShot);
+                    LaunchOpeningBallSimulation(
+                        &f_OpeningShotSimulation,
+                        LAUNCH_PURPOSE_STROKE,
+                        &f_OpeningFirstShot
+                    );
                     f_OpeningShotState = OPENING_SHOT_FLYING;
                     f_ShotBallScale = 1;
                 }
@@ -1825,7 +1829,11 @@ void UpdateOpening(void) {
                 f_OpeningShotSimulation.isHoledOut = FALSE;
                 f_OpeningShotSimulation.state = BALL_STATE_STOPPED;
                 f_OpeningShotSimulation.surface = SURFACE_TEE_UP;
-                LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningFirstShot);
+                LaunchOpeningBallSimulation(
+                    &f_OpeningShotSimulation,
+                    LAUNCH_PURPOSE_STROKE,
+                    &f_OpeningFirstShot
+                );
                 f_OpeningShotState = OPENING_SHOT_FLYING;
                 f_ShotBallScale = 1;
                 f_OpeningSparksState = SPARKS_STARTING;
@@ -1904,7 +1912,11 @@ void UpdateOpening(void) {
                     f_OpeningShotSimulation.isHoledOut = FALSE;
                     f_OpeningShotSimulation.state = BALL_STATE_STOPPED;
                     f_OpeningShotSimulation.surface = SURFACE_TEE_UP;
-                    LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningSecondShot);
+                    LaunchOpeningBallSimulation(
+                        &f_OpeningShotSimulation,
+                        LAUNCH_PURPOSE_STROKE,
+                        &f_OpeningSecondShot
+                    );
                     f_OpeningShotState = OPENING_SHOT_FLYING;
                 }
 
@@ -1973,7 +1985,11 @@ void UpdateOpening(void) {
                     f_OpeningShotSimulation.isHoledOut = FALSE;
                     f_OpeningShotSimulation.state = BALL_STATE_STOPPED;
                     f_OpeningShotSimulation.surface = SURFACE_TEE_UP;
-                    LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningSecondShot);
+                    LaunchOpeningBallSimulation(
+                        &f_OpeningShotSimulation,
+                        LAUNCH_PURPOSE_STROKE,
+                        &f_OpeningSecondShot
+                    );
                     f_OpeningShotState = OPENING_SHOT_FLYING;
                 }
 
@@ -2047,7 +2063,11 @@ void UpdateOpening(void) {
                     f_OpeningShotSimulation.isHoledOut = FALSE;
                     f_OpeningShotSimulation.state = BALL_STATE_STOPPED;
                     f_OpeningShotSimulation.surface = SURFACE_TEE_UP;
-                    LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningThirdShot);
+                    LaunchOpeningBallSimulation(
+                        &f_OpeningShotSimulation,
+                        LAUNCH_PURPOSE_STROKE,
+                        &f_OpeningThirdShot
+                    );
                     f_OpeningShotState = OPENING_SHOT_FLYING;
                 }
 
@@ -2158,7 +2178,11 @@ void UpdateOpening(void) {
                     f_OpeningShotSimulation.isHoledOut = FALSE;
                     f_OpeningShotSimulation.state = BALL_STATE_STOPPED;
                     f_OpeningShotSimulation.surface = SURFACE_TEE_UP;
-                    LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningFourthShot);
+                    LaunchOpeningBallSimulation(
+                        &f_OpeningShotSimulation,
+                        LAUNCH_PURPOSE_STROKE,
+                        &f_OpeningFourthShot
+                    );
                     f_OpeningShotState = OPENING_SHOT_FLYING;
                     f_ShotBallScale = 1;
                     ZoomEditorCamera(EDITOR_POINT_LOOK_AT, 33.056084f, 0x28);
