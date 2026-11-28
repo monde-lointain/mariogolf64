@@ -3012,9 +3012,8 @@ s32 PushBallOutOfWalls(BallSimulation *simulation, Boolean checksHeight) {
 
 // Finds the nearest ring that a ball moving from one point to another
 // passes through. It sets a copy of the last ring's corners, holding the
-// hit ring's index, and the fraction of the way along the path. It returns
-// 1 for a hit, 0 for none and -1 for a start or end off the ground.
-s32 FindRingHit(
+// hit ring's index, and the fraction of the way along the path.
+RingHit FindRingHit(
     s32 startX,
     s32 startY,
     s32 startZ,
@@ -3053,11 +3052,11 @@ s32 FindRingHit(
     }
 
     if (IsOffGroundSigned(startX, startZ)) {
-        return -1;
+        return RING_HIT_OFF_GROUND;
     }
 
     if (IsOffGroundSigned(endX, endZ)) {
-        return -1;
+        return RING_HIT_OFF_GROUND;
     }
 
     ringNumber = 0;
@@ -3125,10 +3124,10 @@ s32 FindRingHit(
         *hitRing = ring;
         hitRing->tag = hitRingNumber - 1;
         *fraction = nearestFraction;
-        return 1;
+        return RING_HIT_FOUND;
     }
 
-    return 0;
+    return RING_HIT_NONE;
 }
 
 // Returns how solid a billboard's hit mask is around a point: the cell

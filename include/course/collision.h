@@ -22,6 +22,15 @@ enum PinHit {
 
 typedef s32 PinHit;
 
+// What FindRingHit returns
+enum RingHit {
+    RING_HIT_OFF_GROUND = -1, // The path starts or ends off the ground
+    RING_HIT_NONE,
+    RING_HIT_FOUND
+};
+
+typedef s32 RingHit;
+
 // What a billboard's hit mask marks at a point, which decides how a ball
 // bounces off it and the sound it makes
 enum BillboardCell {
@@ -130,7 +139,7 @@ Boolean FindWallHit(
     f32 *fraction
 );
 s32 PushBallOutOfWalls(BallSimulation *simulation, Boolean checksHeight);
-s32 FindRingHit(
+RingHit FindRingHit(
     s32 startX,
     s32 startY,
     s32 startZ,

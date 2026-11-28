@@ -400,7 +400,7 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                         simulation->position[AXIS_Z],
                         &hit,
                         &hitFraction
-                    ) > 0) {
+                    ) > RING_HIT_NONE) {
                     s32 ringIndex = hit.tag;
 
                     if (g_Players[simulation->playerIndex].ringStates[ringIndex] ==

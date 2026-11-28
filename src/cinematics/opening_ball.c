@@ -538,7 +538,7 @@ StepFlags StepOpeningBallSimulation(BallSimulation *simulation) {
                         simulation->position[AXIS_Z],
                         &f_OpeningContactTriangle,
                         &f_OpeningContactFraction
-                    ) > 0) {
+                    ) > RING_HIT_NONE) {
                     RingState8 *ringState = &g_Players[simulation->playerIndex]
                                                  .ringStates[f_OpeningContactTriangle.tag];
 
