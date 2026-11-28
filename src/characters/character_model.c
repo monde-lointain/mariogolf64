@@ -1383,8 +1383,8 @@ void FreeAllCharacterSlots(void) {
 }
 
 // Points the model's chosen display list at one of its display list choices.
-// The slot's model buffer must already be mapped. Returns 0, or -1 if the slot
-// is empty or the model has no such choice.
+// The slot's model buffer must already be mapped. Returns OUTCOME_FAILED if the
+// slot is empty or the model has no such choice.
 Outcome SelectCharacterDisplayList(u32 slotIndex, s32 choiceIndex) {
     CharacterSlot *slot;
     s32 checkedIndex;
@@ -1418,7 +1418,7 @@ Outcome SelectCharacterDisplayList(u32 slotIndex, s32 choiceIndex) {
     return OUTCOME_FAILED;
 }
 
-// Returns the club's CLUB_KIND, or -1 if the slot is empty
+// Returns the club's category, or CLUB_CATEGORY_NONE if the slot is empty
 ClubCategory GetCharacterClubCategory(u32 slotIndex, ClubIndex clubIndex) {
     CharacterSlot *slot;
     ClubCategory category;
@@ -1450,8 +1450,8 @@ ClubCategory GetCharacterClubCategory(u32 slotIndex, ClubIndex clubIndex) {
 }
 
 // Finds the point's position on the model, before the slot's own transform.
-// Returns 0, or 1 if the model has no such point, or -1 if the slot is empty.
-// Leaves the position zero if not found.
+// Returns POINT_LOOKUP_NO_POINT if the model has no such point, or
+// POINT_LOOKUP_NO_SLOT if the slot is empty, and leaves the position zero.
 PointLookup GetCharacterPointModelPosition(u32 slotIndex, s32 pointId, f32 *position) {
     Mtx pointMatrix;
     Mtx offsetMatrix;

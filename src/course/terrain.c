@@ -1959,7 +1959,7 @@ Boolean AreTrianglesDifferent(PlaneTriangle *first, PlaneTriangle *second) {
         (Abs(normalY) > NORMAL_PART_MAX) || \
         (Abs(normalZ) > NORMAL_PART_MAX))
 
-// Integer GetTrianglePlane. Returns 0, or -1 for a degenerate triangle.
+// Integer GetTrianglePlane. Returns OUTCOME_FAILED for a degenerate triangle.
 Outcome GetTriangleIntegerPlane(PlaneTriangle *triangle, IntegerPlane *plane) {
     s32 firstX;
     s32 secondX;

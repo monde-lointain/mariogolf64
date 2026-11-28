@@ -364,7 +364,8 @@ typedef struct TrianglePlane {
     f32 normalLength; // Always 1
 } TrianglePlane;
 
-// Returns 0, or -1 for a triangle without area, whose plane is then level
+// Returns OUTCOME_FAILED for a triangle without area, whose plane is then
+// level
 Outcome GetTrianglePlane(PlaneTriangle *triangle, TrianglePlane *plane);
 
 Vtx *GetGroundPoint(u32 column, u32 row);

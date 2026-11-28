@@ -2047,7 +2047,8 @@ Outcome CheckChosenGame(void) {
 
 // Copies the chosen slot's game from the save's mode tables into the
 // players, their records and the game state, to resume at loading the
-// hole. It returns -1 when that game is empty or has too many players.
+// hole. It returns OUTCOME_FAILED when that game is empty or has too many
+// players.
 // Nothing calls it.
 Outcome ContinueModeGame(void) {
     SaveData *save = GetSaveData();
@@ -2107,7 +2108,7 @@ Outcome ContinueModeGame(void) {
 
 // Resumes the chosen saved game with the controllers its players chose,
 // and erases it from the save unless GAME_FLAG_KEEP_SAVED_GAMES is set.
-// It returns -1 when the game can't be resumed.
+// It returns OUTCOME_FAILED when the game can't be resumed.
 Outcome ContinueSavedGame(void) {
     SaveData *save = GetSaveData();
     MenuMemory *memory = GetMenuMemory();
