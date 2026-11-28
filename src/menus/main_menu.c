@@ -2654,7 +2654,7 @@ void UpdateMenuTitleScreen(void) {
 // Puts the viewer's cursor on the first character not taken. Nothing calls
 // it.
 void ResetViewerCharacter(void) {
-    g_MenuMemory.viewerCharacter = 0;
+    g_MenuMemory.viewerCharacter = CHARACTER_PLUM;
     while (g_TakenCharacters.isCharacterTaken[g_MenuMemory.viewerCharacter] == TRUE) {
         g_MenuMemory.viewerCharacter++;
         if (g_MenuMemory.viewerCharacter > f_MenuCharacterCount - 1) {
