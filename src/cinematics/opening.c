@@ -166,7 +166,7 @@ enum LookAtEase {
     LOOK_AT_EASE_NONE,
     LOOK_AT_EASE_FAST, // To the shot ball, a tenth of the way a frame
     LOOK_AT_EASE_SLOW, // To the shot ball, a hundredth of the way
-    // Near f_OpeningBallPositions[1], at a rate that grows to a tenth
+    // Near the logo ball, at a rate that grows to a tenth
     LOOK_AT_EASE_SPEEDING_UP
 };
 
@@ -436,9 +436,9 @@ static s32 f_LakituScreenPoint[PLANE_AXIS_COUNT] = {0, 230};
 static Boolean f_IsLakituFlying = FALSE;
 static s32 f_LakituTrailNewestIndex = 0;
 static s32 f_UnusedWordAfterTrailIndex UNUSED = 0;
-// Whether a slot shows the logo ball, the ball in the title logo. Only this
-// slot's flag is ever set, and setting it also has all balls projected to
-// the screen
+// Whether a slot shows the logo ball, the ball in the title logo. Only
+// LOGO_BALL_SLOT's flag is ever set, and setting it also has all balls
+// projected to the screen
 static UBoolean8 f_IsLogoBallSlot[OPENING_BALL_SLOT_COUNT] = {FALSE, FALSE};
 // The opening's shots, each starting with its yaw as a binary angle
 static ShotLaunch f_OpeningFirstShot = {-0x3400, 0, 280, 0, 40, -15, 0, SHOT_MODE_NORMAL};
@@ -1578,6 +1578,7 @@ Boolean UpdateOpeningCharacters(void) {
 #define OPENING_SCENE_LOGO_BALL_MARIO 200
 #define LOGO_BALL_MARIO_FRAMES_LEFT 98
 
+// The opening ball slot that the logo ball flies in on
 #define LOGO_BALL_SLOT 1
 
 // The value of f_OpeningFrameCount at which the opening ends itself
@@ -2631,9 +2632,9 @@ void UpdateOpening(void) {
                     f_OpeningCue = OPENING_CUE_MARIO_LOOK_UP;
                     f_OpeningSceneFramesLeft = 30;
                     f_OpeningScene++;
-                    LoadOpeningBall(PLAIN_BALL, 1);
-                    f_OpeningBallPositions[1][AXIS_X] = 0.0f;
-                    f_OpeningBallPositions[1][AXIS_Z] = 0.0f;
+                    LoadOpeningBall(PLAIN_BALL, LOGO_BALL_SLOT);
+                    f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] = 0.0f;
+                    f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z] = 0.0f;
                 }
 
                 break;
@@ -2657,11 +2658,11 @@ void UpdateOpening(void) {
                 break;
             case OPENING_SCENE_INCOMING_BALL:
                 GetCharacterPointPosition(1, 3, logoBallPoint);
-                f_OpeningBallStates[1] = OPENING_BALL_IN_AIR;
-                f_OpeningBallPositions[1][AXIS_X] = 2319.014f;
-                f_OpeningBallPositions[1][AXIS_Y] = -560.0f;
-                f_OpeningBallPositions[1][AXIS_Z] = 342.12f;
-                f_OpeningBallScales[1] = 2.0f;
+                f_OpeningBallStates[LOGO_BALL_SLOT] = OPENING_BALL_IN_AIR;
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] = 2319.014f;
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y] = -560.0f;
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z] = 342.12f;
+                f_OpeningBallScales[LOGO_BALL_SLOT] = 2.0f;
                 PlaceEditorCamera(2662.345f, -254.25f, 2376.081f, 2493.599f, -910.952f, 665.178f);
                 MoveEditorPoint(EDITOR_POINT_EYE, 2671.388f, -257.489f, 2351.288f, 0x28);
                 MoveEditorPoint(
@@ -2671,22 +2672,22 @@ void UpdateOpening(void) {
                     logoBallPoint[AXIS_Z],
                     0x28
                 );
-                f_IsLogoBallSlot[1] = TRUE;
+                f_IsLogoBallSlot[LOGO_BALL_SLOT] = TRUE;
                 f_OpeningScene++;
                 f_LogoBallFollowRate = 1.0f;
                 break;
             case OPENING_SCENE_INCOMING_BALL + 1:
-                f_OpeningBallPositions[1][AXIS_X] +=
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] +=
                     (g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X] -
-                        f_OpeningBallPositions[1][AXIS_X]) *
+                        f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X]) *
                     f_LogoBallFollowRate;
-                f_OpeningBallPositions[1][AXIS_Y] +=
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y] +=
                     (g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y] -
-                        f_OpeningBallPositions[1][AXIS_Y]) *
+                        f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y]) *
                     f_LogoBallFollowRate;
-                f_OpeningBallPositions[1][AXIS_Z] +=
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z] +=
                     (g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z] -
-                        f_OpeningBallPositions[1][AXIS_Z]) *
+                        f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z]) *
                     f_LogoBallFollowRate;
                 f_LogoBallFollowRate -= 0.02f;
                 if (f_LogoBallFollowRate < 0.1f) {
@@ -2708,12 +2709,15 @@ void UpdateOpening(void) {
                 }
 
                 GetCharacterPointPosition(1, 3, handPoint);
-                f_OpeningBallPositions[1][AXIS_X] +=
-                    (handPoint[AXIS_X] - f_OpeningBallPositions[1][AXIS_X]) * f_LogoBallFollowRate;
-                f_OpeningBallPositions[1][AXIS_Y] +=
-                    (handPoint[AXIS_Y] - f_OpeningBallPositions[1][AXIS_Y]) * f_LogoBallFollowRate;
-                f_OpeningBallPositions[1][AXIS_Z] +=
-                    (handPoint[AXIS_Z] - f_OpeningBallPositions[1][AXIS_Z]) * f_LogoBallFollowRate;
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] +=
+                    (handPoint[AXIS_X] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X]) *
+                    f_LogoBallFollowRate;
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y] +=
+                    (handPoint[AXIS_Y] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y]) *
+                    f_LogoBallFollowRate;
+                f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z] +=
+                    (handPoint[AXIS_Z] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z]) *
+                    f_LogoBallFollowRate;
                 switch (f_OpeningSceneFramesLeft) {
                     case 97:
                         PlaySoundWithEffects(
@@ -2766,8 +2770,8 @@ void UpdateOpening(void) {
                         LoadNameLogo(4, 1);
                     }
 
-                    f_OpeningBallStates[1] = OPENING_BALL_HIDDEN;
-                    f_IsLogoBallSlot[1] = FALSE;
+                    f_OpeningBallStates[LOGO_BALL_SLOT] = OPENING_BALL_HIDDEN;
+                    f_IsLogoBallSlot[LOGO_BALL_SLOT] = FALSE;
                     f_ShotBallScale = 0;
                     f_LookAtEaseMode = LOOK_AT_EASE_NONE;
                     PlaySound(SOUND_LOOK_AT_CUP, f_OpeningSoundChannel, 0x50);
@@ -5416,15 +5420,15 @@ void EaseOpeningLookAt(void) {
             break;
         case LOOK_AT_EASE_SPEEDING_UP:
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X] +=
-                ((f_OpeningBallPositions[1][AXIS_X] + 38.1f) -
+                ((f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] + 38.1f) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X]) *
                 f_LookAtEaseRate;
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y] +=
-                ((f_OpeningBallPositions[1][AXIS_Y] - 4.5f) -
+                ((f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y] - 4.5f) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y]) *
                 f_LookAtEaseRate;
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z] +=
-                ((f_OpeningBallPositions[1][AXIS_Z] - 4.795f) -
+                ((f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z] - 4.795f) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z]) *
                 f_LookAtEaseRate;
             MeasureEditorCamera();
