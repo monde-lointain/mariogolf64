@@ -1226,11 +1226,12 @@ void SpawnShotDebris(CoursePoint point, Radians pitch, Radians yaw, s32 launchSp
 // How far the wind pushes an effect a frame, in world units, for each whole
 // unit of wind speed
 #define EFFECT_PUSH_PER_WIND_SPEED 0.005f
-// Positive y velocities fall, in world units a frame each frame
-#define EFFECT_FALL_ACCELERATION (26.2f * COURSE_TO_WORLD_SCALE)
+// Positive y velocities fall, in world units a frame each frame. Effects fall
+// at shares of GRAVITY: most at a tenth, and tears at nine tenths.
+#define EFFECT_FALL_ACCELERATION (0.1f * GRAVITY * COURSE_TO_WORLD_SCALE)
 #define RISING_CLUMP_FALL_ACCELERATION (2 * EFFECT_FALL_ACCELERATION)
 #define OTHER_EFFECT_FALL_ACCELERATION (8 * EFFECT_FALL_ACCELERATION)
-#define TEAR_FALL_ACCELERATION 0.23027343f
+#define TEAR_FALL_ACCELERATION (0.9f * GRAVITY * COURSE_TO_WORLD_SCALE)
 // The share of its velocity that an effect keeps each frame
 #define RISING_CLUMP_VELOCITY_KEPT 0.95f
 #define LIGHT_EFFECT_VELOCITY_KEPT 0.97f
