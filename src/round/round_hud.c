@@ -1464,19 +1464,16 @@ void ScrollWindArrow(void) {
 // LANDING_REACTION_NONE. Out of bounds, Toad's movie plays in the inset view
 // in place of a reaction; elsewhere the inset view shows the ball.
 void StartLandingReaction(LandingReaction reaction) {
-    LandingReaction previousReaction;
-
     f_LandingReactionFrame = 0;
     if (reaction == LANDING_REACTION_NONE) {
-        f_LandingReaction = reaction;
+        f_LandingReaction = LANDING_REACTION_NONE;
         PlaceGlyphGroup(LANDING_GLYPH_GROUP_FIRST, NO_FONT_SIZE, 0, 0, 0, NULL);
         PlaceGlyphGroup(LANDING_GLYPH_GROUP_SECOND, NO_FONT_SIZE, 0, 0, 0, NULL);
         StartMovie(MOVIE_NONE);
         return;
     }
 
-    previousReaction = f_LandingReaction;
-    if (previousReaction != LANDING_REACTION_NONE) {
+    if (f_LandingReaction != LANDING_REACTION_NONE) {
         return;
     }
 
@@ -1485,7 +1482,7 @@ void StartLandingReaction(LandingReaction reaction) {
         case SURFACE_KIND_OUT_OF_BOUNDS:
             g_InsetView.animation = INSET_VIEW_OPENING;
             g_InsetView.ignoredSourceCode = LANDING_INSET_SOURCE_CODE;
-            f_LandingReaction = previousReaction;
+            f_LandingReaction = LANDING_REACTION_NONE;
             g_InsetView.ignoredSizeCode = MOVIE_INSET_SIZE_CODE;
             SetInsetViewRectangle(
                 MOVIE_INSET_CENTER_X,
