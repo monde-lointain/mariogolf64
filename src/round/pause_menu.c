@@ -1131,7 +1131,7 @@ void DrawPauseMenu(Gfx **displayListHead) {
         G_TX_NOLOD,
         G_TX_NOLOD
     );
-    cloudMiddle = (labelsHeight + PAUSE_CLOUD_TOP) * 4;
+    cloudMiddle = QuarterPixels(labelsHeight + PAUSE_CLOUD_TOP);
     DrawTextureRectangle(
         &gfx,
         QuarterPixels(PAUSE_CLOUD_LEFT),
