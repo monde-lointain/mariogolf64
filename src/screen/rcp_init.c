@@ -13,9 +13,6 @@
 #include "screen/screen.h"
 #include "system/memory_address.h"
 
-// The farthest depth the 14-bit depth buffer holds
-#define DEPTH_MAX 0x3FFF
-
 // Set up the RDP and the RSP for a frame
 static Gfx f_RdpInitList[] = {
     gsDPPipeSync(),
@@ -109,7 +106,7 @@ void AppendBufferClear(BufferClear clearMode, Gfx **displayListHead) {
         SCREEN_WIDTH,
         RenderTargetAddress(PhysicalAddress(nuGfxZBuffer))
     );
-    gDPSetFillColor(gfx++, GPACK_ZDZ(DEPTH_MAX, 0) << 16 | GPACK_ZDZ(DEPTH_MAX, 0));
+    gDPSetFillColor(gfx++, GPACK_ZDZ(G_MAXFBZ, 0) << 16 | GPACK_ZDZ(G_MAXFBZ, 0));
     gDPFillRectangle(gfx++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
     gDPPipeSync(gfx++);
     gDPSetColorImage(
