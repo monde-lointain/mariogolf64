@@ -357,7 +357,7 @@ static SurfaceTraits *f_EndSurfaceTraits;
 static FlightPhase f_FlightPhase;
 
 // How far the golfer stands along the shot's yaw from the ball
-#define STANCE_AIM_OFFSET (-921.60004f)
+#define STANCE_AIM_OFFSET (-0.6f * UNITS_PER_DECIMETER)
 #define STANCE_SLOPE_PASS_COUNT 2
 
 // Places a golfer at the current shot's ball, its club's ball distance away a

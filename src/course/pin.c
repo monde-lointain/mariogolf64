@@ -39,7 +39,7 @@
 #define PIN_SHADOW_VERTEX_COUNT (PIN_SHADOW_ROW_COUNT * 2)
 // In 1/1024ths of a unit
 #define PIN_SHADOW_ROW_SPACING 8533.0f
-#define PIN_SHADOW_WIDTH_STEP 46.079998f
+#define PIN_SHADOW_WIDTH_STEP (0.03f * UNITS_PER_DECIMETER)
 // The shadow's vertices are in 1/256ths of a unit
 #define COURSE_UNITS_PER_VERTEX_UNIT 4
 
