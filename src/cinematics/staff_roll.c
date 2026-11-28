@@ -261,6 +261,10 @@
 // The scissor height that gives a zoom of 2
 #define UNIT_ZOOM_HEIGHT 224
 
+// Unlike the bare blocks of most statement macros, the next two are loops that
+// run once, as IN_OWN_BLOCK is. Each puts its code in a basic block of its
+// own, which KMC GCC schedules apart from the code around it.
+
 // Sets frames to count clamped to 0 through limit
 #define ClampFrames(frames, count, limit) \
     do { \
