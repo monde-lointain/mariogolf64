@@ -2993,7 +2993,7 @@ void UpdateOpening(void) {
                 }
 
                 if (f_OpeningSceneFramesLeft == 0) {
-                    StartWipe(1);
+                    StartWipe(WIPE_CLOSING);
                     f_OpeningScene++;
                 }
 
@@ -3020,7 +3020,7 @@ void UpdateOpening(void) {
                     MoveEditorPoint(EDITOR_POINT_LOOK_AT, 1420.136f, -250.5f, 1551.713f, 0x32);
                     f_OpeningCue = OPENING_CUE_LUIGI_SEARCH;
                     f_OpeningScene++;
-                    StartWipe(2);
+                    StartWipe(WIPE_OPENING);
                     f_OpeningSceneFramesLeft = 160;
                     LoadOpeningImpactLines();
                 }
