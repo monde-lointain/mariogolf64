@@ -54,7 +54,8 @@
 #define HALF_TURN_HIDE_STEPS 12
 #define HALF_TURN_SHOW_SOUND_RADIUS 96
 #define HALF_TURN_HIDE_SOUND_RADIUS 48
-// Frames after the picture is fully shown before it can be dismissed
+// Once the picture is fully shown, A dismisses it; this many frames later it
+// is dismissed without A
 #define HALF_TURN_WAIT_FRAMES 150
 #define HALF_TURN_DEBUG_COLUMN 20
 #define HALF_TURN_DEBUG_ROW 5
@@ -1085,11 +1086,12 @@ void MarkHalfTurnCircle(u32 *texelPairs, s32 centerColumn, s32 centerRow, s32 ra
     }
 }
 
-// Whether A is pressed to dismiss the picture once its time is up
+// Whether A is pressed to dismiss the picture once it is fully shown
 #define IsDismissPressed(controller) \
     (f_HalfTurnTimer < 0 && ((controller)->pressedButtons & A_BUTTON))
 
-// The picture can be dismissed with A once its time is up
+// The picture is dismissed with A once it is fully shown, or without A
+// HALF_TURN_WAIT_FRAMES later
 Boolean IsHalfTurnDismissed(ControllerState *controller) {
     if (f_IsHalfTurnShown &&
         f_HalfTurnState == HALF_TURN_STATE_SHOWING &&
