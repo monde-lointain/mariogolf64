@@ -53,8 +53,18 @@ void ResetShotEffects(void);
 void ClearShotEffects(ClearKind kind);
 void StopAllSounds(void);
 void StartImpactSparks(void);
-// Images that the shot effects and the contact effects share
+// Images that the shot effects and the contact effects share. It starts with
+// the plain and putt contact images, which LoadShotEffectImages reads, then
+// two slots that the contact effect and the spark trail each read their own
+// images into
 extern ImageAsset *g_SharedEffectImages;
+#define PUTT_CONTACT_IMAGE_OFFSET 0x648
+#define FIRST_SHARED_EFFECT_SLOT_OFFSET 0x970
+#define SHARED_EFFECT_SLOT_SIZE 0xC08
+#define SHARED_EFFECT_SLOT_COUNT 2
+// Where a slot starts in g_SharedEffectImages
+#define SharedEffectSlotOffset(slot) \
+    (FIRST_SHARED_EFFECT_SLOT_OFFSET + ((slot) * SHARED_EFFECT_SLOT_SIZE))
 
 void LoadShotEffectImages(void);
 void FreeShotEffectImages(void);

@@ -703,8 +703,8 @@ static WideAssetId f_SparkTrailFrameAssets[SPARK_TRAIL_FRAME_COUNT] =
     {0x6A7, 0x6A8, 0x6A9, 0x6AA, 0x6AB, 0x6AC};
 static s32 f_SparkTrailFrame = 1;
 static s32 f_SparkTrailFrameTime = 0;
-// The two frame buffers in g_SharedEffectImages, each loaded in turn and both
-// drawn
+// The slot of g_SharedEffectImages that the next spark trail frame goes in; the
+// slots are loaded in turn and both drawn
 static s32 f_SparkTrailBufferIndex = 0;
 static s32 f_UnusedWordAfterSparkTrailIndex UNUSED = 0;
 static f32 f_HoleFlagWavePhase = 0.0f;
@@ -3332,8 +3332,6 @@ void StartShotEffect(ShotEffect effect) {
 // of a lightning bolt, tinted purple or a random color, that flicker round
 #define SPARK_TRAIL_SCALE 0.4f
 #define SPARK_TRAIL_FRAME_TICKS 4
-#define SPARK_TRAIL_FRAMES_OFFSET 0x970
-#define SPARK_TRAIL_FRAME_SIZE 0xC08
 #define SPARK_TRAIL_FRAME_WIDTH 48
 #define SPARK_TRAIL_FRAME_HEIGHT 128
 #define SPARK_TRAIL_ALPHA 191
@@ -3475,10 +3473,7 @@ void DrawShotEffect(Gfx **displayListHead) {
             f_SparkTrailFrame = (f_SparkTrailFrame + 1) % SPARK_TRAIL_FRAME_COUNT;
             OpenEncodedAsset(f_SparkTrailFrameAssets[f_SparkTrailFrame], &asset);
             ReadEncodedAsset(
-                ImageAt(
-                    g_SharedEffectImages,
-                    SPARK_TRAIL_FRAMES_OFFSET + (f_SparkTrailBufferIndex * SPARK_TRAIL_FRAME_SIZE)
-                ),
+                ImageAt(g_SharedEffectImages, SharedEffectSlotOffset(f_SparkTrailBufferIndex)),
                 &asset
             );
             f_SparkTrailBufferIndex ^= 1;
@@ -3538,7 +3533,7 @@ void DrawShotEffect(Gfx **displayListHead) {
         gSPVertex(gfx++, f_SparkTrailVertices, ARRAY_COUNT(f_SparkTrailVertices), 0);
         gDPLoadTextureBlock_4b(
             gfx++,
-            TextureAddress(ImageBodyAt(g_SharedEffectImages, SPARK_TRAIL_FRAMES_OFFSET)),
+            TextureAddress(ImageBodyAt(g_SharedEffectImages, SharedEffectSlotOffset(0))),
             G_IM_FMT_I,
             SPARK_TRAIL_FRAME_WIDTH,
             SPARK_TRAIL_FRAME_HEIGHT,
@@ -3568,10 +3563,7 @@ void DrawShotEffect(Gfx **displayListHead) {
         gDPPipeSync(gfx++);
         gDPLoadTextureBlock_4b(
             gfx++,
-            TextureAddress(ImageBodyAt(
-                g_SharedEffectImages,
-                SPARK_TRAIL_FRAMES_OFFSET + SPARK_TRAIL_FRAME_SIZE
-            )),
+            TextureAddress(ImageBodyAt(g_SharedEffectImages, SharedEffectSlotOffset(1))),
             G_IM_FMT_I,
             SPARK_TRAIL_FRAME_WIDTH,
             SPARK_TRAIL_FRAME_HEIGHT,

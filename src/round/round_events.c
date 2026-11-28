@@ -52,8 +52,8 @@
 
 // Where the contact effect's images go in g_SharedEffectImages, and their
 // assets
-#define CONTACT_IMAGE_OFFSET 0x970
-#define CONTACT_SECOND_IMAGE_OFFSET 0x1578
+#define CONTACT_IMAGE_OFFSET SharedEffectSlotOffset(0)
+#define CONTACT_SECOND_IMAGE_OFFSET SharedEffectSlotOffset(1)
 // A fireball
 #define ASSET_MARIO_CONTACT_IMAGE 0x6BE
 #define MARIO_CONTACT_IMAGE_WIDTH 32
@@ -3095,7 +3095,6 @@ void LoadContactImages(Player *player) {
 // f_ContactTrailHead
 #define CONTACT_TRAIL_LENGTH 80
 #define CONTACT_RIBBON_SCALE 0.1f
-#define CONTACT_PUTT_IMAGE_OFFSET 0x648
 #define CONTACT_SPIN_DEGREES_PER_FRAME 70.0f
 #define CONTACT_SPIN_SCALE_PER_ALPHA (1.0f / 512)
 #define CONTACT_SPIN_ALPHA 230
@@ -3470,7 +3469,7 @@ void DrawContactEffect(Gfx **displayListHead, CameraMatrices *matrices) {
         else if (f_ContactStyle == CONTACT_STYLE_PUTT) {
             gDPLoadTextureBlock_4b(
                 gfx++,
-                TextureAddress(ImageBodyAt(g_SharedEffectImages, CONTACT_PUTT_IMAGE_OFFSET)),
+                TextureAddress(ImageBodyAt(g_SharedEffectImages, PUTT_CONTACT_IMAGE_OFFSET)),
                 G_IM_FMT_I,
                 PUTT_CONTACT_IMAGE_WIDTH,
                 PUTT_CONTACT_IMAGE_HEIGHT,

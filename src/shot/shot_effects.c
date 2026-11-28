@@ -59,10 +59,10 @@ typedef u8 SparkKind;
 
 #define ASSET_SPARK_IMAGE 0x561
 #define ASSET_SWING_TRAIL_IMAGE 0x973
-#define SHARED_EFFECT_IMAGES_SIZE 0x2180
-#define ASSET_SHARED_EFFECT_IMAGE 0x6AD
-#define ASSET_SHARED_EFFECT_SECOND_IMAGE 0x969
-#define SHARED_EFFECT_SECOND_IMAGE_OFFSET 0x648
+#define SHARED_EFFECT_IMAGES_SIZE \
+    (FIRST_SHARED_EFFECT_SLOT_OFFSET + (SHARED_EFFECT_SLOT_COUNT * SHARED_EFFECT_SLOT_SIZE))
+#define ASSET_PLAIN_CONTACT_IMAGE 0x6AD
+#define ASSET_PUTT_CONTACT_IMAGE 0x969
 
 enum SwingTrailState {
     SWING_TRAIL_NONE,
@@ -257,10 +257,10 @@ void LoadShotEffectImages(void) {
     f_SwingTrailImage = AllocMemory(OpenEncodedAsset(ASSET_SWING_TRAIL_IMAGE, &asset));
     ReadEncodedAsset(f_SwingTrailImage, &asset);
     g_SharedEffectImages = AllocMemory(SHARED_EFFECT_IMAGES_SIZE);
-    OpenEncodedAsset(ASSET_SHARED_EFFECT_IMAGE, &asset);
+    OpenEncodedAsset(ASSET_PLAIN_CONTACT_IMAGE, &asset);
     ReadEncodedAsset(g_SharedEffectImages, &asset);
-    OpenEncodedAsset(ASSET_SHARED_EFFECT_SECOND_IMAGE, &asset);
-    ReadEncodedAsset(ImageAt(g_SharedEffectImages, SHARED_EFFECT_SECOND_IMAGE_OFFSET), &asset);
+    OpenEncodedAsset(ASSET_PUTT_CONTACT_IMAGE, &asset);
+    ReadEncodedAsset(ImageAt(g_SharedEffectImages, PUTT_CONTACT_IMAGE_OFFSET), &asset);
 }
 
 void FreeShotEffectImages(void) {
