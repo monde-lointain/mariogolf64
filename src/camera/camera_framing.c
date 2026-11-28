@@ -12,6 +12,7 @@
 #include "controllers/controller.h"
 #include "math/geometry.h"
 #include "math/math_util.h"
+#include "screen/screen.h"
 #include "system/compiler.h"
 
 // How many spheres f_FramedSphereCenters has room for
@@ -149,8 +150,8 @@ void FrameSpheres(f32 depthOffset) {
     zMax = -margin;
     rightAngle = g_Cameras[MAIN_CAMERA].view.fieldOfView * 0.5f;
     leftAngle = -rightAngle;
-    topAngle = rightAngle * 0.75f;
-    bottomAngle = leftAngle * 0.75f;
+    topAngle = rightAngle * (1.0f / SCREEN_ASPECT_RATIO);
+    bottomAngle = leftAngle * (1.0f / SCREEN_ASPECT_RATIO);
     if (g_ControllerData[1].trigger & D_CBUTTONS) {
         osSyncPrintf("forv %f\n", g_Cameras[MAIN_CAMERA].view.fieldOfView);
     }
