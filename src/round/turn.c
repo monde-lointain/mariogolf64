@@ -868,6 +868,7 @@ void AimDownRange(void) {
 void PlaceAimCamera(void) {
     Vec3 eye;
     f32 scale;
+    CameraView *view;
     Radians heading = BinaryAngleToRadians(g_CurrentShot.heading);
 
     eye[AXIS_X] =
@@ -894,21 +895,22 @@ void PlaceAimCamera(void) {
     }
 
     scale = COURSE_TO_WORLD_SCALE;
-    (&g_Cameras[MAIN_CAMERA])->view.lookAt[AXIS_X] = g_CurrentShot.ballPosition[AXIS_X];
-    g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Z] = g_CurrentShot.ballPosition[AXIS_Z];
+    view = &g_Cameras[MAIN_CAMERA].view;
+    view->lookAt[AXIS_X] = g_CurrentShot.ballPosition[AXIS_X];
+    view->lookAt[AXIS_Z] = g_CurrentShot.ballPosition[AXIS_Z];
     eye[AXIS_X] *= scale;
     eye[AXIS_Y] = (eye[AXIS_Y] + g_CurrentShot.aimCameraHeight) * scale;
     eye[AXIS_Z] *= scale;
-    g_Cameras[MAIN_CAMERA].view.eye[AXIS_X] = eye[AXIS_X];
-    g_Cameras[MAIN_CAMERA].view.eye[AXIS_Y] = eye[AXIS_Y];
-    g_Cameras[MAIN_CAMERA].view.eye[AXIS_Z] = eye[AXIS_Z];
-    g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Y] = (GetAimCameraGround(
-                                                      g_CurrentShot.ballPosition[AXIS_X],
-                                                      g_CurrentShot.ballPosition[AXIS_Z]
-                                                  ) * scale) -
+    view->eye[AXIS_X] = eye[AXIS_X];
+    view->eye[AXIS_Y] = eye[AXIS_Y];
+    view->eye[AXIS_Z] = eye[AXIS_Z];
+    view->lookAt[AXIS_Y] = (GetAimCameraGround(
+                                g_CurrentShot.ballPosition[AXIS_X],
+                                g_CurrentShot.ballPosition[AXIS_Z]
+                            ) * scale) -
         AIM_LOOK_AT_RISE;
-    g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_X] *= scale;
-    g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Z] *= scale;
+    view->lookAt[AXIS_X] *= scale;
+    view->lookAt[AXIS_Z] *= scale;
 }
 
 // Switches from the pause menu to the free-look camera, facing along the aim
