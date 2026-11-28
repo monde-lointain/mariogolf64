@@ -478,6 +478,14 @@ void FreeScorecard(void) {
 // A hole time of this many minutes or more shows as dashes
 #define SHOWN_MINUTE_LIMIT 60
 
+// Sets the hole's time to UNSHOWN_HOLE_TIME, which shows as dashes
+#define HideHoleTime(holeIndex) \
+    { \
+        g_HoleTimeMinutes[holeIndex] = UNSHOWN_HOLE_TIME; \
+        g_HoleTimeSeconds[holeIndex] = UNSHOWN_HOLE_TIME; \
+        g_HoleTimeHundredths[holeIndex] = UNSHOWN_HOLE_TIME; \
+    }
+
 // Picks the scorecard's layout for the last hole's result with the result
 // not yet tallied: it plays the result's song, picks the hole's winner and,
 // in Speed Golf, records the hole's time. It then turns to the first page and
@@ -586,9 +594,7 @@ HALVED:
                         ((f32)HUNDREDTHS_PER_SECOND / FRAMES_PER_SECOND)) %
                     HUNDREDTHS_PER_SECOND;
                 if (timedHoleCount == 1 && g_HoleTimeMinutes[0] >= SHOWN_MINUTE_LIMIT) {
-                    g_HoleTimeMinutes[0] = UNSHOWN_HOLE_TIME;
-                    g_HoleTimeSeconds[0] = UNSHOWN_HOLE_TIME;
-                    g_HoleTimeHundredths[0] = UNSHOWN_HOLE_TIME;
+                    HideHoleTime(0);
                 }
 
                 // Then loses each earlier hole's time
@@ -596,9 +602,7 @@ HALVED:
                     if (g_HoleTimeMinutes[timedHoleCount - 1] < 0 ||
                         g_HoleTimeMinutes[timedHoleCount - 1] >= SHOWN_MINUTE_LIMIT ||
                         g_HoleTimeMinutes[i] < 0) {
-                        g_HoleTimeMinutes[timedHoleCount - 1] = UNSHOWN_HOLE_TIME;
-                        g_HoleTimeSeconds[timedHoleCount - 1] = UNSHOWN_HOLE_TIME;
-                        g_HoleTimeHundredths[timedHoleCount - 1] = UNSHOWN_HOLE_TIME;
+                        HideHoleTime(timedHoleCount - 1);
                         break;
                     }
 
