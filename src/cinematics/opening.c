@@ -3569,10 +3569,17 @@ void LoadNameLogo(s32 logoIndex, s32 slot) {
 
 // The logo shown in the name slot SLOT
 #define SLOT_LOGO f_OpeningNameLogos[f_NameSlotLogoIndices[slot]]
+// The strips that a logo is drawn in, and their log2
 #define NAME_LOGO_STRIP_COUNT 4
+#define NAME_LOGO_STRIP_COUNT_SHIFT 2
 // The rows that a strip of a logo's image holds, and their log2
 #define NAME_LOGO_STRIP_ROWS 8
 #define NAME_LOGO_STRIP_ROWS_SHIFT 3
+// The step that draws a strip's rows, a logo's height over
+// NAME_LOGO_STRIP_COUNT, across a run of pixels. It shifts the height by less
+// than TexelRunStep does, in place of dividing it.
+#define NameLogoStripStep(height, pixels) \
+    (((height) << (TEXEL_STEP_SHIFT - NAME_LOGO_STRIP_COUNT_SHIFT)) / (pixels))
 
 // Draws the shown name logos in four strips each. Until a logo flips back up,
 // its strips are drawn in reverse order with their rows mirrored, which turns
@@ -3661,7 +3668,7 @@ void DrawNameLogos(Gfx **displayListHead) {
                         0,
                         TexelCoordinate(NAME_LOGO_STRIP_ROWS),
                         TexelRunStep(SLOT_LOGO.width, drawnWidth),
-                        (SLOT_LOGO.height << 8) / drawnHeight
+                        NameLogoStripStep(SLOT_LOGO.height, drawnHeight)
                     );
                 }
                 else {
@@ -3704,7 +3711,7 @@ void DrawNameLogos(Gfx **displayListHead) {
                         0,
                         0,
                         TexelRunStep(SLOT_LOGO.width, drawnWidth),
-                        (SLOT_LOGO.height << 8) / drawnHeight
+                        NameLogoStripStep(SLOT_LOGO.height, drawnHeight)
                     );
                 }
 
