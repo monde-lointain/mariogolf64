@@ -8356,7 +8356,8 @@ const char f_LuigisGardenName[] = "Luigi's Garden";
 #define OPTION_VALUE_LEFT 142
 #define OPTION_TOGGLE_COUNT OPTIONS_CHOICE_ERASE_SAVE_DATA
 
-// The arrows either side of the chosen toggle switch frames every 5 updates
+// The arrows either side of the chosen toggle are large for 5 updates, then
+// small for 5
 #define ARROW_FRAME_DURATION 5
 #define ARROW_TIMER_PERIOD (GREEN_ARROW_FRAME_COUNT * ARROW_FRAME_DURATION)
 #define LEFT_ARROW_LEFT 125
@@ -8808,7 +8809,13 @@ void DrawOptionsScreen(Gfx **displayListHead) {
     gDPLoadTLUT_pal16(gfx++, 0, TextureAddress(ImagePalette(arrows)));
     if (g_MenuMemory.optionsChoice != OPTIONS_CHOICE_ERASE_SAVE_DATA) {
         f_OptionsArrowTimer = (f_OptionsArrowTimer + 1) % ARROW_TIMER_PERIOD;
-        frameIndex = f_OptionsArrowTimer < ARROW_FRAME_DURATION;
+        if (f_OptionsArrowTimer < ARROW_FRAME_DURATION) {
+            frameIndex = GREEN_ARROW_LARGE_FRAME;
+        }
+        else {
+            frameIndex = GREEN_ARROW_SMALL_FRAME;
+        }
+
         LoadNibbleTextureBlock(
             &gfx,
             ImageTexels(arrows) + (frameIndex * GREEN_ARROW_FRAME_SIZE),
