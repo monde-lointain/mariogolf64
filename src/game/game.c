@@ -91,6 +91,9 @@
 
 // Steps that the inset view takes to open or close fully
 #define INSET_VIEW_STEP_COUNT 8
+// The inset view's viewport, centered on the inset view, is this share of the
+// screen's size; the inset's scissor box shows only the inset's part of it
+#define INSET_VIEW_ZOOM 0.9f
 
 // The steps at which the opening and the closing inset view play their sounds
 #define INSET_VIEW_OPEN_SOUND_STEP 1
@@ -439,7 +442,7 @@ void StartGame(void) {
     g_Cameras[INSET_CAMERA].view.scissorHeight = START_INSET_HEIGHT;
     g_Cameras[INSET_CAMERA].view.unreadSettings[0] = 0;
     g_Cameras[INSET_CAMERA].view.unreadSettings[1] = 0;
-    g_Cameras[INSET_CAMERA].view.zoom = 0.9f;
+    g_Cameras[INSET_CAMERA].view.zoom = INSET_VIEW_ZOOM;
     g_Cameras[INSET_CAMERA].view.viewportCenterX =
         ViewportCenter(START_INSET_LEFT, START_INSET_WIDTH);
     g_Cameras[INSET_CAMERA].view.viewportCenterY =
@@ -3366,7 +3369,7 @@ void UpdateGame(void) {
             LARGE_INSET_VIEW_CENTER_X - (g_InsetView.step * (LARGE_INSET_VIEW_GROWTH_PER_STEP / 2));
         g_Cameras[INSET_CAMERA].view.scissorY =
             LARGE_INSET_VIEW_CENTER_Y - (g_InsetView.step * (LARGE_INSET_VIEW_GROWTH_PER_STEP / 2));
-        g_Cameras[INSET_CAMERA].view.zoom = 0.9f;
+        g_Cameras[INSET_CAMERA].view.zoom = INSET_VIEW_ZOOM;
         UpdateMenus();
         if (IsGameFlagSet(GAME_FLAG_DEBUG_MENU_VALUES)) {
             sprintf(g_PrintBuffer, "%3d", (int)f_DebugMenuValues[0]);
@@ -3554,5 +3557,5 @@ void UpdateInsetView(void) {
         (g_InsetView.step * f_InsetViewRectangle.width / (2 * INSET_VIEW_STEP_COUNT));
     g_Cameras[INSET_CAMERA].view.scissorY = f_InsetViewRectangle.centerY -
         (g_InsetView.step * f_InsetViewRectangle.height / (2 * INSET_VIEW_STEP_COUNT));
-    g_Cameras[INSET_CAMERA].view.zoom = 0.9f;
+    g_Cameras[INSET_CAMERA].view.zoom = INSET_VIEW_ZOOM;
 }
