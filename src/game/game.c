@@ -1657,6 +1657,11 @@ typedef u32 DrawMode;
 #define CLOSE_UP_NEAR_CLIP 200.0f
 #define SHORT_FAR_CLIP 500.0f
 
+// The shares of the camera's view direction in y that the billboards take
+// as they lean toward it; mini golf's stand more upright
+#define BILLBOARD_TILT_SHARE 0.5f
+#define MINI_GOLF_BILLBOARD_TILT_SHARE 0.125f
+
 // Vertices that the course drawers may add to a frame
 #define VERTEX_BUFFER_LENGTH 512
 #define EXPANSION_VERTEX_BUFFER_LENGTH 5000
@@ -2277,8 +2282,8 @@ s32 DrawGame(void) {
                         ConvertMatrixToFixed(matrices->viewingF, &matrices->viewing);
                         lookAt = courseView->lookAt;
                         if (g_GameState.isMiniGolf) {
-                            billboardTilt =
-                                (courseView->lookAt[AXIS_Y] - courseView->eye[AXIS_Y]) * 0.125f;
+                            billboardTilt = (courseView->lookAt[AXIS_Y] - courseView->eye[AXIS_Y]) *
+                                MINI_GOLF_BILLBOARD_TILT_SHARE;
                             guAlign(
                                 &matrices->billboard,
                                 0.0f,
@@ -2288,8 +2293,8 @@ s32 DrawGame(void) {
                             );
                         }
                         else {
-                            billboardTilt =
-                                (courseView->lookAt[AXIS_Y] - courseView->eye[AXIS_Y]) * 0.5f;
+                            billboardTilt = (courseView->lookAt[AXIS_Y] - courseView->eye[AXIS_Y]) *
+                                BILLBOARD_TILT_SHARE;
                             guAlign(
                                 &matrices->billboard,
                                 0.0f,
