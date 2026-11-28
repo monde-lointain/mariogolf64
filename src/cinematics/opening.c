@@ -1216,7 +1216,7 @@ Boolean UpdateOpeningCharacters(void) {
         case OPENING_CUE_MARIO_TEE_SHOT:
             SetCharacterLights();
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_TEE_SHOT_ANIMATION);
                 PlaceCueCharacter(marioTeeShotPoint, 0xF3400, 0x490000, -30);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1226,7 +1226,7 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_PEACH_CHEER:
             f_CueSlotIndex = 1;
-            if (ToggleOpeningCharacter(1, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_CHEER_ANIMATION);
                 PlaceCueCharacter(peachCheerPoint, 0xA0B58, 0x4A28BF, 80);
                 f_OpeningCue = OPENING_CUE_DONE;
@@ -1237,7 +1237,7 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_LUIGI_CHEER:
             f_CueSlotIndex = 2;
-            if (ToggleOpeningCharacter(2, OPENING_MODEL_LUIGI)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_LUIGI)) {
                 SetCharacterAnimation(f_CueSlotIndex, LUIGI_CHEER_ANIMATION);
                 PlaceCueCharacter(luigiCheerPoint, 0x1368A0, 0x49D208, 0);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1250,7 +1250,7 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(1);
             FreeCharacterSlot(2);
             f_CueSlotIndex = 3;
-            if (ToggleOpeningCharacter(3, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_TEE_SHOT_ANIMATION);
                 PlaceCueCharacter(peachTeeShotPoint, 0xF3400, 0x490000, -30);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1260,7 +1260,7 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_PLUM_CHEER:
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_PLUM)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PLUM)) {
                 SetCharacterAnimation(f_CueSlotIndex, PLUM_CHEER_ANIMATION);
                 PlaceCueCharacter(plumCheerPoint, 0xB2A34, 0x4F9800, 10);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1272,7 +1272,7 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(0);
             FreeCharacterSlot(3);
             f_CueSlotIndex = 1;
-            if (ToggleOpeningCharacter(1, OPENING_MODEL_PLUM)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PLUM)) {
                 SetCharacterAnimation(f_CueSlotIndex, PLUM_TEE_SHOT_ANIMATION);
                 PlaceCueCharacter(plumTeeShotPoint, 0xF3400, 0x490000, 0);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1282,7 +1282,7 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_MARIO_CHEER:
             f_CueSlotIndex = 2;
-            if (ToggleOpeningCharacter(2, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_CHEER_ANIMATION);
                 PlaceCueCharacter(marioCheerPoint, 0x1610CF, 0x4AFA34, 0);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1294,7 +1294,7 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(1);
             FreeCharacterSlot(2);
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_LUIGI)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_LUIGI)) {
                 SetCharacterAnimation(f_CueSlotIndex, LUIGI_TEE_SHOT_ANIMATION);
                 PlaceCueCharacter(luigiTeeShotPoint, 0xF3400, 0x490000, -45);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1305,13 +1305,13 @@ Boolean UpdateOpeningCharacters(void) {
         case OPENING_CUE_PEACH_PLUM_WALK:
             FreeCharacterSlot(0);
             f_CueSlotIndex = 1;
-            if (ToggleOpeningCharacter(1, OPENING_MODEL_PLUM)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PLUM)) {
                 SetCharacterAnimation(f_CueSlotIndex, PLUM_WALK_ANIMATION);
                 PlaceCueCharacter(plumWalkPoint, 0x29EB94, 0x26DDDA, 0);
             }
 
             f_CueSlotIndex = 2;
-            if (ToggleOpeningCharacter(2, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_WALK_ANIMATION);
                 PlaceCueCharacter(peachWalkPoint, 0x29EB94, 0x26DDDA, 0);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1323,13 +1323,13 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(1);
             FreeCharacterSlot(2);
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_WALK_ANIMATION);
                 PlaceCueCharacter(marioWalkPoint, 0x2709F8, 0x1CF4B4, 10);
             }
 
             f_CueSlotIndex = 3;
-            if (ToggleOpeningCharacter(3, OPENING_MODEL_LUIGI)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_LUIGI)) {
                 SetCharacterAnimation(f_CueSlotIndex, LUIGI_WALK_ANIMATION);
                 PlaceCueCharacter(luigiWalkPoint, 0x2709F8, 0x1CF4B4, 55);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1340,7 +1340,7 @@ Boolean UpdateOpeningCharacters(void) {
         case OPENING_CUE_MARIO_REACH_BALL:
             FreeCharacterSlot(0);
             f_CueSlotIndex = 1;
-            if (ToggleOpeningCharacter(1, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_REACH_BALL_ANIMATION);
                 PlaceCueCharacter(marioReachBallPoint, 0x2709F8, 0x1CF4B4, 10);
             }
@@ -1351,13 +1351,13 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(1);
             FreeCharacterSlot(3);
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_WAVE_ANIMATION);
                 PlaceCueCharacter(peachWavePoint, 0x2CA5D3, 0x22A928, -98);
             }
 
             f_CueSlotIndex = 2;
-            if (ToggleOpeningCharacter(2, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_RUN_ANIMATION);
                 PlaceCueCharacter(marioRunPoint, 0x2C42D6, 0x22A832, -98);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1369,13 +1369,13 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(0);
             FreeCharacterSlot(2);
             f_CueSlotIndex = 1;
-            if (ToggleOpeningCharacter(1, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_APPROACH_ANIMATION);
                 PlaceCueCharacter(peachApproachPoint, 0x2B1194, 0x249320, -98);
             }
 
             f_CueSlotIndex = 3;
-            if (ToggleOpeningCharacter(3, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_INSPECT_BALL_ANIMATION);
                 PlaceCueCharacter(marioInspectBallPoint, 0x2B1194, 0x249320, -98);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1387,13 +1387,13 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(1);
             FreeCharacterSlot(3);
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_INSPECT_BALL_ANIMATION);
                 PlaceCueCharacter(peachInspectBallPoint, 0x2B1194, 0x249320, -98);
             }
 
             f_CueSlotIndex = 2;
-            if (ToggleOpeningCharacter(2, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_STAND_AT_BALL_ANIMATION);
                 PlaceCueCharacter(marioStandAtBallPoint, 0x2B1194, 0x249320, -98);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
@@ -1404,7 +1404,7 @@ Boolean UpdateOpeningCharacters(void) {
         case OPENING_CUE_MARIO_LOOK_UP:
             FreeCharacterSlot(2);
             f_CueSlotIndex = 1;
-            ToggleOpeningCharacter(1, OPENING_MODEL_MARIO);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO);
             SetCharacterAnimation(f_CueSlotIndex, MARIO_LOOK_UP_ANIMATION);
             PlaceCueCharacter(marioLookUpPoint, 0x2B1194, 0x249320, -98);
             f_OpeningCue = OPENING_CUE_DONE;
@@ -1425,10 +1425,10 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(1);
             f_CueSlotIndex = 2;
             if (f_IsDonkeyKongShown) {
-                ToggleOpeningCharacter(2, OPENING_MODEL_DONKEY_KONG);
+                ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_DONKEY_KONG);
             }
             else {
-                ToggleOpeningCharacter(2, OPENING_MODEL_YOSHI);
+                ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_YOSHI);
             }
 
             SetAnimationSpeed(2, 0.0f);
@@ -1441,7 +1441,7 @@ Boolean UpdateOpeningCharacters(void) {
 
             PlaceCueCharacter(carrierArrivalPoint, 0x202B29, 0xCE7DA, -165);
             f_CueSlotIndex = 3;
-            ToggleOpeningCharacter(3, OPENING_MODEL_BABY_MARIO);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_BABY_MARIO);
             SetAnimationSpeed(3, 0.0f);
             if (f_IsDonkeyKongShown) {
                 SetCharacterAnimation(f_CueSlotIndex, BABY_MARIO_RIDE_DONKEY_KONG_ANIMATION);
@@ -1460,11 +1460,11 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_MARIO_PUZZLED:
             f_CueSlotIndex = 0;
-            ToggleOpeningCharacter(0, OPENING_MODEL_PEACH);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH);
             SetCharacterAnimation(f_CueSlotIndex, PEACH_COVER_MOUTH_ANIMATION);
             PlaceCueCharacter(peachCoverMouthPoint, 0x2B1194, 0x249320, -98);
             f_CueSlotIndex = 1;
-            ToggleOpeningCharacter(1, OPENING_MODEL_MARIO);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO);
             SetCharacterAnimation(f_CueSlotIndex, MARIO_SCRATCH_HEAD_ANIMATION);
             PlaceCueCharacter(marioScratchHeadPoint, 0x2B1194, 0x249320, -98);
             f_OpeningCue = OPENING_CUE_DONE;
@@ -1476,7 +1476,7 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_LUIGI_SEARCH:
             f_CueSlotIndex = 0;
-            ToggleOpeningCharacter(0, OPENING_MODEL_LUIGI);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_LUIGI);
             SetCharacterAnimation(f_CueSlotIndex, LUIGI_SEARCH_ANIMATION);
             PlaceCueCharacter(luigiSearchPoint, 0x16308C, 0x183EDA, 170);
             f_OpeningCue = OPENING_CUE_DONE;
@@ -1484,7 +1484,7 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_TOAD_FLAG:
             f_CueSlotIndex = 1;
-            ToggleOpeningCharacter(1, OPENING_MODEL_TOAD);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_TOAD);
             SetCharacterAnimation(f_CueSlotIndex, TOAD_WAVE_FLAG_ANIMATION);
             PlaceCueCharacter(toadWaveFlagPoint, 0xE3F2C, 0x1D98E6, 70);
             f_OpeningCue = OPENING_CUE_DONE;
@@ -1494,12 +1494,12 @@ Boolean UpdateOpeningCharacters(void) {
             FreeCharacterSlot(0);
             FreeCharacterSlot(1);
             f_CueSlotIndex = 2;
-            ToggleOpeningCharacter(2, OPENING_MODEL_LUIGI);
+            ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_LUIGI);
             SetCharacterAnimation(f_CueSlotIndex, LUIGI_DISMAY_ANIMATION);
             PlaceCueCharacter(luigiDismayPoint, 0x16308C, 0x183EDA, 185);
             f_LastPlacedSlotIndex = f_CueSlotIndex;
             f_CueSlotIndex = 3;
-            if (ToggleOpeningCharacter(3, OPENING_MODEL_PEACH)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PEACH)) {
                 SetCharacterAnimation(f_CueSlotIndex, PEACH_GATHER_ANIMATION);
                 PlaceCueCharacter(peachGatherPoint, 0x16806D, 0x17E632, 200);
             }
@@ -1508,13 +1508,13 @@ Boolean UpdateOpeningCharacters(void) {
             break;
         case OPENING_CUE_GATHERING:
             f_CueSlotIndex = 0;
-            if (ToggleOpeningCharacter(0, OPENING_MODEL_MARIO)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_MARIO)) {
                 SetCharacterAnimation(f_CueSlotIndex, MARIO_GATHER_ANIMATION);
                 PlaceCueCharacter(marioGatherPoint, 0x15E14D, 0x18155C, 170);
             }
 
             f_CueSlotIndex = 1;
-            if (ToggleOpeningCharacter(1, OPENING_MODEL_PLUM)) {
+            if (ToggleOpeningCharacter(f_CueSlotIndex, OPENING_MODEL_PLUM)) {
                 SetCharacterAnimation(f_CueSlotIndex, PLUM_GATHER_ANIMATION);
                 PlaceCueCharacter(plumGatherPoint, 0x166EDF, 0x1838C7, 200);
                 f_LastPlacedSlotIndex = f_CueSlotIndex;
