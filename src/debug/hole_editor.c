@@ -131,8 +131,8 @@
 #define ROUGH_NOISE_OFFSET 0x40
 // B moves it HEIGHT_STEP down or up
 #define STEP_NOISE_BIT (HEIGHT_STEP * 2)
-// The second editor pad's B lowers it by 0 or 0x10
-#define DIP_NOISE_BIT 0x10
+// The second editor pad's B raises it by 0 or 0x10, as course y grows downward
+#define BUMP_NOISE_BIT 0x10
 
 // What a frame did, kept in f_LastHeightEditKind
 enum HeightEdit {
@@ -2443,7 +2443,7 @@ void SlopeOutOfBoundsGround(void) {
 // Runs the ground height editor. On the editor pads, the D-pad moves a
 // cursor over the ground points, relative to the camera's heading, Z with
 // the stick turns the camera, and R and L zoom it. On the first pad, C-up
-// and C-down lower and raise the point (with Z, every point), C-right
+// and C-down raise and lower the point (with Z, every point), C-right
 // repeats the last height and C-left adds noise to it, and A and B add
 // noise to the point. On the second pad, C-left and C-up pick up two
 // heights and C-right and C-down move the point by their difference. The
@@ -2630,7 +2630,7 @@ void UpdateHeightEditor(void) {
         SetGroundPointHeightAndShade(
             f_HeightCursorColumn,
             f_HeightCursorRow,
-            baseHeight - (rand() & DIP_NOISE_BIT),
+            baseHeight - (rand() & BUMP_NOISE_BIT),
             EDITED_POINT_SHADE
         );
         MeasureGroundTiles();
