@@ -2018,7 +2018,7 @@ void DrawGreenArrow(
     Gfx *gfx = *displayListHead;
     s32 top;
     s32 left;
-    s32 headerSize = IMAGE_HEADER_SIZE;
+    s32 texelsOffset = PALETTED_TEXELS_OFFSET;
 
     if (blinkFrame < 0) {
         blinkFrame = 0;
@@ -2037,15 +2037,14 @@ void DrawGreenArrow(
     }
 
     gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-    gDPLoadTLUT_pal16(gfx++, 0, TextureAddress(AddressPast(image, headerSize)));
+    gDPLoadTLUT_pal16(gfx++, 0, TextureAddress(ImagePalette(image)));
     gDPLoadTextureTile_4b(
         gfx++,
-        TextureAddress(
-            AddressNumber(image) +
-            (direction * GREEN_ARROW_IMAGE_SIZE +
-                (blinkFrame * GREEN_ARROW_FRAME_SIZE +
-                    (headerSize + SMALL_PALETTE_COLOR_COUNT * PALETTE_COLOR_SIZE)))
-        ),
+        TextureAddress(ImageAt(
+            image,
+            (direction * GREEN_ARROW_IMAGE_SIZE) +
+                ((blinkFrame * GREEN_ARROW_FRAME_SIZE) + texelsOffset)
+        )),
         G_IM_FMT_CI,
         GREEN_ARROW_SIZE,
         GREEN_ARROW_SIZE,
