@@ -571,8 +571,8 @@ static s32 f_HolePaintLogics[HOLE_FILE_COURSE_COUNT][COURSE_HOLE_COUNT] = {
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 };
 static s32 f_UnusedWordAfterPaintLogics UNUSED = 0;
-// The billboard textures that cast no shadow, ending at a negative index
-static s8 f_ShadowlessTextures[] = {0x14, 0x15, 0x16, -1};
+// The billboard textures that cast no shadow, ending at NO_BILLBOARD_TEXTURE
+static s8 f_ShadowlessTextures[] = {0x14, 0x15, 0x16, NO_BILLBOARD_TEXTURE};
 static s32 f_UnusedWordsAfterShadowlessTextures[] UNUSED = {0, 0, 0};
 static s8 f_TileVertexSlots[TILE_POINT_SPAN][TILE_POINT_SPAN] = {
     {
@@ -3455,7 +3455,7 @@ void CastBillboardShadows(void) {
     f32 viewY;
     u32 alpha;
 
-    lastTextureIndex = -1;
+    lastTextureIndex = NO_BILLBOARD_TEXTURE;
     lightYaw = g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS;
     lightPitch = g_HoleSetup.conditions.lightPitch * BINARY_ANGLE_TO_RADIANS;
 
