@@ -108,9 +108,10 @@
 #define EDGE_SIDE_ON (EDGE_SIDE_POSITIVE | EDGE_SIDE_NEGATIVE)
 typedef s32 EdgeSides;
 
-// A ring's hit radius in units for each unit of its scale's x, which is 1024 at
-// full size
-#define RING_HIT_RADIUS_PER_SCALE 0.1274414f
+// A ring's hit radius in world units for each unit of its scale's x. At full
+// size it is 130.5, a little outside the middle of the ring's tube, which
+// hole_triangles.c draws at a radius of RING_RADIUS, 128.
+#define RING_HIT_RADIUS_PER_SCALE (130.5f / RING_SCALE_ONE)
 #define NO_RING_NUMBER (-1)
 // The fraction along a path that the plane hit tests return when nothing is hit
 #define NO_PLANE_HIT_FRACTION 2.0f

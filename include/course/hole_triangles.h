@@ -42,6 +42,8 @@ typedef s8 HoleTriangleKind8;
 #define RING_FACING 1
 // Only its x is used
 #define RING_SCALE 2
+// The scale's x that draws a ring at its model's size
+#define RING_SCALE_ONE 1024.0f
 
 typedef struct HoleTriangle {
     HoleTriangleKind kind;

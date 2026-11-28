@@ -57,9 +57,6 @@
 #define RingVertex(section, side) \
     ((((section) & (RING_SECTION_COUNT - 1)) * RING_SIDE_COUNT) + (side))
 
-// A ring's corners give its center, its facing and, in the third's x, its scale
-#define RING_SCALE_ONE 1024.0f
-
 // A ring triangle's corners, by axis and then by corner. The words around
 // them are never used.
 typedef struct RingCorners {
