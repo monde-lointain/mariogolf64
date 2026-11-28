@@ -1143,7 +1143,10 @@ StepFlags StepOpeningBallSimulation(BallSimulation *simulation) {
             simulation->position[AXIS_X] = startX + (fraction * simulation->velocity[AXIS_X]);
             simulation->position[AXIS_Y] = startY + (fraction * simulation->velocity[AXIS_Y]);
             simulation->position[AXIS_Z] = startZ + (fraction * simulation->velocity[AXIS_Z]);
-            substepCount += (fraction < EARLY_HIT_FRACTION) & (substepCount == 1);
+            if (fraction < EARLY_HIT_FRACTION && substepCount == 1) {
+                substepCount++;
+            }
+
             if (simulation->purpose == LAUNCH_PURPOSE_CLUB_TEST) {
                 simulation->surface = SURFACE_FAIRWAY;
             }
@@ -1287,7 +1290,10 @@ StepFlags StepOpeningBallSimulation(BallSimulation *simulation) {
             simulation->position[AXIS_X] = startX + (fraction * simulation->velocity[AXIS_X]);
             simulation->position[AXIS_Y] = startY + (fraction * simulation->velocity[AXIS_Y]);
             simulation->position[AXIS_Z] = startZ + (fraction * simulation->velocity[AXIS_Z]);
-            substepCount += (fraction < EARLY_HIT_FRACTION) & (substepCount == 1);
+            if (fraction < EARLY_HIT_FRACTION && substepCount == 1) {
+                substepCount++;
+            }
+
             if (simulation->purpose == LAUNCH_PURPOSE_CLUB_TEST) {
                 simulation->surface = SURFACE_FAIRWAY;
             }

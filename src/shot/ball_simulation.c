@@ -1153,7 +1153,10 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                 startY + (fraction * TRIANGLE_HIT_STEP_SHARE * velocity[AXIS_Y]);
             simulation->position[AXIS_Z] =
                 startZ + (fraction * TRIANGLE_HIT_STEP_SHARE * velocity[AXIS_Z]);
-            substepCount += (fraction < EARLY_HIT_FRACTION) & (substepCount == 1);
+            if (fraction < EARLY_HIT_FRACTION && substepCount == 1) {
+                substepCount++;
+            }
+
             if (simulation->purpose == LAUNCH_PURPOSE_CLUB_TEST) {
                 simulation->surface = SURFACE_FAIRWAY;
             }
@@ -1358,7 +1361,10 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                 GetTrianglePlane(&triangle, &plane);
             }
 
-            substepCount += (fraction < EARLY_HIT_FRACTION) & (substepCount == 1);
+            if (fraction < EARLY_HIT_FRACTION && substepCount == 1) {
+                substepCount++;
+            }
+
             if (simulation->purpose != LAUNCH_PURPOSE_CLUB_TEST &&
                 speed >= KilometersPerHour(5) &&
                 !g_GameState.isMiniGolf) {
