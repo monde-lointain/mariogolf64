@@ -275,11 +275,15 @@ GroupHoleResult GetGroupHoleResult(GroupPlayerMark *playerResults) {
                 tieCount = 0;
             }
             else {
-                tieCount += (bestScore == GetNetScore(playerIndex));
+                if (bestScore == GetNetScore(playerIndex)) {
+                    tieCount++;
+                }
             }
         }
         else {
-            outCount += (g_Players[playerIndex].holeStatus == HOLE_STATUS_OUT);
+            if (g_Players[playerIndex].holeStatus == HOLE_STATUS_OUT) {
+                outCount++;
+            }
         }
     }
 
