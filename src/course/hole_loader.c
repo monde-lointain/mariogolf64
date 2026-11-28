@@ -87,11 +87,11 @@
 #define LOADER_THREAD_ID 10
 #define LOADER_THREAD_PRIORITY 20
 
-// The Koopa Park hole whose high ground is not faded
+// The Koopa Park hole whose low ground is not faded
 #define KOOPA_PARK_UNFADED_HOLE_INDEX 7
-// Whether a course's high ground fades partway toward white; Boo Valley's
+// Whether a course's low ground fades partway toward white; Boo Valley's
 // fades fully
-#define IsHighGroundFadedCourse(courseRecordIndex) \
+#define IsLowGroundFadedCourse(courseRecordIndex) \
     ((courseRecordIndex) == COURSE_RECORD_TOAD_HIGHLANDS || \
         (courseRecordIndex) == COURSE_RECORD_KOOPA_PARK || \
         (courseRecordIndex) == COURSE_RECORD_YOSHIS_ISLAND || \
@@ -673,34 +673,34 @@ void RunLoaderThread(void) {
         }
 
         if (IsGameFlagSet(GAME_FLAG_NEXT_COURSE_FIRST_HOLE) && g_GameState.holeIndex == 0) {
-            SetGameFlag(GAME_FLAG_FADE_HIGH_GROUND);
+            SetGameFlag(GAME_FLAG_FADE_LOW_GROUND);
         }
         else {
-            ClearGameFlag(GAME_FLAG_FADE_HIGH_GROUND);
+            ClearGameFlag(GAME_FLAG_FADE_LOW_GROUND);
         }
 
         ClearGameFlag(GAME_FLAG_HOLE_LOADED);
         if (courseRecordIndex == COURSE_RECORD_BOO_VALLEY) {
-            SetGameFlag(GAME_FLAG_FADE_HIGH_GROUND);
-            SetGameFlag(GAME_FLAG_FADE_HIGH_GROUND_FULLY);
+            SetGameFlag(GAME_FLAG_FADE_LOW_GROUND);
+            SetGameFlag(GAME_FLAG_FADE_LOW_GROUND_FULLY);
         }
         else {
-            if (IsHighGroundFadedCourse(courseRecordIndex)) {
-                SetGameFlag(GAME_FLAG_FADE_HIGH_GROUND);
+            if (IsLowGroundFadedCourse(courseRecordIndex)) {
+                SetGameFlag(GAME_FLAG_FADE_LOW_GROUND);
             }
             else {
-                ClearGameFlag(GAME_FLAG_FADE_HIGH_GROUND);
+                ClearGameFlag(GAME_FLAG_FADE_LOW_GROUND);
             }
 
-            ClearGameFlag(GAME_FLAG_FADE_HIGH_GROUND_FULLY);
+            ClearGameFlag(GAME_FLAG_FADE_LOW_GROUND_FULLY);
         }
 
         if (courseRecordIndex == COURSE_RECORD_KOOPA_PARK &&
             g_GameState.holeIndex == KOOPA_PARK_UNFADED_HOLE_INDEX) {
-            SetGameFlag(GAME_FLAG_NO_HIGH_GROUND_FADE);
+            SetGameFlag(GAME_FLAG_NO_LOW_GROUND_FADE);
         }
         else {
-            ClearGameFlag(GAME_FLAG_NO_HIGH_GROUND_FADE);
+            ClearGameFlag(GAME_FLAG_NO_LOW_GROUND_FADE);
         }
 
         osSyncPrintf("MP1\n");

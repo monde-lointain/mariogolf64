@@ -3749,20 +3749,21 @@ void GetGroundLightColors(GroundLightColor *light, GroundLightColor *shade) {
 #define LIGHT_OFFSET_LENGTH 4.5f
 // The light's color is in fractions of full brightness of this many bits
 #define LIGHT_COLOR_FRACTION_BITS 5
-// How much a unit of height fades the ground toward white
-#define HEIGHT_FADE_SCALE 0.008f
-#define HEIGHT_FADE_LIMIT 0.25f
-#define HEIGHT_FADE_FULL 1.0f
+// How much each unit of depth below zero fades the ground toward white
+#define DEPTH_FADE_SCALE 0.008f
+#define DEPTH_FADE_LIMIT 0.25f
+#define DEPTH_FADE_FULL 1.0f
 
 // The light's color for each slope, a channel per word
 #define SLOPE_LIGHT_WORD_COUNT 4
 
 // Lights the ground tiles' map texels by the slope of the ground along the
 // light's yaw, from the heights that DrawBandHeights draws a band at a time.
-// Texels at heights below 0 are only lit. When GAME_FLAG_FADE_HIGH_GROUND is
-// set, the others also fade toward white with height: up to HEIGHT_FADE_LIMIT,
-// fully when GAME_FLAG_FADE_HIGH_GROUND_FULLY is set, or not at all when
-// GAME_FLAG_NO_HIGH_GROUND_FADE is set.
+// Texels of ground above the course's zero height, where y is negative as
+// course y grows downward, are only lit. When GAME_FLAG_FADE_LOW_GROUND is
+// set, the others also fade toward white with depth: up to DEPTH_FADE_LIMIT,
+// fully when GAME_FLAG_FADE_LOW_GROUND_FULLY is set, or not at all when
+// GAME_FLAG_NO_LOW_GROUND_FADE is set.
 void ShadeGroundTiles(void) {
     s32 unused[20] UNUSED;
     GroundLightColor light = {24, 22, 16};
@@ -3783,7 +3784,7 @@ void ShadeGroundTiles(void) {
         u16 alpha;
     } shaded;
 
-    Boolean8 isHighGroundFaded;
+    Boolean8 isLowGroundFaded;
     Boolean8 isFadeUnlimited;
     Boolean8 isFadeDisabled;
     s16(*heightRows)[MAP_COLUMN_COUNT];
@@ -3818,9 +3819,9 @@ void ShadeGroundTiles(void) {
     s32 fadeWeight;
     s32 keptWeight;
 
-    isHighGroundFaded = IsGameFlagSet(GAME_FLAG_FADE_HIGH_GROUND);
-    isFadeUnlimited = IsGameFlagSet(GAME_FLAG_FADE_HIGH_GROUND_FULLY);
-    isFadeDisabled = IsGameFlagSet(GAME_FLAG_NO_HIGH_GROUND_FADE);
+    isLowGroundFaded = IsGameFlagSet(GAME_FLAG_FADE_LOW_GROUND);
+    isFadeUnlimited = IsGameFlagSet(GAME_FLAG_FADE_LOW_GROUND_FULLY);
+    isFadeDisabled = IsGameFlagSet(GAME_FLAG_NO_LOW_GROUND_FADE);
     heightRows = (s16(*)[MAP_COLUMN_COUNT])HOLE_FILE_BUFFER;
     fadeColor.red = TEXEL_CHANNEL_MAX;
     fadeColor.green = TEXEL_CHANNEL_MAX;
@@ -3993,11 +3994,11 @@ void ShadeGroundTiles(void) {
                     shaded.alpha = texelColor & TEXEL_ALPHA_MASK;
 
                     // The height test is always true here
-                    if (*heights >= 0 && isHighGroundFaded) {
-                        fade = *heights * HEIGHT_FADE_SCALE;
+                    if (*heights >= 0 && isLowGroundFaded) {
+                        fade = *heights * DEPTH_FADE_SCALE;
                         // Each limited branch clamps the fade itself
                         if (isFadeUnlimited) {
-                            fadeLimit = HEIGHT_FADE_FULL;
+                            fadeLimit = DEPTH_FADE_FULL;
                             if (fade >= fadeLimit) {
                                 fade = fadeLimit;
                             }
@@ -4006,7 +4007,7 @@ void ShadeGroundTiles(void) {
                             fade = 0.0f;
                         }
                         else {
-                            fadeLimit = HEIGHT_FADE_LIMIT;
+                            fadeLimit = DEPTH_FADE_LIMIT;
                             if (fade >= fadeLimit) {
                                 fade = fadeLimit;
                             }

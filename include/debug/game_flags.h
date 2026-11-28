@@ -189,10 +189,10 @@
 // module; they read their resources again instead
 #define GAME_FLAG_STAY_IN_MENUS 0x2E
 
-// How ShadeGroundTiles fades the ground above height 0 toward white
-#define GAME_FLAG_FADE_HIGH_GROUND 0x12
-#define GAME_FLAG_FADE_HIGH_GROUND_FULLY 0x60
-#define GAME_FLAG_NO_HIGH_GROUND_FADE 0x69
+// How ShadeGroundTiles whitens the ground below the course's zero height
+#define GAME_FLAG_FADE_LOW_GROUND 0x12
+#define GAME_FLAG_FADE_LOW_GROUND_FULLY 0x60
+#define GAME_FLAG_NO_LOW_GROUND_FADE 0x69
 
 // Has the character select show each character's alternate face animation
 #define GAME_FLAG_ALTERNATE_SELECT_FACES 0x64
