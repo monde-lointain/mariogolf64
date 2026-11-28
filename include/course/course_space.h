@@ -44,15 +44,15 @@ typedef s32 CoursePoint[AXIS_COUNT];
         (((edgeU) * (offsetV)) - ((edgeV) * (offsetU)))
 #endif
 
-// Course point units in a yard, a foot and a meter
-#define UNITS_PER_YARD 14045.184f
-#define UNITS_PER_FOOT 4681.728f
+// Course point units in a meter, a yard and a foot. A yard is 0.9144 m.
 #define UNITS_PER_METER 15360.0f
+#define UNITS_PER_YARD (0.9144f * UNITS_PER_METER)
+#define FEET_PER_YARD 3
+#define UNITS_PER_FOOT (UNITS_PER_YARD / FEET_PER_YARD)
 // Short distances are given as float tenths of a meter times this
 #define UNITS_PER_DECIMETER (UNITS_PER_METER / 10)
-#define YARDS_PER_UNIT 0.00007119878f
-#define METERS_PER_UNIT 0.00006510417f
-#define FEET_PER_YARD 3
+#define YARDS_PER_UNIT (1.0f / UNITS_PER_YARD)
+#define METERS_PER_UNIT (1.0f / UNITS_PER_METER)
 
 // What a falling ball or creature gains in downward speed each frame, in
 // course units a frame
