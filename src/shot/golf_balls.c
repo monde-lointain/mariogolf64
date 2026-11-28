@@ -87,8 +87,8 @@
 // An afterimage is left each time the ball moves this far, in world units per
 // course unit of the ball's radius: a tenth of the radius while fast, six
 // tenths otherwise
-#define FAST_AFTERIMAGE_SPACING 0.00009765625f
-#define AFTERIMAGE_SPACING 0.0005859375f
+#define FAST_AFTERIMAGE_SPACING (0.1f * COURSE_TO_WORLD_SCALE)
+#define AFTERIMAGE_SPACING (0.6f * COURSE_TO_WORLD_SCALE)
 // In the cup view, afterimages are drawn twice as far from the cup, and pulled
 // back by half when it closes
 #define CUP_VIEW_AFTERIMAGE_UNZOOM 0.5f
