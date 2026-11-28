@@ -377,6 +377,8 @@ FILE_STATIC Gfx f_DisplayLists[DRAW_BUFFER_COUNT][DISPLAY_LIST_LENGTH];
 #define START_INSET_TOP 96
 #define START_INSET_WIDTH 128
 #define START_INSET_HEIGHT 64
+// The inset camera's field of view as the game starts
+#define START_INSET_FIELD_OF_VIEW 60.0f
 
 void StartGame(void) {
     g_MapCamera.view.eye[AXIS_X] = 0.0f;
@@ -448,7 +450,7 @@ void StartGame(void) {
     g_Cameras[INSET_CAMERA].view.viewportCenterY =
         ViewportCenter(START_INSET_TOP, START_INSET_HEIGHT);
     g_Cameras[INSET_CAMERA].view.drawFlags = 0;
-    g_Cameras[INSET_CAMERA].view.fieldOfView = 60.0f;
+    g_Cameras[INSET_CAMERA].view.fieldOfView = START_INSET_FIELD_OF_VIEW;
     osViSetSpecialFeatures(VI_FEATURES);
     ClearDebugText();
     LoadTextAssets();
