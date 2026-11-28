@@ -1208,7 +1208,7 @@ void InitTerrainTextures(void) {
         tile = &g_WorkArea.hole.tiles[tileIndex];
         g_GroundTileHeightRanges[tileIndex] = 1.0f;
         tile->detail = GROUND_DETAIL_MEDIUM;
-        tile->midpointBlockIndex = -1;
+        tile->midpointBlockIndex = NO_MIDPOINT_BLOCK;
         tile->extraPassCount = 0;
         // Fills the image's first texels as if its rows were unpadded
         for (texelRow = 0; texelRow < GROUND_TILE_TEXEL_SPAN; texelRow++) {

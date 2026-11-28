@@ -132,6 +132,10 @@ enum GroundDetail {
 
 typedef s32 GroundDetail;
 
+// The midpointBlockIndex of a tile with no midpoints. The code tests for any
+// negative index.
+#define NO_MIDPOINT_BLOCK (-1)
+
 typedef struct GroundTile {
     u16 texels[GROUND_TILE_TEXEL_ROW_COUNT][GROUND_TILE_TEXEL_ROW_LENGTH]; // RGBA16
     s16 extraPassCount; // Positive to draw the tile again over itself; the game only clears it
@@ -139,7 +143,7 @@ typedef struct GroundTile {
     u16 mirroredCells;
     GroundDetail detail; // How finely the tile is drawn this frame, negative when hidden
     Vec3 center; // The tile's middle grid vertex
-    s32 midpointBlockIndex; // Negative when the tile has no midpoints
+    s32 midpointBlockIndex; // NO_MIDPOINT_BLOCK when the tile has no midpoints
     u8 unusedAfterMidpointBlock[0xA00 - 0x9A8];
 } GroundTile;
 
