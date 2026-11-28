@@ -68,11 +68,6 @@ typedef s32 ClubPanelState;
 #define INITIAL_CLUB_PANEL_DEBUG_VALUE (-2)
 
 // The bar that shows the lie's span below the gauge
-#define SPAN_BAR_X 38.0f
-#define SPAN_BAR_Y (-103.0f)
-#define SPAN_BAR_Z (-100.0f)
-#define SPAN_BAR_SCALE_PER_SPAN 0.032857146f
-#define SPAN_BAR_THICKNESS 0.1f
 #define SPAN_BAR_VERTEX_COUNT 8
 
 // The shot mode's name
@@ -360,6 +355,14 @@ Boolean IsShotModeChangeDone(void) {
 // The markers pulse at a twelfth of a turn per frame
 #define MARKER_PULSE_STEP (M_PI / 6)
 #define MARKER_PULSE_LEVEL 100.0
+
+// The span bar is drawn under the screen's orthographic projection, whose
+// origin is the screen's center, and is centered on an empty gauge's marker
+#define SPAN_BAR_X (GAUGE_EMPTY_X + (GAUGE_MARKER_WIDTH / 2) - (SCREEN_WIDTH / 2))
+#define SPAN_BAR_Y (-103.0f)
+#define SPAN_BAR_Z (-100.0f)
+#define SPAN_BAR_SCALE_PER_SPAN 0.032857146f
+#define SPAN_BAR_THICKNESS 0.1f
 
 // Draws the power gauge, its markers, and the bar for the lie's span
 void DrawClubPanel(Gfx **displayListHead) {
