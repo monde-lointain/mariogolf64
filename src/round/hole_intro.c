@@ -52,12 +52,13 @@
 static s32 f_IntroFrame = 0;
 // How far in front of the ball the camera is; negative when behind it
 static f32 f_IntroCameraDistance = 0.0f;
-// How far above the ball the camera is; negative values are above
+// Added to the ball's height, so negative values are above it, as course y
+// grows downward
 static f32 f_IntroCameraHeight = 0.0f;
 
 // Places the camera for the start of the hole intro: the look-at point goes
-// under the ball, and the eye behind the ball and above it, looking along the
-// shot's heading on the first hole and against it on the others.
+// just above the ball, and the eye behind the ball and above it, looking along
+// the shot's heading on the first hole and against it on the others.
 void StartHoleIntroCamera(void) {
     f_IntroFrame = 0;
     f_IntroCameraDistance = INTRO_CAMERA_START_DISTANCE;
