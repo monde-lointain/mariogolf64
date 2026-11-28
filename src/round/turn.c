@@ -3368,7 +3368,7 @@ void UpdateTurns(void) {
                     SetCharacterFrontCulling(0, TRUE);
                 }
 
-                SetCharacterLighting(0, 1);
+                SetCharacterLighting(0, CHARACTER_LIGHTING_SCENE);
                 ClearGameFlag(GAME_FLAG_FAST_FLIGHT);
                 StartPlayerShot(playerIndex);
                 f_ShotLaunch.heading = g_CurrentShot.heading;
@@ -4870,7 +4870,7 @@ void UpdateTurns(void) {
                     LoadCharacter(0, characterIndex + CHARACTER_COUNT, paletteIndex);
                 }
 
-                SetCharacterLighting(0, 1);
+                SetCharacterLighting(0, CHARACTER_LIGHTING_SCENE);
                 memset(&g_RoundHud, 0, sizeof(g_RoundHud));
                 if (!g_TurnBallSimulation.isHoledOut) {
                     PlaySong(SONG_HOLE_LOST, 0);
@@ -5286,7 +5286,7 @@ void UpdateTurns(void) {
                     ConsiderReactionSpot(g_Players[outPlayer].ballPosition);
                     ConsiderReactionSpot(g_HoleSetup.cupPosition);
                     ConsiderReactionSpot(g_HoleSetup.teePosition);
-                    SetCharacterLighting(0, 1);
+                    SetCharacterLighting(0, CHARACTER_LIGHTING_SCENE);
                     memset(&g_RoundHud, 0, sizeof(g_RoundHud));
                     StartReaction(0, g_Players[outPlayer].characterIndex, REACTION_ANIMATION_BOGEY);
                     SetCharacterAnimation(0, REACTION_ANIMATION_BOGEY);
