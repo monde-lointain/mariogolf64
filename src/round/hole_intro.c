@@ -22,8 +22,8 @@
 
 #define INTRO_CAMERA_START_DISTANCE (-768000.0f)
 #define INTRO_CAMERA_START_HEIGHT (-153600.0f)
-// The look-at point sits this far below the ball
-#define INTRO_LOOK_AT_DROP 17664.0f
+// The look-at point sits this far above the ball
+#define INTRO_LOOK_AT_RISE 17664.0f
 // Before the intro moves, the camera is this far behind and above the ball
 #define INTRO_CAMERA_FIRST_DISTANCE (-300.0f)
 #define INTRO_CAMERA_FIRST_HEIGHT (-0x1E000)
@@ -65,7 +65,7 @@ void StartHoleIntroCamera(void) {
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_X] =
         g_CurrentShot.ballPosition[AXIS_X] * COURSE_TO_WORLD_SCALE;
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Y] =
-        (g_CurrentShot.ballPosition[AXIS_Y] - INTRO_LOOK_AT_DROP) * COURSE_TO_WORLD_SCALE;
+        (g_CurrentShot.ballPosition[AXIS_Y] - INTRO_LOOK_AT_RISE) * COURSE_TO_WORLD_SCALE;
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Z] =
         g_CurrentShot.ballPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
     if (g_GameState.holeIndex == GetFirstHoleIndex()) {
@@ -144,7 +144,7 @@ Boolean UpdateHoleIntroCamera(void) {
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_X] =
         g_CurrentShot.ballPosition[AXIS_X] * COURSE_TO_WORLD_SCALE;
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Y] =
-        (g_CurrentShot.ballPosition[AXIS_Y] - INTRO_LOOK_AT_DROP) * COURSE_TO_WORLD_SCALE;
+        (g_CurrentShot.ballPosition[AXIS_Y] - INTRO_LOOK_AT_RISE) * COURSE_TO_WORLD_SCALE;
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Z] =
         g_CurrentShot.ballPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
     offset[AXIS_X] = -sinf(heading) * f_IntroCameraDistance * COURSE_TO_WORLD_SCALE;

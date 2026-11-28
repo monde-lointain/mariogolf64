@@ -306,16 +306,16 @@ static const char f_UnusedFloatFormat[] = "            %f";
 #define FLYOVER_DISTANCE_SCALE 1536.0f
 #define FLYOVER_HEIGHT_APPROACH 200.0f
 #define FLYOVER_HEIGHT_SCALE 1.5f
-// The inset camera looks at a point below the cup from this far and this much
-// higher
-#define FLYOVER_INSET_LOOK_AT_DROP 15360.0f
+// The inset camera looks at a point this far above the cup, from this far away
+// and this much higher than the point
+#define FLYOVER_INSET_LOOK_AT_RISE 15360.0f
 #define FLYOVER_INSET_DISTANCE 184320.0f
 #define FLYOVER_INSET_EYE_RISE 75.0f
 
 #define STRONG_WIND_SPEED 6
 
-// How far below the ball the look-at point settles, in world units
-#define LOOK_AT_DROP 19.650002f
+// How far above the ball the look-at point settles, in world units
+#define LOOK_AT_RISE 19.650002f
 // The fractions of the way to the ball that the look-at point eases each frame
 #define LOOK_AT_EASE_FRACTION 0.2f
 #define LOOK_AT_HEIGHT_EASE_FRACTION 0.5f
@@ -1337,9 +1337,9 @@ void EaseLookAtFlyingBall(void) {
     }
 }
 
-// Eases the look-at point toward a point drop below the ball, unless it is
+// Eases the look-at point toward a point rise above the ball, unless it is
 // landing.
-void EaseLookAtBelowBall(f32 drop) {
+void EaseLookAtAboveBall(f32 rise) {
     f32 offsetX;
     f32 offsetY;
     f32 offsetZ;
@@ -1348,7 +1348,7 @@ void EaseLookAtBelowBall(f32 drop) {
     if (!IsBallLanding()) {
         targetCoordinate = f_FlightBallPosition[AXIS_X] * COURSE_TO_WORLD_SCALE;
         offsetX = targetCoordinate - f_LookAtPoint[AXIS_X];
-        targetCoordinate = (f_FlightBallPosition[AXIS_Y] - drop) * COURSE_TO_WORLD_SCALE;
+        targetCoordinate = (f_FlightBallPosition[AXIS_Y] - rise) * COURSE_TO_WORLD_SCALE;
         offsetY = targetCoordinate - f_LookAtPoint[AXIS_Y];
         targetCoordinate = f_FlightBallPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
         offsetZ = targetCoordinate - f_LookAtPoint[AXIS_Z];
@@ -1369,7 +1369,7 @@ void EaseLookAtPoint(Radians yaw UNUSED) {
 
     targetCoordinate = f_FlightBallPosition[AXIS_X] * COURSE_TO_WORLD_SCALE;
     offsetX = targetCoordinate - f_LookAtPoint[AXIS_X];
-    targetCoordinate = (f_FlightBallPosition[AXIS_Y] * COURSE_TO_WORLD_SCALE) - LOOK_AT_DROP;
+    targetCoordinate = (f_FlightBallPosition[AXIS_Y] * COURSE_TO_WORLD_SCALE) - LOOK_AT_RISE;
     offsetY = targetCoordinate - f_LookAtPoint[AXIS_Y];
     targetCoordinate = f_FlightBallPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
     offsetZ = targetCoordinate - f_LookAtPoint[AXIS_Z];
@@ -1718,7 +1718,7 @@ Boolean StepHoleFlyover(void) {
     g_Cameras[MAIN_CAMERA].view.eye[AXIS_Z] =
         g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Z] + (offset[AXIS_Z] * COURSE_TO_WORLD_SCALE);
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Y] =
-        (g_HoleSetup.cupPosition[AXIS_Y] - FLYOVER_INSET_LOOK_AT_DROP) * COURSE_TO_WORLD_SCALE;
+        (g_HoleSetup.cupPosition[AXIS_Y] - FLYOVER_INSET_LOOK_AT_RISE) * COURSE_TO_WORLD_SCALE;
     g_Cameras[INSET_CAMERA].view.lookAt[AXIS_Z] =
         g_HoleSetup.cupPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
     offset[AXIS_X] = sinf(yaw) * FLYOVER_INSET_DISTANCE;
@@ -2045,7 +2045,7 @@ void PlaceFlightCamera(s32 step) {
                 f_LookAtPoint[AXIS_Y] -= BEHIND_LOOK_AT_RISE;
             }
 
-            EaseLookAtBelowBall(BEHIND_LOOK_AT_EASED_RISE);
+            EaseLookAtAboveBall(BEHIND_LOOK_AT_EASED_RISE);
             break;
         case FLIGHT_CAMERA_SIDE_OF_FLIGHT:
             if (f_IsCameraKindNew == TRUE) {
