@@ -26,7 +26,7 @@
 
 #define PLANE_TILE_SIZE 16
 
-static Vtx f_TexturePlaneVertices[6] = {
+static Vtx f_TexturePlaneVertices[] = {
     {{{0, 0, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xBF}}},
     {{{4096, 0, 0}, 0, {0x3FFF, 0}, {0xFF, 0xFF, 0xFF, 0xBF}}},
     {{{0, 0, 4096}, 0, {0, 0x3FFF}, {0xFF, 0xFF, 0xFF, 0xBF}}},
