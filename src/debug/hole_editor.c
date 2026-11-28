@@ -210,12 +210,15 @@ typedef s32 TriangleEdit;
 
 // UpdateWallEditor's wall editor
 #define WALL_TRIANGLE_COUNT 2
-// Corners 0 and 1; the others follow them
-#define WALL_BOTTOM_CORNER_COUNT 2
-#define WALL_TOP_CORNER 2
+// Corners 0 and 1, along the wall's top edge; the others follow them
+#define WALL_TOP_CORNER_COUNT 2
+#define WALL_BOTTOM_CORNER 2
+// Course y grows downward, so a wall's bottom corners are WALL_HEIGHT more than
+// its top ones
 #define WALL_HEIGHT 24.0f
-// How far a dropped wall reaches below the ground
-#define WALL_SINK_DEPTH (12 << WORLD_TO_COURSE_SHIFT)
+// How far above the ground a dropped wall's top edge goes; the rest of
+// WALL_HEIGHT reaches below the ground
+#define WALL_TOP_RISE (12 << WORLD_TO_COURSE_SHIFT)
 // Also the ball's flagstick hit
 #define WALL_LIMIT_SOUND 0xE
 #define WALL_LIMIT_SOUND_CHANNEL 11
@@ -2101,7 +2104,7 @@ void UpdateWallEditor(void) {
     }
 
     if (g_MenuControllerData[EDITOR_CONTROLLER].button & B_BUTTON) {
-        f_WallCornerIndex = (f_WallCornerIndex + 1) % WALL_BOTTOM_CORNER_COUNT;
+        f_WallCornerIndex = (f_WallCornerIndex + 1) % WALL_TOP_CORNER_COUNT;
     }
 
     PrintDebugHex(editKind, TRIANGLE_TEXT_COLUMN, EDIT_KIND_TEXT_ROW);
@@ -2136,10 +2139,10 @@ void UpdateWallEditor(void) {
                     s32 height = (GetGroundHeight(
                                       WorldToCourse(vertex->ob[AXIS_X]),
                                       WorldToCourse(vertex->ob[AXIS_Z])
-                                  ) - WALL_SINK_DEPTH) *
+                                  ) - WALL_TOP_RISE) *
                         (1.0f / (1 << WORLD_TO_COURSE_SHIFT));
 
-                    if (corner == WALL_TOP_CORNER) {
+                    if (corner == WALL_BOTTOM_CORNER) {
                         height += WALL_HEIGHT;
                         vertex->ob[AXIS_Y] = height;
                     }
@@ -2163,20 +2166,20 @@ void UpdateWallEditor(void) {
                 &g_WorkArea.hole.triangles[f_WallTriangleIndex + 1].vertices[corner].v;
         }
 
-        // The first triangle's top corner stands over its first corner; the second
-        // fills in the rest
-        corners[WALL_TOP_CORNER]->ob[AXIS_X] = corners[0]->ob[AXIS_X];
-        corners[WALL_TOP_CORNER]->ob[AXIS_Z] = corners[0]->ob[AXIS_Z];
-        corners[WALL_TOP_CORNER]->ob[AXIS_Y] = corners[0]->ob[AXIS_Y] + WALL_HEIGHT;
+        // The first triangle's bottom corner hangs under its first corner; the
+        // second fills in the rest
+        corners[WALL_BOTTOM_CORNER]->ob[AXIS_X] = corners[0]->ob[AXIS_X];
+        corners[WALL_BOTTOM_CORNER]->ob[AXIS_Z] = corners[0]->ob[AXIS_Z];
+        corners[WALL_BOTTOM_CORNER]->ob[AXIS_Y] = corners[0]->ob[AXIS_Y] + WALL_HEIGHT;
         nextCorners[0]->ob[AXIS_X] = corners[1]->ob[AXIS_X];
         nextCorners[0]->ob[AXIS_Y] = corners[1]->ob[AXIS_Y];
         nextCorners[0]->ob[AXIS_Z] = corners[1]->ob[AXIS_Z];
         nextCorners[1]->ob[AXIS_X] = corners[1]->ob[AXIS_X];
         nextCorners[1]->ob[AXIS_Y] = corners[1]->ob[AXIS_Y] + WALL_HEIGHT;
         nextCorners[1]->ob[AXIS_Z] = corners[1]->ob[AXIS_Z];
-        nextCorners[2]->ob[AXIS_X] = corners[WALL_TOP_CORNER]->ob[AXIS_X];
-        nextCorners[2]->ob[AXIS_Y] = corners[WALL_TOP_CORNER]->ob[AXIS_Y];
-        nextCorners[2]->ob[AXIS_Z] = corners[WALL_TOP_CORNER]->ob[AXIS_Z];
+        nextCorners[2]->ob[AXIS_X] = corners[WALL_BOTTOM_CORNER]->ob[AXIS_X];
+        nextCorners[2]->ob[AXIS_Y] = corners[WALL_BOTTOM_CORNER]->ob[AXIS_Y];
+        nextCorners[2]->ob[AXIS_Z] = corners[WALL_BOTTOM_CORNER]->ob[AXIS_Z];
         PrepareHoleTriangles();
     }
 
