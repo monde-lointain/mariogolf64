@@ -2353,10 +2353,7 @@ s32 DrawGame(void) {
                                     SCREEN_WIDTH,
                                     TextureAddress(f_SavedFrameBuffer)
                                 );
-                                gDPSetFillColor(
-                                    g_DisplayListHead++,
-                                    GPACK_ZDZ(G_MAXFBZ, 0) << 16 | GPACK_ZDZ(G_MAXFBZ, 0)
-                                );
+                                gDPSetFillColor(g_DisplayListHead++, FillDepth16(G_MAXFBZ, 0));
                                 gDPFillRectangle(
                                     g_DisplayListHead++,
                                     0,
@@ -2397,10 +2394,7 @@ s32 DrawGame(void) {
                                 SCREEN_WIDTH,
                                 TextureAddress(nuGfxZBuffer)
                             );
-                            gDPSetFillColor(
-                                g_DisplayListHead++,
-                                GPACK_ZDZ(G_MAXFBZ, 0) << 16 | GPACK_ZDZ(G_MAXFBZ, 0)
-                            );
+                            gDPSetFillColor(g_DisplayListHead++, FillDepth16(G_MAXFBZ, 0));
                             gDPFillRectangle(
                                 g_DisplayListHead++,
                                 0,
@@ -2447,10 +2441,7 @@ s32 DrawGame(void) {
                                     SCREEN_WIDTH,
                                     TextureAddress(nuGfxZBuffer)
                                 );
-                                gDPSetFillColor(
-                                    g_DisplayListHead++,
-                                    GPACK_ZDZ(0, 0) << 16 | GPACK_ZDZ(0, 0)
-                                );
+                                gDPSetFillColor(g_DisplayListHead++, FillDepth16(0, 0));
                                 gDPFillRectangle(
                                     g_DisplayListHead++,
                                     g_Cameras[INSET_CAMERA].view.scissorX,
@@ -2490,10 +2481,7 @@ s32 DrawGame(void) {
                                 SCREEN_WIDTH,
                                 TextureAddress(nuGfxZBuffer)
                             );
-                            gDPSetFillColor(
-                                g_DisplayListHead++,
-                                GPACK_ZDZ(G_MAXFBZ, 0) << 16 | GPACK_ZDZ(G_MAXFBZ, 0)
-                            );
+                            gDPSetFillColor(g_DisplayListHead++, FillDepth16(G_MAXFBZ, 0));
                             gDPFillRectangle(
                                 g_DisplayListHead++,
                                 g_Cameras[INSET_CAMERA].view.scissorX,

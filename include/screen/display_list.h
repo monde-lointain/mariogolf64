@@ -86,6 +86,8 @@ static inline void SetLightColor(Light *light, s32 red, s32 green, s32 blue) {
 // as the RDP fills two pixels at a time
 #define FillColor16(red, green, blue, alpha) \
     (GPACK_RGBA5551(red, green, blue, alpha) << 16 | GPACK_RGBA5551(red, green, blue, alpha))
+// A fill color for the depth buffer: the depth and its slope in both halves
+#define FillDepth16(depth, slope) (GPACK_ZDZ(depth, slope) << 16 | GPACK_ZDZ(depth, slope))
 
 // A render mode that draws opaque, passing the color through the blender,
 // but keeps the alpha as coverage so that antialiasing smooths the edges
