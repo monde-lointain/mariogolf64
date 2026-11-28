@@ -3865,7 +3865,9 @@ void WriteClubParameters(void) {
 // Test-fires the club in each shot mode until its power carries it the
 // mode's reach, closing in by interpolating between the shortest and longest
 // results, then sets the deflection from where the last test shot landed.
-// InterpolatePower is a nested function, a GNU C extension.
+// Until a test shot has fallen on each side of the reach, a long shot cuts the
+// power by a quarter and a short one raises it by half. InterpolatePower is a
+// nested function, a GNU C extension.
 void GenerateClub(ClubIndex clubIndex) {
     BallSimulation simulation;
     Club *club;
@@ -4112,8 +4114,9 @@ void InitClubs(void) {
 
 // Returns the putter power for a putt of the fraction, out of
 // LAUNCH_POWER_MAX, of the shot mode's reach. With GAME_FLAG_GENERATE_CLUBS
-// set, it is found by test-firing the first set's putter instead.
-// InterpolatePuttPower is a nested function, a GNU C extension.
+// set, it is found by test-firing the first set's putter instead, closing in
+// as GenerateClub does. InterpolatePuttPower is a nested function, a GNU C
+// extension.
 s32 GetPuttPower(s32 fraction, ShotMode shotMode) {
     BallSimulation simulation;
     Club *putter;
