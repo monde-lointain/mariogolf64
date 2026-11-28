@@ -367,10 +367,12 @@ void DrawShotLabels(Gfx **displayListHead) {
 
             f_ShotLabels[playerIndex].x = point.x + f_TagOffsetsX[f_ShotLabels[playerIndex].corner];
             f_ShotLabels[playerIndex].y = point.y + f_TagOffsetsY[f_ShotLabels[playerIndex].corner];
+            f_ShotLabels[playerIndex].depth = point.depth;
+
             // Each search, with a flag of its own, tries corners until one is clear,
             // placing the tag there and leaving for the shared corner store, or until
-            // it runs out, leaving the tag where it was.
-            f_ShotLabels[playerIndex].depth = point.depth;
+            // it runs out, leaving the tag where it was. Storing the corner in each
+            // search and breaking out instead changes the code.
             if (labelMode == SHOT_LABELS_OVERHEAD) {
                 for (cornerOffset = 0; cornerOffset != CORNER_COUNT; cornerOffset++) {
                     Boolean overlaps = FALSE;
