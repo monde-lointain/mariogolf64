@@ -135,7 +135,7 @@
 // The free-look camera starts behind the ball, and C-left and C-right turn it
 #define FREE_LOOK_START_DISTANCE (-0x12C00)
 #define FREE_LOOK_TURN_STEP 200
-// A shorter pulse than the shots' rumble in effects.c
+// A shorter pulse than the shots' rumble in particle_effects.c
 #define TURN_RUMBLE_FRAME_COUNT 8
 // Every AMBIENT_SOUND_INTERVAL frames, one of the course's ambient sounds may
 // play
