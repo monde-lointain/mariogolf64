@@ -269,10 +269,11 @@ enum LiePriority {
 #define AIM_DISTANCE_STICK_STEP 4
 #define AIM_CAMERA_DISTANCE_STEP 0xF00
 #define AIM_CAMERA_PUTT_DISTANCE_STEP 0x180
-// How far the C buttons move the aim camera each frame
-#define AIM_CAMERA_BUTTON_DISTANCE_STEP 42670.0810546875
-#define AIM_CAMERA_BUTTON_HEIGHT_STEP 28446.720703125
-#define AIM_CAMERA_BUTTON_PUTT_STEP 4267.00810546875
+// How far the C buttons move the aim camera each frame: 2.778 m along the aim
+// line, 1.852 m up or down, and a tenth of the first for a putt
+#define AIM_CAMERA_BUTTON_DISTANCE_STEP (27.78f * (f64)UNITS_PER_DECIMETER)
+#define AIM_CAMERA_BUTTON_HEIGHT_STEP (18.52f * (f64)UNITS_PER_DECIMETER)
+#define AIM_CAMERA_BUTTON_PUTT_STEP (AIM_CAMERA_BUTTON_DISTANCE_STEP / 10)
 // The last gauge frames at which power, and impact, can be set
 #define LAST_POWER_GAUGE_FRAME (GAUGE_IMPACT_FRAME - 1)
 #define LAST_IMPACT_GAUGE_FRAME (GAUGE_IMPACT_FRAME + 9)
@@ -287,8 +288,8 @@ enum LiePriority {
 #define STICK_TILT_FRAME_COUNT 10
 #define STICK_HOLD_FRAME_COUNT 10
 // While putting, the crane's steps are this times a count that grows with the
-// putt's length
-#define AIM_CAMERA_PUTT_STEP_UNIT 426.700810546875
+// putt's length: 2.778 cm, a tenth of the C buttons' putting step
+#define AIM_CAMERA_PUTT_STEP_UNIT (AIM_CAMERA_BUTTON_PUTT_STEP / 10)
 // The counts for each putt mode, when craning and when moving along the line
 #define SHORT_PUTT_CRANE_STEP_COUNT 10
 #define MIDDLE_PUTT_CRANE_STEP_COUNT 13
