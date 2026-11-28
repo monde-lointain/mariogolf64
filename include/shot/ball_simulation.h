@@ -234,8 +234,8 @@ typedef struct BallSimulation {
 // A shot's preview is drawn as a dash for each step of its simulation;
 // steps longer than this are not stretched into a dash
 #define SHOT_PREVIEW_DASH_LENGTH_MAX 0x4AFFF
-// How far below the ball's center the preview is drawn
-#define SHOT_PREVIEW_DROP 0x133
+// How far above the ball's position the preview is drawn
+#define SHOT_PREVIEW_RISE 0x133
 
 extern BallSimulation g_BallSimulations[BALL_SIMULATION_COUNT];
 // The launches since the computer golfer started planning, which

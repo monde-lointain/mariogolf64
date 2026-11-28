@@ -2045,7 +2045,7 @@ void BuildShotPreview(ShotLaunch *shot, PlayerState playerState) {
         guTranslateF(
             dash,
             start[AXIS_X] * COURSE_TO_WORLD_SCALE,
-            (start[AXIS_Y] - SHOT_PREVIEW_DROP) * COURSE_TO_WORLD_SCALE,
+            (start[AXIS_Y] - SHOT_PREVIEW_RISE) * COURSE_TO_WORLD_SCALE,
             start[AXIS_Z] * COURSE_TO_WORLD_SCALE
         );
         f_ShotPreviewPoints[step][AXIS_X] = simulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE;

@@ -1002,7 +1002,7 @@ void BuildOpeningShotPath(void) {
         guTranslateF(
             dash,
             start[AXIS_X] * COURSE_TO_WORLD_SCALE,
-            (start[AXIS_Y] - SHOT_PREVIEW_DROP) * COURSE_TO_WORLD_SCALE,
+            (start[AXIS_Y] - SHOT_PREVIEW_RISE) * COURSE_TO_WORLD_SCALE,
             start[AXIS_Z] * COURSE_TO_WORLD_SCALE
         );
         if (length != 0 && length <= SHOT_PREVIEW_DASH_LENGTH_MAX) {
