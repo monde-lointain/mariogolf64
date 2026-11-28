@@ -377,8 +377,8 @@ Outcome DecodeTournamentPassword(u8 *code, char *password) {
         number += symbols[i];
     }
 
-    bytes[0] = number >> 16;
-    bytes[1] = number >> 8;
+    bytes[0] = number >> (BITS_PER_BYTE * 2);
+    bytes[1] = number >> BITS_PER_BYTE;
     bytes[2] = number;
     for (i = 0; i < TOURNAMENT_CODE_SIZE; i++) {
         code[i] = ReverseBits(bytes[i] ^ f_TournamentKey[i]);
@@ -416,8 +416,8 @@ void EncodeScorePassword(ScoreReport *report, char *password) {
         clamped->gameBoyLevel = PASSWORD_GAME_BOY_LEVEL_LIMIT - 1;
     }
 
-    number = (clamped->tournamentCode[0] << 16) | (clamped->tournamentCode[1] << 8) |
-        clamped->tournamentCode[2];
+    number = (clamped->tournamentCode[0] << (BITS_PER_BYTE * 2)) |
+        (clamped->tournamentCode[1] << BITS_PER_BYTE) | clamped->tournamentCode[2];
     for (symbolIndex = 0; symbolIndex < NUMBER_SYMBOL_COUNT; symbolIndex++) {
         symbols[symbolCount++] = number % PASSWORD_SYMBOL_COUNT;
         number /= PASSWORD_SYMBOL_COUNT;
