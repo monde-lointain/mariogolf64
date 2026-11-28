@@ -2238,8 +2238,10 @@ ClubType ChooseApproachClub(s32 *targetX, s32 *targetZ) {
 #define POOR_LANDING_EVALUATION 0x8000
 #define BLOCKED_CUP_EVALUATION 0x80000
 #define FAR_FROM_TARGET 0x40000000
-#define MISS_EVALUATION_SCALE 0.006535948f
-#define APPROACH_TOLERANCE_SCALE 0.0065104165f
+// A trial's miss costs a point for each 153 course units, about a centimeter,
+// and a putt's approach is measured in centimeters against the evaluations
+#define MISS_EVALUATION_SCALE (1.0f / 153)
+#define APPROACH_TOLERANCE_SCALE (1.0f / (UNITS_PER_DECIMETER / 10))
 #define LONG_PUTT_DISTANCE_MIN 0x7800
 #define PUTT_DRIFT_LIMIT 0xF000
 #define AIM_CHANGE_STEP 0x400
@@ -2959,7 +2961,7 @@ Boolean RollClubCategoryChance(ClubChanceSet chanceSet) {
 }
 
 // Tens of yards in a unit of distance
-#define TENS_OF_YARDS_PER_UNIT 0.000007119878f
+#define TENS_OF_YARDS_PER_UNIT (1.0f / (10 * UNITS_PER_YARD))
 // The fraction of a line's points past which the line counts as lost
 #define LOST_LINE_FRACTION 0.5f
 
