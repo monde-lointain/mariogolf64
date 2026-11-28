@@ -725,7 +725,7 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
                 gfx++,
                 RibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
                 G_MWO_POINT_RGBA,
-                0xFFFFFF00
+                RgbaColor(0xFF, 0xFF, 0xFF, 0)
             );
             if (alpha > OPAQUE_ALPHA) {
                 alpha = OPAQUE_ALPHA;
@@ -735,7 +735,7 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
                 gfx++,
                 RibbonSlot(step, SWING_TRAIL_INNER_EDGE),
                 G_MWO_POINT_RGBA,
-                0xFFFFFF00 | alpha
+                RgbaColor(0xFF, 0xFF, 0xFF, alpha)
             );
             gSPModifyVertex(
                 gfx++,
