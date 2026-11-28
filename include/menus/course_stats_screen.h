@@ -1,5 +1,5 @@
 /*
- * The clubhouse's course stats, in ovl_01/course_menu.c
+ * The clubhouse's course stats, in ovl_01/course_stats_screen.c
  */
 
 #ifndef COURSE_STATS_SCREEN_H

@@ -1,5 +1,5 @@
 /*
- * The Ring Shot records and the saved games, in ovl_01/save_menu.c
+ * The Ring Shot records and the saved games, in ovl_01/save_screens.c
  */
 
 #ifndef SAVE_SCREENS_H

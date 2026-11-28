@@ -1,5 +1,5 @@
 /*
- * The numbers and signs that the menus draw, defined in course_menu.c
+ * The numbers and signs that the menus draw, defined in course_stats_screen.c
  */
 
 #ifndef MENU_NUMBER_H
