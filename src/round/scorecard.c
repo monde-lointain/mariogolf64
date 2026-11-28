@@ -713,7 +713,9 @@ HALVED:
             break;
         case GAME_MODE_SKINS_MATCH:
         case GAME_MODE_CLUB_SLOTS:
-            // A player with more strokes on the hole than anybody else looks behind
+            // A player looks behind if anybody took more strokes on the hole than
+            // they did. The test seems reversed: only the players with the most
+            // strokes keep the usual face.
             for (i = 0; i != g_GameState.playerCount; i++) {
                 g_Scorecard.content.faceImageOffsets[i] = 0;
                 for (j = 0; j != g_GameState.playerCount; j++) {
