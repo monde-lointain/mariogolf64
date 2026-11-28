@@ -1472,11 +1472,6 @@ void LoadCharacterFaces(void) {
     }
 }
 
-// A byte's address as an integer, for adding a player number to
-static inline SignedAddress ByteAddress(s8 *byte) {
-    return (SignedAddress)byte;
-}
-
 void DrawCharacterSelect(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
     Gfx *gfx = *displayListHead;
     s32 playerIndex;
@@ -1524,9 +1519,8 @@ void DrawCharacterSelect(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
         playerIndex = 1;
     }
 
-    column = *(s8 *)(ByteAddress(&GetMenuMemory()->characterColumns[1]) + (s16)playerIndex - 1);
-    gridMark = g_CharacterGrid[*(s8 *)(ByteAddress(&GetMenuMemory()->characterRows[1]) +
-        (s16)playerIndex - 1)][column];
+    column = GetMenuMemory()->characterColumns[(s16)playerIndex];
+    gridMark = g_CharacterGrid[GetMenuMemory()->characterRows[(s16)playerIndex]][column];
     if (gridMark < CHOOSABLE_MARK_LIMIT) {
         choiceIndex = gridMark + MARKED_CHARACTER_OFFSET;
     }
