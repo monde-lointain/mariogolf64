@@ -3885,7 +3885,8 @@ void GenerateClub(ClubIndex clubIndex) {
     for (shotMode = 0; shotMode < SHOT_MODE_COUNT; shotMode++) {
         f_ClubTestShot.shotMode = shotMode;
 
-        // The target distance is in yards until it is scaled below
+        // The target distance is in yards, or in feet for a club usable on the
+        // green, until it is scaled below
         targetDistance = GetShotDistance(club, shotMode);
         osSyncPrintf(
             "Generation Club%d PowerMode%d TargetDist %d\n",
@@ -3899,7 +3900,9 @@ void GenerateClub(ClubIndex clubIndex) {
         longDistance = 0;
         longPower = 0;
         if (club->surfaceMask & CLUB_SURFACE_GREEN) {
-            targetDistance = targetDistance * 0x3C00;
+            // By a meter's units, unlike GetShotWorldDistance, which scales the
+            // feet by a foot's
+            targetDistance = targetDistance * (s32)UNITS_PER_METER;
             g_ClubTestMode = CLUB_TEST_PUTT;
         }
         else {
