@@ -407,20 +407,20 @@ s32 GetStickDirection(s32 stick, s32 previousDirection, u32 pressThreshold, u32 
         magnitude = -stick;
     }
 
-    if (magnitude > releaseThreshold) {
-        if (magnitude < pressThreshold) {
-            stick = previousDirection;
-        }
+    if (magnitude <= releaseThreshold) {
+        return 0;
+    }
 
-        if (stick != 0) {
-            goto HAS_DIRECTION;
-        }
+    if (magnitude < pressThreshold) {
+        stick = previousDirection;
+    }
+
+    // The sign bit, spread across the word and with 1 set, gives -1 or 1
+    if (stick != 0) {
+        return (stick >> 31) | 1;
     }
 
     return 0;
-
-HAS_DIRECTION:
-    return (stick >> 31) | 1;
 }
 
 // Reads the menus' view of a controller: the stick with a dead zone, the
