@@ -169,6 +169,17 @@ typedef s16 ClubhouseRoom16;
 // What f_ViewerLoadedCharacter holds before the viewer shows a character, so
 // that no character matches it
 #define NO_VIEWER_CHARACTER (-1)
+
+// What UpdateViewerCharacter returns
+enum ViewerChoice {
+    VIEWER_CHOICE_LEFT = -1, // B left the viewer
+    VIEWER_CHOICE_PENDING,
+    // The chosen character's animation has ended on the final player's turn
+    VIEWER_CHOICE_DONE
+};
+
+typedef s32 ViewerChoice;
+
 // A club mask with a bit set for every slot
 #define ALL_CLUB_SLOTS ((1 << CLUB_SLOT_COUNT) - 1)
 // The size of the image buffer that GetMenuImageBuffer returns
@@ -2656,11 +2667,11 @@ void ResetViewerCharacter(void) {
 }
 
 // UpdateViewerCharacter moves the character cursor past the characters marked
-// as taken, and plays the voice of the one chosen. It returns -1 when B leaves,
-// 1 once the chosen character's animation ends while g_ChoosingPlayerIndex
-// equals playerNumber, and 0 otherwise. Nothing reads unusedSetting, which the
-// one caller passes as 1.
-s32 UpdateViewerCharacter(s32 unusedSetting UNUSED, s32 finalPlayerIndex) {
+// as taken, and plays the voice of the one chosen. The choice is done once the
+// chosen character's animation ends while g_ChoosingPlayerIndex equals
+// finalPlayerIndex. Nothing reads unusedSetting, which the one caller passes
+// as 1.
+ViewerChoice UpdateViewerCharacter(s32 unusedSetting UNUSED, s32 finalPlayerIndex) {
     if (f_IsViewerAdjusting != FALSE) {
         while (g_TakenCharacters.isCharacterTaken[g_MenuMemory.viewerCharacter] == TRUE) {
             g_MenuMemory.viewerCharacter++;
@@ -2708,7 +2719,7 @@ s32 UpdateViewerCharacter(s32 unusedSetting UNUSED, s32 finalPlayerIndex) {
         if (GetCurrentAnimationEndFrame(0) == GetAnimationFrame(0)) {
             f_IsChosenAnimationPlaying = FALSE;
             if (g_ChoosingPlayerIndex == finalPlayerIndex) {
-                return 1;
+                return VIEWER_CHOICE_DONE;
             }
         }
     }
@@ -2724,12 +2735,12 @@ s32 UpdateViewerCharacter(s32 unusedSetting UNUSED, s32 finalPlayerIndex) {
             );
             f_IsChosenAnimationPlaying = TRUE;
             SetAnimationSpeed(0, 1.0f);
-            return 0;
+            return VIEWER_CHOICE_PENDING;
         }
 
         if (g_MenuPressedButtons & B_BUTTON) {
             PlaySound(SOUND_MENU_CANCEL, MENU_SOUND_CHANNEL, SOUND_FULL_SCALE);
-            return -1;
+            return VIEWER_CHOICE_LEFT;
         }
         while (g_TakenCharacters.isCharacterTaken[g_MenuMemory.viewerCharacter] == TRUE) {
             g_MenuMemory.viewerCharacter++;
@@ -2774,13 +2785,13 @@ s32 UpdateViewerCharacter(s32 unusedSetting UNUSED, s32 finalPlayerIndex) {
         }
     }
 
-    return 0;
+    return VIEWER_CHOICE_PENDING;
 }
 
 void UpdateAnimationViewer(void) {
     Boolean isDone = IsHudAnimationDone();
 
-    if (isDone == TRUE && UpdateViewerCharacter(1, 2) == -1) {
+    if (isDone == TRUE && UpdateViewerCharacter(1, 2) == VIEWER_CHOICE_LEFT) {
         g_ChoosingPlayerIndex = 1;
         g_MenuScreen = MENU_SCREEN_TITLE;
         FreeAllCharacterSlots();
