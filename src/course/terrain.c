@@ -1213,11 +1213,12 @@ void InitTerrainTextures(void) {
         tile->detail = GROUND_DETAIL_MEDIUM;
         tile->midpointBlockIndex = NO_MIDPOINT_BLOCK;
         tile->extraPassCount = 0;
-        // Fills the image's first texels as if its rows were unpadded
+        // Fills the image's first texels with green, as if its rows were
+        // unpadded
         for (texelRow = 0; texelRow < GROUND_TILE_TEXEL_SPAN; texelRow++) {
             for (texelColumn = 0; texelColumn < GROUND_TILE_TEXEL_SPAN; texelColumn++) {
                 TileTexelRun(tile->texels)[(texelRow * GROUND_TILE_TEXEL_SPAN) + texelColumn] =
-                    0x7C1;
+                    Rgba16(0, 31, 0, 1);
             }
         }
     }
@@ -1603,7 +1604,7 @@ Boolean IsOverlayInExpansionMemory(void) {
 // Marks each billboard on the map image in red
 void MarkBillboardsOnMap(void) {
     s32 billboardIndex;
-    u16 color = 0xF801;
+    u16 color = Rgba16(31, 0, 0, 1);
     u32 column;
     u32 row;
 
