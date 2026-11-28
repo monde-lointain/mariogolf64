@@ -4093,10 +4093,9 @@ static inline u16 ReadTileTexel(s32 tileColumn, s32 tileRow, s32 texelColumn, s3
         return *texel;
     }
     else {
-        texel = (u16 *)((u8 *)g_WorkArea.hole.tiles[0].texels +
-            (((texelRow * GROUND_TILE_TEXEL_SPAN) + texelColumn) * sizeof(u16)) +
-            (tileIndex * sizeof(GroundTile)));
-        return *texel;
+        return TileTexelRun(
+            g_WorkArea.hole.tiles[tileIndex].texels
+        )[(texelRow * GROUND_TILE_TEXEL_SPAN) + texelColumn];
     }
 }
 
