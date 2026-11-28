@@ -3016,7 +3016,7 @@ Boolean IsTrialShotSafe(void) {
     f_TrialLaunch->heading = f_TrialShot.heading;
     f_TrialLaunch->clubSlot = f_TrialShot.clubSlot;
     f_TrialLaunch->power = GetGaugeFramePower(f_TrialShot.powerGaugeFrame);
-    f_TrialLaunch->impactTiming = f_TrialShot.impactGaugeFrame - 60;
+    f_TrialLaunch->impactTiming = f_TrialShot.impactGaugeFrame - GAUGE_IMPACT_FRAME;
     f_TrialLaunch->offsetX = f_TrialShot.offsetX;
     f_TrialLaunch->offsetY = f_TrialShot.offsetY;
     f_TrialLaunch->playerIndex = f_TrialShot.playerIndex;
