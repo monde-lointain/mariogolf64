@@ -1356,6 +1356,10 @@ void UpdatePlay(void) {
                                     nextStep = HOLE_END_STEP_RING_SHOT_FREE_SLOT;
                                 }
                                 else {
+                                    // This branch sets the step itself and skips
+                                    // the store of nextStep. Setting nextStep here,
+                                    // or f_HoleEndStep in every branch, changes the
+                                    // code.
                                     f_HoleEndStep = HOLE_END_STEP_LOAD_RING_SHOT;
                                     g_SubModuleState = SUB_MODULE_SWAP_PENDING;
                                     g_PendingSubModuleId = MODULE_SAVE_MENU;
