@@ -4263,14 +4263,10 @@ void DrawColorTest(Gfx **displayListHead) {
 // that picks one
 #define LoadShotPanelLabel(image) \
     { \
-        gDPLoadTLUT_pal16( \
-            g_DisplayListHead++, \
-            0, \
-            TextureAddress(AddressNumber(image) + IMAGE_HEADER_SIZE) \
-        ); \
+        gDPLoadTLUT_pal16(g_DisplayListHead++, 0, TextureAddress(ImagePalette(image))); \
         gDPLoadTextureBlock_4b( \
             g_DisplayListHead++, \
-            TextureAddress(AddressNumber(image) + PALETTED_TEXELS_OFFSET), \
+            TextureAddress(ImageTexels(image)), \
             G_IM_FMT_CI, \
             SHOT_PANEL_LABEL_WIDTH, \
             SHOT_PANEL_LABEL_HEIGHT, \
