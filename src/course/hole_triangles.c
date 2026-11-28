@@ -52,6 +52,10 @@
 #define RING_THICKNESS 16.0f
 #define RING_NORMAL_SCALE 127.0f
 #define RING_VERTEX_ALPHA 0x80
+// The rings reflect g_MirrorTexture by G_TEXTURE_GEN, whose gSPTexture scales
+// are the texture coordinates that a normal's full projection maps to: here
+// the texture's last texel
+#define RING_REFLECTION_SCALE HalfScaleTexelCoordinate(DYNAMIC_TEXTURE_SIZE - 1)
 
 // The index of the vertex on SIDE of SECTION, which wraps around the ring
 #define RingVertex(section, side) \
@@ -392,7 +396,7 @@ void DrawRings(Gfx **displayListHead, CameraMatrices *matrices UNUSED, Camera *c
         G_TX_NOLOD,
         G_TX_NOLOD
     );
-    gSPTexture(gfx++, 0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_ON);
+    gSPTexture(gfx++, RING_REFLECTION_SCALE, RING_REFLECTION_SCALE, 0, G_TX_RENDERTILE, G_ON);
     if (g_PauseScreen == PAUSE_SCREEN_FREE_LOOK) {
         gDPSetCombineLERP(
             gfx++,
