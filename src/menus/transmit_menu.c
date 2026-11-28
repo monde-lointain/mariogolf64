@@ -3731,7 +3731,7 @@ PakResult OpenGameBoyPak(s32 port, OSGbpakId *header, NUContPakFile *file) {
             return PAK_RESULT_NO_CARTRIDGE;
     }
 
-    return -1;
+    return PAK_RESULT_UNKNOWN_ERROR;
 }
 
 // Writes a random tag to the cartridge RAM of each Game Boy cartridge and lists
