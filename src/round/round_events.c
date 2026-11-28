@@ -480,8 +480,8 @@ static Gfx f_MovieImageSetupDisplayList[] = {
     gsDPPipeSync(),
     gsDPSetRenderMode(G_RM_AA_TEX_EDGE, G_RM_AA_TEX_EDGE2),
 };
-// The edges of DrawReadyGoMovie's strips, a pair of vertices at each from the
-// top; each strip spans from its pair to the next
+// The rows of vertices that bound DrawReadyGoMovie's strips, from the top. The
+// strips are a ribbon, each spanning from its row's pair to the next row's.
 static Vtx f_ReadyGoVertices[] = {
     {{{-76, 28, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{76, 28, 0}, 0, {0x1300, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
@@ -2286,22 +2286,22 @@ void DrawReadyGoMovie(Gfx **displayListHead) {
                 G_TX_NOLOD,
                 G_TX_NOLOD
             );
-            gSPModifyVertex(gfx++, stripIndex * 2, G_MWO_POINT_ST, 0);
+            gSPModifyVertex(gfx++, RibbonSlot(stripIndex, RIBBON_LEFT_EDGE), G_MWO_POINT_ST, 0);
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 1,
+                RibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(TexelCoordinate(READY_WIDTH) - 1, 0)
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 2,
+                NextRibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
                 G_MWO_POINT_ST,
                 TexelCoordinate(stripHeight)
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 3,
+                NextRibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(
                     TexelCoordinate(READY_WIDTH) - 1,
@@ -2335,22 +2335,22 @@ void DrawReadyGoMovie(Gfx **displayListHead) {
                 G_TX_NOLOD,
                 G_TX_NOLOD
             );
-            gSPModifyVertex(gfx++, stripIndex * 2, G_MWO_POINT_ST, 0);
+            gSPModifyVertex(gfx++, RibbonSlot(stripIndex, RIBBON_LEFT_EDGE), G_MWO_POINT_ST, 0);
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 1,
+                RibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(TexelCoordinate(GO_WIDTH) - 1, 0)
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 2,
+                NextRibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
                 G_MWO_POINT_ST,
                 TexelCoordinate(stripHeight)
             );
             gSPModifyVertex(
                 gfx++,
-                (stripIndex * 2) + 3,
+                NextRibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(TexelCoordinate(GO_WIDTH) - 1, TexelCoordinate(stripHeight))
             );
@@ -2358,13 +2358,13 @@ void DrawReadyGoMovie(Gfx **displayListHead) {
 
         gSP2Triangles(
             gfx++,
-            stripIndex * 2,
-            (stripIndex * 2) + 2,
-            (stripIndex * 2) + 3,
+            RibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
             0,
-            stripIndex * 2,
-            (stripIndex * 2) + 3,
-            (stripIndex * 2) + 1,
+            RibbonSlot(stripIndex, RIBBON_LEFT_EDGE),
+            NextRibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
+            RibbonSlot(stripIndex, RIBBON_RIGHT_EDGE),
             0
         );
     }
