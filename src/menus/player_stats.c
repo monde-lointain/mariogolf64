@@ -848,7 +848,7 @@ void DrawBetSettings(
 
     for (i = 0; i != f_BetSetColumnCounts[g_BetSet - 1]; i++) {
         betIndex = f_BetSetBets[g_BetSet - 1][i];
-        if (betIndex == -1) {
+        if (betIndex == UNUSED_BET_COLUMN) {
             break;
         }
 
