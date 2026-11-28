@@ -4400,8 +4400,11 @@ void UpdateCaddySelect(void) {
 
     if (g_MenuPressedButtons & B_BUTTON) {
         PlaySound(SOUND_MENU_CANCEL, MENU_SOUND_CHANNEL, SOUND_FULL_SCALE);
+        // modeChoice is a place in the mode select, not a screen: the test
+        // picks one player's Mini Golf, which goes through the course select
+        // like the other modes
         if (g_MenuMemory.modeChoice == MENU_SCREEN_MODE_SELECT) {
-            g_MenuScreen = g_MenuMemory.modeChoice;
+            g_MenuScreen = MENU_SCREEN_MODE_SELECT;
         }
         else {
             g_MenuScreen = MENU_SCREEN_COURSE_SELECT;
