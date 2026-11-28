@@ -371,8 +371,10 @@ enum LiePriority {
 #define GREEN_SONG_TEMPO_STEP 0.04f
 #define GREEN_SONG_TEMPO_MAX 155.0f
 // While aiming, the golfer's alpha swings by AIMING_ALPHA_SWING about
-// AIMING_MEAN_ALPHA, at AIMING_ALPHA_RATE radians a frame of the stopwatch
-#define AIMING_ALPHA_RATE 0.20933335f
+// AIMING_MEAN_ALPHA, once every AIMING_ALPHA_PERIOD frames of the stopwatch.
+// AIMING_ALPHA_RATE is that in radians a frame, with pi taken as 3.14.
+#define AIMING_ALPHA_PERIOD 30
+#define AIMING_ALPHA_RATE (2 * 3.14f / AIMING_ALPHA_PERIOD)
 #define AIMING_ALPHA_SWING 32.0f
 #define AIMING_MEAN_ALPHA 64.0f
 
