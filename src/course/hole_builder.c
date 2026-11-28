@@ -207,9 +207,10 @@ typedef struct GroundLightColor {
 // HEIGHT_STEP_SCALE_COUNT
 #define TEXEL_HEIGHT_FRACTION_BITS 16
 #define TEXEL_HEIGHT_ONE 65536.0f
-// A height, or a difference of heights, in the two fixed points. Ground below
-// the course's zero, and a row that runs downhill, give negative values,
-// which C leaves undefined to shift; multiplying gives the same bits.
+// A height, or a difference of heights, in the two fixed points. Course y
+// grows downward, so ground above the course's zero, and a row that runs
+// uphill, give negative values, which C leaves undefined to shift; multiplying
+// gives the same bits.
 #ifdef AVOID_UB
 #    define HeightToFixed(height) ((height) * (1 << HEIGHT_FRACTION_BITS))
 #    define TexelHeightToFixed(height) ((height) * (1 << TEXEL_HEIGHT_FRACTION_BITS))
