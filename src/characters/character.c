@@ -176,8 +176,9 @@ static inline Boolean FindUsedSlot(u32 slotIndex, CharacterSlot **slot) {
 #define WEDGE_DISTANCE_POINT 5
 #define PUTTER_DISTANCE_POINT 6
 
-// A ball distance is this times the point's depth in world units
-#define POINT_DEPTH_TO_BALL_DISTANCE 1228.8f
+// A ball distance, in course units, is 1.2 times the point's depth in world
+// units
+#define POINT_DEPTH_TO_BALL_DISTANCE (1.2f * WORLD_TO_COURSE_SCALE)
 
 // The animations whose last frame WriteBallDistances measures for each club
 // kind
