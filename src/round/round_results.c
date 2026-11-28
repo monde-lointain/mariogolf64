@@ -687,7 +687,7 @@ void LoadRoundResults(void) {
                 for (k = 0; k != TOURNAMENT_CONTESTANT_COUNT; k++) {
                     TournamentStanding *standing = &g_TournamentStandings[k];
 
-                    if (standing->contestantId == -1) {
+                    if (standing->contestantId == PLAYER_CONTESTANT) {
                         f_PlayerRanks[0] = standing->place & PLACE_MASK;
                         break;
                     }

@@ -1222,7 +1222,7 @@ void LoadMenuResources(void) {
     s32 size;
 
     save = GetSaveData();
-    if (g_LoadedMenuScreen != -1) {
+    if (g_LoadedMenuScreen != NO_MENU_SCREEN) {
         osSyncPrintf("menu const error");
         return;
     }

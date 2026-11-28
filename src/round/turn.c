@@ -2591,7 +2591,7 @@ void StartPlayerShot(s32 playerIndex) {
         g_LetterboxState = LETTERBOX_STATE_NONE;
     }
 
-    g_RoundHud.scorecardPage = -1;
+    g_RoundHud.scorecardPage = NO_SCORECARD_PAGE;
     g_RoundHud.isWindIndicatorShown = TRUE;
     g_RoundHud.isHoleInfoShown = TRUE;
     g_RoundHud.isLetterboxShown = TRUE;

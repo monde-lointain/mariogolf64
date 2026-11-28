@@ -1296,7 +1296,7 @@ void UpdatePlay(void) {
                     case HOLE_END_STEP_START:
                         f_HoleEndStep = HOLE_END_STEP_FREE_SLOT;
                         f_PlayStateFrameCount = 0;
-                        g_RoundHud.scorecardPage = -1;
+                        g_RoundHud.scorecardPage = NO_SCORECARD_PAGE;
                         g_RoundHud.isHoleIntroTextShown = FALSE;
                         StopHoleIntro();
                         for (playerSlot = 0; playerSlot < g_GameState.playerCount; playerSlot++) {
