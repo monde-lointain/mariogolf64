@@ -198,7 +198,7 @@ Gfx g_DecalTextureSetup[] = {
     gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
     gsDPPipeSync(),
     gsDPSetRenderMode(G_RM_TEX_EDGE, G_RM_TEX_EDGE2),
-    gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON),
+    gsSPTexture(TEXTURE_SCALE_HALF, TEXTURE_SCALE_HALF, 0, G_TX_RENDERTILE, G_ON),
     gsDPPipeSync(),
     gsDPSetAlphaCompare(G_AC_NONE),
     gsSPEndDisplayList(),

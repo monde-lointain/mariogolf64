@@ -150,7 +150,7 @@ static Gfx f_BooEyeDisplayList[] = {
     gsDPSetDepthSource(G_ZS_PIXEL),
     gsDPPipeSync(),
     gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
-    gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON),
+    gsSPTexture(TEXTURE_SCALE_HALF, TEXTURE_SCALE_HALF, 0, G_TX_RENDERTILE, G_ON),
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(
@@ -219,7 +219,7 @@ static Gfx f_BooMouthDisplayList[] = {
     gsDPSetDepthSource(G_ZS_PIXEL),
     gsDPPipeSync(),
     gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
-    gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON),
+    gsSPTexture(TEXTURE_SCALE_HALF, TEXTURE_SCALE_HALF, 0, G_TX_RENDERTILE, G_ON),
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(
