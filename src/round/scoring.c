@@ -303,6 +303,7 @@ GroupHoleResult GetGroupHoleResult(GroupPlayerMark *playerResults) {
             return GROUP_HOLE_NO_WINNER;
         }
 
+        // isDecided is still FALSE, which is GROUP_HOLE_OPEN
         return isDecided;
     }
 
