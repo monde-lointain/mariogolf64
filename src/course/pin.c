@@ -63,9 +63,9 @@
 
 #define CUP_HALF_HEIGHT_MAX 5.0f
 #define CUP_HALF_HEIGHT_MIN 1.0f
-// Half the distance in front of the cup, toward the camera, of the point
+// 4 cm: half the distance in front of the cup, toward the camera, of the point
 // projected as the flagstick's foot
-#define STICK_FOOT_HALF_DISTANCE 614.4f
+#define STICK_FOOT_HALF_DISTANCE (0.4f * UNITS_PER_DECIMETER)
 
 // Each part's prim depth is the cup's, moved by a height in vertex units and an
 // offset
