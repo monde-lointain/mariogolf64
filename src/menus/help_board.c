@@ -44,8 +44,6 @@
 #define ARROW_FRAME_DURATION 4
 #define LIST_LEFT 160
 
-#define CHALKBOARD_PALETTE_SIZE (LARGE_PALETTE_COLOR_COUNT * PALETTE_COLOR_SIZE)
-#define CHALKBOARD_TEXELS_OFFSET (IMAGE_HEADER_SIZE + CHALKBOARD_PALETTE_SIZE)
 #define CHALKBOARD_WIDTH 256
 #define CHALKBOARD_STRIP_HEIGHT 8
 #define CHALKBOARD_STRIP_COUNT 20
@@ -649,7 +647,7 @@ void DrawChalkboard(Gfx **displayListHead) {
         gDPLoadTextureBlock(
             gfx++,
             TextureAddress(
-                AddressPast(f_ChalkboardImage, CHALKBOARD_TEXELS_OFFSET) +
+                LargeImageTexels(f_ChalkboardImage) +
                 (stripIndex * CHALKBOARD_WIDTH * CHALKBOARD_STRIP_HEIGHT)
             ),
             G_IM_FMT_CI,
