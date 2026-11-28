@@ -1580,6 +1580,12 @@ Boolean UpdateOpeningCharacters(void) {
 
 // The opening ball slot that the logo ball flies in on
 #define LOGO_BALL_SLOT 1
+// The character point that Mario's look-up animation moves along the logo
+// ball's path, from the sky to where the ball rolls to a stop near Mario and
+// Peach. The scenes read it from character slot 1, where
+// OPENING_CUE_MARIO_LOOK_UP puts Mario, and the ball follows it once the
+// animation goes on.
+#define LOGO_BALL_PATH_POINT 3
 
 // The value of f_OpeningFrameCount at which the opening ends itself
 #define OPENING_FRAME_LIMIT 9000
@@ -1623,7 +1629,7 @@ void MoveLakitu(void);
 void UpdateOpening(void) {
     Vec3 point;
     Vec3 logoBallPoint;
-    Vec3 handPoint;
+    Vec3 ballPathPoint;
     s32 slotIndex;
     SoundChannel channel;
     s32 controllerIndex;
@@ -2657,7 +2663,7 @@ void UpdateOpening(void) {
 
                 break;
             case OPENING_SCENE_INCOMING_BALL:
-                GetCharacterPointPosition(1, 3, logoBallPoint);
+                GetCharacterPointPosition(1, LOGO_BALL_PATH_POINT, logoBallPoint);
                 f_OpeningBallStates[LOGO_BALL_SLOT] = OPENING_BALL_IN_AIR;
                 f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] = 2319.014f;
                 f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y] = -560.0f;
@@ -2708,15 +2714,15 @@ void UpdateOpening(void) {
                     f_LogoBallFollowRate = 1.0f;
                 }
 
-                GetCharacterPointPosition(1, 3, handPoint);
+                GetCharacterPointPosition(1, LOGO_BALL_PATH_POINT, ballPathPoint);
                 f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X] +=
-                    (handPoint[AXIS_X] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X]) *
+                    (ballPathPoint[AXIS_X] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_X]) *
                     f_LogoBallFollowRate;
                 f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y] +=
-                    (handPoint[AXIS_Y] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y]) *
+                    (ballPathPoint[AXIS_Y] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Y]) *
                     f_LogoBallFollowRate;
                 f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z] +=
-                    (handPoint[AXIS_Z] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z]) *
+                    (ballPathPoint[AXIS_Z] - f_OpeningBallPositions[LOGO_BALL_SLOT][AXIS_Z]) *
                     f_LogoBallFollowRate;
                 switch (f_OpeningSceneFramesLeft) {
                     case 97:
