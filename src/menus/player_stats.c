@@ -50,9 +50,11 @@
 
 // The bytes of each of the four images that LoadScoreLabelBuffer reads into one
 // buffer
-#define PLAYER_STATS_IMAGE_SIZE 0x258
+#define SCORE_LABEL_IMAGE_SIZE 0x258
 // The ASSET_JAPANESE_ score labels, from birdie to hole in one
 #define SCORE_LABEL_COUNT 4
+// The image of the score label at labelIndex in f_ScoreLabels' buffer
+#define ScoreLabelImage(labelIndex) ((u8 *)f_ScoreLabels + ((labelIndex) * SCORE_LABEL_IMAGE_SIZE))
 
 // DrawCharacterFace writes names beside the faces of these first characters
 // only
@@ -2346,13 +2348,13 @@ void LoadScoreLabelBuffer(void *buffer, ScoreLabelBuffer bufferKind) {
         case SCORE_LABEL_BUFFER_LABELS:
             f_ScoreLabels = buffer;
             OpenEncodedAsset(ASSET_JAPANESE_BIRDIE_LABEL, &asset);
-            ReadEncodedAsset(f_ScoreLabels, &asset);
+            ReadEncodedAsset(ScoreLabelImage(0), &asset);
             OpenEncodedAsset(ASSET_JAPANESE_EAGLE_LABEL, &asset);
-            ReadEncodedAsset(f_ScoreLabels + PLAYER_STATS_IMAGE_SIZE, &asset);
+            ReadEncodedAsset(ScoreLabelImage(1), &asset);
             OpenEncodedAsset(ASSET_JAPANESE_ALBATROSS_LABEL, &asset);
-            ReadEncodedAsset(f_ScoreLabels + (PLAYER_STATS_IMAGE_SIZE * 2), &asset);
+            ReadEncodedAsset(ScoreLabelImage(2), &asset);
             OpenEncodedAsset(ASSET_JAPANESE_HOLE_IN_ONE_LABEL, &asset);
-            ReadEncodedAsset(f_ScoreLabels + (PLAYER_STATS_IMAGE_SIZE * 3), &asset);
+            ReadEncodedAsset(ScoreLabelImage(3), &asset);
             break;
     }
 }
@@ -2978,7 +2980,7 @@ void DrawScoreLabel(Gfx **displayListHead, s32 left, s32 top, s32 labelIndex) {
         labelIndex = SCORE_LABEL_COUNT - 1;
     }
 
-    image = f_ScoreLabels + (labelIndex * PLAYER_STATS_IMAGE_SIZE);
+    image = ScoreLabelImage(labelIndex);
     width = ReadSmallImageWidth(image);
     height = ReadSmallImageHeight(image);
 
