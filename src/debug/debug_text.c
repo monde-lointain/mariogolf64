@@ -261,7 +261,7 @@ void DrawDebugText(Gfx **displayListHead) {
     s32 row;
     s32 column;
     u8 character;
-    s32 glyph;
+    u32 glyph;
     Gfx *gfx;
 
     SetUpDebugTextDrawing(displayListHead);
@@ -300,8 +300,8 @@ void DrawDebugText(Gfx **displayListHead) {
                 QuarterPixels((column * DEBUG_GLYPH_SIZE) + DEBUG_GLYPH_SIZE),
                 QuarterPixels((row * DEBUG_GLYPH_SIZE) + DEBUG_GLYPH_SIZE),
                 G_TX_RENDERTILE,
-                TexelCoordinate((glyph & 0x1F) * DEBUG_GLYPH_SIZE),
-                TexelCoordinate((glyph >> 5) * DEBUG_GLYPH_SIZE),
+                TexelCoordinate((glyph % GLYPHS_PER_FONT_ROW) * DEBUG_GLYPH_SIZE),
+                TexelCoordinate((glyph / GLYPHS_PER_FONT_ROW) * DEBUG_GLYPH_SIZE),
                 TEXEL_STEP_ONE,
                 TEXEL_STEP_ONE
             );
