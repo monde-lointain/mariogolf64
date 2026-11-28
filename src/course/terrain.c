@@ -1679,7 +1679,7 @@ void UpdateDebugScenes(void) {
     }
 
     QueueAnimatedBox(&f_SceneMenuBox);
-    if ((g_Scene != SCENE_PLAY_ROUND) & (g_Scene != SCENE_MENU)) {
+    if (g_Scene != SCENE_PLAY_ROUND && g_Scene != SCENE_MENU) {
         SetDebugTextHighlight(TRUE);
         PrintDebugText(GetDebugSceneLabel(g_Scene), SCENE_LABEL_COLUMN, SCENE_LABEL_ROW);
     }

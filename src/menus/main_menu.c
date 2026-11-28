@@ -2570,8 +2570,8 @@ void UpdateMenuTitleScreen(void) {
         }
         else if (titleChoice == TITLE_CHOICE_MENUS) {
             g_ChosenPlayerCount = 1;
-            if ((g_MenuRepeatButtons == TRANSMIT_BUTTONS) |
-                (g_MenuRepeatButtons == TRANSMIT_OTHER_BUTTONS)) {
+            if (g_MenuRepeatButtons == TRANSMIT_BUTTONS ||
+                g_MenuRepeatButtons == TRANSMIT_OTHER_BUTTONS) {
                 PlaySound(SOUND_CONTROLS_CLOSE, TRANSMIT_SOUND_CHANNEL, MENU_VOLUME_SOFT);
                 g_MenuMemory.isTransmitShown = TRUE;
                 g_MenuScreen = titleChoice;
@@ -3185,7 +3185,7 @@ void UpdateModeSelect(void) {
         }
     }
 
-    if (((chosenIcon == MODE_ICON_CLUB_SLOTS) | (chosenIcon == MODE_ICON_MINI_GOLF)) &&
+    if ((chosenIcon == MODE_ICON_CLUB_SLOTS || chosenIcon == MODE_ICON_MINI_GOLF) &&
         i < g_ChosenPlayerCount) {
         SetTextSlot(
             MODE_TEXT_X,

@@ -5837,7 +5837,7 @@ void DrawOpeningLogo(Gfx **displayListHead, Boolean isDrawn) {
         }
     }
 
-    if ((f_LogoState == LOGO_SHINING) & (isDrawn == TRUE)) {
+    if (f_LogoState == LOGO_SHINING && isDrawn == TRUE) {
         gDPPipeSync(gfx++);
         gDPSetDepthSource(gfx++, G_ZS_PRIM);
         gDPSetPrimDepth(gfx++, LOGO_SHINE_MASK_DEPTH, 0);

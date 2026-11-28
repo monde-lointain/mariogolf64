@@ -4000,7 +4000,7 @@ void DrawMenuBackdrop(Gfx **displayListHead) {
         gDPSetTextureLUT(gfx++, G_TT_NONE);
         gDPPipeSync(gfx++);
     }
-    else if ((f_MenuBackdrop == MENU_BACKDROP_STILL) | (f_MenuBackdrop == MENU_BACKDROP_DIMMING)) {
+    else if (f_MenuBackdrop == MENU_BACKDROP_STILL || f_MenuBackdrop == MENU_BACKDROP_DIMMING) {
         if (f_MenuBackdrop == MENU_BACKDROP_STILL) {
             gDPSetPrimColor(gfx++, 0, 0, 255, 255, 255, OPAQUE_ALPHA);
         }

@@ -1767,7 +1767,7 @@ void UpdateTriangleEditor(void) {
 
     f_TriangleCameraYaw = f_TriangleCameraYawAngle * EDITOR_ANGLE_TO_RADIANS;
     // The first frame without an edit rebuilds the slopes
-    if ((f_LastTriangleEditKind != TRIANGLE_EDIT_NONE) & (editKind == TRIANGLE_EDIT_NONE)) {
+    if (f_LastTriangleEditKind != TRIANGLE_EDIT_NONE && editKind == TRIANGLE_EDIT_NONE) {
         UpdateTriangleSlopes();
     }
 
@@ -2019,7 +2019,7 @@ void UpdateRingEditor(void) {
     f_RingCameraYaw = f_RingCameraYawAngle * EDITOR_ANGLE_TO_RADIANS;
 
     // The first frame without an edit rebuilds the slopes
-    if ((f_LastRingEditKind != TRIANGLE_EDIT_NONE) & (editKind == TRIANGLE_EDIT_NONE)) {
+    if (f_LastRingEditKind != TRIANGLE_EDIT_NONE && editKind == TRIANGLE_EDIT_NONE) {
         UpdateTriangleSlopes();
     }
 

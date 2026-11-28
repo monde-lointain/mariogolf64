@@ -1740,7 +1740,7 @@ void DrawHandicaps(
         );
     }
 
-    if ((f_IsHandicapPromptShown == FALSE) & (canShowPrompt == TRUE)) {
+    if (f_IsHandicapPromptShown == FALSE && canShowPrompt == TRUE) {
         SetTextSlotValue(memory->handicapPlayer + 1, 0, 0);
 
         // The prompt names the player in the player's own color

@@ -84,7 +84,7 @@ typedef s32 LetterboxState;
 
 // Whether a LetterboxState letterboxes the view
 #define IsLetterboxState(state) \
-    (((state) != LETTERBOX_STATE_NONE) & ((state) != LETTERBOX_STATE_UNUSED_AIMING))
+    (((state) != LETTERBOX_STATE_NONE) && ((state) != LETTERBOX_STATE_UNUSED_AIMING))
 
 // The state of the black bars that grow over the top and bottom of the
 // HUD's area: the turn steps it and the round HUD draws the bars from it

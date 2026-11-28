@@ -64,7 +64,7 @@ typedef s32 ContactStyle;
 // Whether a ContactStyle shows the long-shot effect; Wario's and the Game Boy's
 // ball 7 show a spark trail instead.
 #define ShowsLongShotEffect(style) \
-    (((style) != CONTACT_STYLE_GAME_BOY_BALL_7) & ((style) != CONTACT_STYLE_WARIO))
+    (((style) != CONTACT_STYLE_GAME_BOY_BALL_7) && ((style) != CONTACT_STYLE_WARIO))
 
 // The word banners that StartBanner flies in, named after their text
 enum Banner {

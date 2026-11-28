@@ -170,15 +170,15 @@ static inline Boolean IsOffMiniGolfGround(s32 x, s32 z) {
 // it
 #define DoesPathMeetPlane(startSide, endSide) \
     ((fabsf(endSide) < PLANE_TOUCH_DISTANCE) || \
-        (((startSide) > 0.0f) & ((endSide) < 0.0f)) || \
-        (((startSide) < 0.0f) & ((endSide) > 0.0f)))
+        (((startSide) > 0.0f) && ((endSide) < 0.0f)) || \
+        (((startSide) < 0.0f) && ((endSide) > 0.0f)))
 
 // Whether a path ends within reach of a wall or crosses it, from its ends'
 // sides of it
 #define DoesPathReachWall(startSide, endSide) \
     ((fabsf(endSide) < WALL_REACH_DISTANCE) || \
-        (((startSide) >= 0.0f) & ((endSide) < 0.0f)) || \
-        (((startSide) < 0.0f) & ((endSide) > 0.0f)))
+        (((startSide) >= 0.0f) && ((endSide) < 0.0f)) || \
+        (((startSide) < 0.0f) && ((endSide) > 0.0f)))
 
 // Whether a path ends on a ring's plane or crosses it, from its ends' sides of
 // it
@@ -1117,7 +1117,7 @@ Boolean FindMiniGolfGroundHit(
                 (plane.normal[AXIS_Z] * startZ) + planeOffset;
             endSide = (plane.normal[AXIS_X] * endX) + (plane.normal[AXIS_Y] * endY) +
                 (plane.normal[AXIS_Z] * endZ) + planeOffset;
-            if ((endSide >= 0) & (startSide <= 0)) {
+            if (endSide >= 0 && startSide <= 0) {
                 if (startSide < 0 &&
                     !IsBareCrossing(simulation, startSide, endSide) &&
                     startSide != endSide) {
@@ -1164,12 +1164,12 @@ Boolean FindMiniGolfGroundHit(
             return TRUE;
         }
 
-        if ((tileX == endTileX) & (tileZ == endTileZ)) {
+        if (tileX == endTileX && tileZ == endTileZ) {
             break;
         }
 
         // Finds where the path enters a neighboring tile
-        if ((tileX != endTileX) | (tileZ != endTileZ)) {
+        if (tileX != endTileX || tileZ != endTileZ) {
             step = (1.0f - tileFraction) * 0.5f;
             hitFraction = tileFraction + step;
             for (i = 0; i < TILE_SEARCH_STEP_COUNT; i++) {
@@ -1419,12 +1419,12 @@ Boolean FindGroundHit(
             return TRUE;
         }
 
-        if ((tileX == endTileX) & (tileZ == endTileZ)) {
+        if (tileX == endTileX && tileZ == endTileZ) {
             break;
         }
 
         // Finds where the path enters a neighboring tile
-        if ((tileX != endTileX) | (tileZ != endTileZ)) {
+        if (tileX != endTileX || tileZ != endTileZ) {
             step = (1.0f - tileFraction) * 0.5f;
             hitFraction = tileFraction + step;
             for (i = 0; i < TILE_SEARCH_STEP_COUNT; i++) {
@@ -2406,7 +2406,7 @@ Boolean FindWallHit(
                         osSyncPrintf("X Adjust? %f,%f\n", hitFraction, endFraction);
                     }
 
-                    if ((hitFraction >= 0.0f) & (hitFraction < endFraction)) {
+                    if (hitFraction >= 0.0f && hitFraction < endFraction) {
                         if (fabsf(GetPlaneSide(
                                 plane,
                                 ((endX - startX) * endFraction) + startX,
@@ -2478,7 +2478,7 @@ Boolean FindWallHit(
                         osSyncPrintf("X Adjust? %f,%f\n", hitFraction, endFraction);
                     }
 
-                    if ((hitFraction >= 0.0f) & (hitFraction < endFraction)) {
+                    if (hitFraction >= 0.0f && hitFraction < endFraction) {
                         if (fabsf(GetPlaneSide(
                                 plane,
                                 ((endX - startX) * endFraction) + startX,
@@ -2599,7 +2599,7 @@ Boolean FindWallHit(
                         osSyncPrintf("Z Adjust? %f,%f\n", hitFraction, endFraction);
                     }
 
-                    if ((hitFraction >= 0.0f) & (hitFraction < endFraction)) {
+                    if (hitFraction >= 0.0f && hitFraction < endFraction) {
                         if (fabsf(GetPlaneSide(
                                 plane,
                                 ((endX - startX) * endFraction) + startX,
@@ -2661,7 +2661,7 @@ Boolean FindWallHit(
                         osSyncPrintf("Z Adjust? %f,%f\n", hitFraction, endFraction);
                     }
 
-                    if ((hitFraction >= 0.0f) & (hitFraction < endFraction)) {
+                    if (hitFraction >= 0.0f && hitFraction < endFraction) {
                         if (fabsf(GetPlaneSide(
                                 plane,
                                 ((endX - startX) * endFraction) + startX,

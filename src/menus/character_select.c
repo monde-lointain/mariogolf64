@@ -837,7 +837,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
 
         characterIndex = g_CharacterGrid[memory->characterRows[playerIndex]]
                                         [memory->characterColumns[playerIndex]];
-        if (((u8)canChooseMarked == TRUE) & (characterIndex < CHOOSABLE_MARK_LIMIT)) {
+        if ((u8)canChooseMarked == TRUE && characterIndex < CHOOSABLE_MARK_LIMIT) {
             characterIndex += MARKED_CHARACTER_OFFSET;
         }
 
@@ -871,8 +871,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
             button = g_MenuControllerData[controllerIndex].button;
             if (button & A_BUTTON) {
                 if ((u8)canChooseMarked == FALSE) {
-                    if (((button & R_TRIG) != 0) &
-                            (playerCount >= PLAYER_COUNT_WITHOUT_CONTROLLER_MIN) &&
+                    if ((button & R_TRIG) != 0 &&
+                        playerCount >= PLAYER_COUNT_WITHOUT_CONTROLLER_MIN &&
                         characterIndex < FIRST_IMPORTED_CHARACTER) {
                         if (g_ChosenPlayerCount - 1 == playerIndex &&
                             !IsGameFlagSet(GAME_FLAG_ALLOW_ALL_COMPUTER_PLAYERS)) {
@@ -1261,7 +1261,7 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
         if (paletteIndex != NO_PALETTE) {
             chosenColumn = memory->characterColumns[playerIndex];
             characterIndex = g_CharacterGrid[memory->characterRows[playerIndex]][chosenColumn];
-            if (((u8)canChooseMarked == TRUE) & (characterIndex < CHOOSABLE_MARK_LIMIT)) {
+            if ((u8)canChooseMarked == TRUE && characterIndex < CHOOSABLE_MARK_LIMIT) {
                 characterIndex += MARKED_CHARACTER_OFFSET;
             }
 
@@ -1495,7 +1495,7 @@ void DrawCharacterSelect(Gfx **displayListHead, UBoolean8 isSinglePlayer) {
         DrawPlayerTags(&gfx, 1);
     }
 
-    if ((f_IsComputerButtonHeld == TRUE) & (isSinglePlayer == FALSE)) {
+    if (f_IsComputerButtonHeld == TRUE && isSinglePlayer == FALSE) {
         DrawComputerIcon(&gfx, 0);
     }
 
@@ -1960,14 +1960,14 @@ void DrawPlayerTags(Gfx **displayListHead, u8 tagMode) {
         else {
             left = f_LinedUpTagLefts[tagCount - 1][playerIndex];
             top = ((playerIndex & 1) == 0) ? PLAYER_TAG_RAISE : 0;
-            if ((tagCount == 2) & (playerIndex == 1)) {
+            if (tagCount == 2 && playerIndex == 1) {
                 top = PLAYER_TAG_RAISE;
             }
 
             shiftX = 0;
         }
 
-        if ((tagMode == PLAYER_TAG_SINGLE_PLAYER) & (playerIndex == 1)) {
+        if (tagMode == PLAYER_TAG_SINGLE_PLAYER && playerIndex == 1) {
             gDPLoadTextureBlock_4b(
                 gfx++,
                 PlayerTagTexels(PLAYER_TAG_COMPUTER, 0),

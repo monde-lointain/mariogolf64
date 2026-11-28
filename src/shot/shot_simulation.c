@@ -146,8 +146,8 @@ void SimulateShot(ShotLaunch *shot) {
     g_SimulatedShot.isWaterCut = isWaterCut;
     osSyncPrintf("\nWaterCut%d\n", isWaterCut);
     firstBounceKind = GetSurfaceTraits(simulation->firstBounceSurface)->kind;
-    if ((firstBounceKind == SURFACE_KIND_OUT_OF_BOUNDS) |
-        (firstBounceKind == SURFACE_KIND_OUT_OF_COURSE)) {
+    if (firstBounceKind == SURFACE_KIND_OUT_OF_BOUNDS ||
+        firstBounceKind == SURFACE_KIND_OUT_OF_COURSE) {
         g_SimulatedShot.isFirstBounceOut = TRUE;
     }
     else {

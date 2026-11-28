@@ -2818,8 +2818,8 @@ void PlayWaitingPlayersCalls(void) {
 
     if (g_HasOwnControllers == TRUE) {
         for (playerIndex = 0; playerIndex < g_GameState.playerCount; playerIndex++) {
-            if ((g_Players[playerIndex].state == PLAYER_STATE_WAITING) |
-                (g_Players[playerIndex].state == PLAYER_STATE_HOLE_DONE)) {
+            if (g_Players[playerIndex].state == PLAYER_STATE_WAITING ||
+                g_Players[playerIndex].state == PLAYER_STATE_HOLE_DONE) {
                 controllerIndex = g_Players[playerIndex].controllerIndex;
                 if (controllerIndex == g_Players[g_GameState.currentPlayerIndex].controllerIndex) {
                     continue;

@@ -259,7 +259,7 @@ static u8 f_UnusedBytesAfterSpinMatrices[16] UNUSED;
 #define SPIN_MESH_SCALE 0.1f
 #define SPIN_MESH_DISTANCE (-290.0f)
 #define IsLastSpinStrip(batchIndex, stripIndex) \
-    (((batchIndex) == SPIN_BATCH_COUNT - 1) & ((stripIndex) == SPIN_LAST_BATCH_STRIP_COUNT - 1))
+    (((batchIndex) == SPIN_BATCH_COUNT - 1) && ((stripIndex) == SPIN_LAST_BATCH_STRIP_COUNT - 1))
 
 #define RESET_FADE_ALPHA 0x40
 
@@ -976,7 +976,7 @@ void BuildHorizonDynamicTextures(Gfx **displayListHead) {
         }
     }
 
-    if ((g_Scene != SCENE_PLAY_ROUND) & (g_Scene != SCENE_MENU)) {
+    if (g_Scene != SCENE_PLAY_ROUND && g_Scene != SCENE_MENU) {
         return;
     }
 
