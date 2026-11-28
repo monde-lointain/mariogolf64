@@ -1534,52 +1534,52 @@ void PrepareHoleTriangles(void) {
     Vtx_t *vertex;
     s32 triangleIndex;
     s32 corner;
-    s32 lowest[AXIS_COUNT];
-    s32 highest[AXIS_COUNT];
+    s32 boundMin[AXIS_COUNT];
+    s32 boundMax[AXIS_COUNT];
 
     for (triangleIndex = 0; triangleIndex < HOLE_TRIANGLE_COUNT; triangleIndex++) {
-        lowest[AXIS_Z] = BEYOND_ANY_COORDINATE;
-        lowest[AXIS_Y] = lowest[AXIS_Z];
-        lowest[AXIS_X] = lowest[AXIS_Y];
-        highest[AXIS_Z] = -BEYOND_ANY_COORDINATE;
-        highest[AXIS_Y] = highest[AXIS_Z];
-        highest[AXIS_X] = highest[AXIS_Y];
+        boundMin[AXIS_Z] = BEYOND_ANY_COORDINATE;
+        boundMin[AXIS_Y] = boundMin[AXIS_Z];
+        boundMin[AXIS_X] = boundMin[AXIS_Y];
+        boundMax[AXIS_Z] = -BEYOND_ANY_COORDINATE;
+        boundMax[AXIS_Y] = boundMax[AXIS_Z];
+        boundMax[AXIS_X] = boundMax[AXIS_Y];
         for (corner = 0; corner < TRIANGLE_VERTEX_COUNT; corner++) {
             vertex = &g_WorkArea.hole.triangles[triangleIndex].vertices[corner].v;
-            if (vertex->ob[AXIS_X] < lowest[AXIS_X]) {
-                lowest[AXIS_X] = vertex->ob[AXIS_X];
+            if (vertex->ob[AXIS_X] < boundMin[AXIS_X]) {
+                boundMin[AXIS_X] = vertex->ob[AXIS_X];
             }
 
-            if (vertex->ob[AXIS_X] > highest[AXIS_X]) {
-                highest[AXIS_X] = vertex->ob[AXIS_X];
+            if (vertex->ob[AXIS_X] > boundMax[AXIS_X]) {
+                boundMax[AXIS_X] = vertex->ob[AXIS_X];
             }
 
-            if (vertex->ob[AXIS_Y] < lowest[AXIS_Y]) {
-                lowest[AXIS_Y] = vertex->ob[AXIS_Y];
+            if (vertex->ob[AXIS_Y] < boundMin[AXIS_Y]) {
+                boundMin[AXIS_Y] = vertex->ob[AXIS_Y];
             }
 
-            if (vertex->ob[AXIS_Y] > highest[AXIS_Y]) {
-                highest[AXIS_Y] = vertex->ob[AXIS_Y];
+            if (vertex->ob[AXIS_Y] > boundMax[AXIS_Y]) {
+                boundMax[AXIS_Y] = vertex->ob[AXIS_Y];
             }
 
-            if (vertex->ob[AXIS_Z] < lowest[AXIS_Z]) {
-                lowest[AXIS_Z] = vertex->ob[AXIS_Z];
+            if (vertex->ob[AXIS_Z] < boundMin[AXIS_Z]) {
+                boundMin[AXIS_Z] = vertex->ob[AXIS_Z];
             }
 
-            if (vertex->ob[AXIS_Z] > highest[AXIS_Z]) {
-                highest[AXIS_Z] = vertex->ob[AXIS_Z];
+            if (vertex->ob[AXIS_Z] > boundMax[AXIS_Z]) {
+                boundMax[AXIS_Z] = vertex->ob[AXIS_Z];
             }
 
             vertex->tc[TEXTURE_AXIS_S] = vertex->ob[AXIS_X];
             vertex->tc[TEXTURE_AXIS_T] = vertex->ob[AXIS_Z];
         }
 
-        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_X][BOUND_LOWEST] = lowest[AXIS_X];
-        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Y][BOUND_LOWEST] = lowest[AXIS_Y];
-        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Z][BOUND_LOWEST] = lowest[AXIS_Z];
-        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_X][BOUND_HIGHEST] = highest[AXIS_X];
-        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Y][BOUND_HIGHEST] = highest[AXIS_Y];
-        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Z][BOUND_HIGHEST] = highest[AXIS_Z];
+        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_X][BOUND_MIN] = boundMin[AXIS_X];
+        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Y][BOUND_MIN] = boundMin[AXIS_Y];
+        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Z][BOUND_MIN] = boundMin[AXIS_Z];
+        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_X][BOUND_MAX] = boundMax[AXIS_X];
+        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Y][BOUND_MAX] = boundMax[AXIS_Y];
+        g_WorkArea.hole.triangles[triangleIndex].bounds[AXIS_Z][BOUND_MAX] = boundMax[AXIS_Z];
     }
 
     InitRings();

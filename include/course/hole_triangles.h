@@ -16,8 +16,8 @@
 
 // The ends of each axis's range in HoleTriangle.bounds
 enum BoundEnd {
-    BOUND_LOWEST,
-    BOUND_HIGHEST
+    BOUND_MIN,
+    BOUND_MAX
 };
 
 #define BOUND_END_COUNT 2
@@ -46,7 +46,7 @@ typedef s8 HoleTriangleKind8;
 typedef struct HoleTriangle {
     HoleTriangleKind kind;
     Vtx vertices[TRIANGLE_VERTEX_COUNT];
-    // Each axis's lowest and highest corner coordinate
+    // Each axis's least and greatest corner coordinate
     s16 bounds[AXIS_COUNT][BOUND_END_COUNT];
     // For a ring, the mean of its corners; nothing reads it
     f32 ignoredCenter[AXIS_COUNT];

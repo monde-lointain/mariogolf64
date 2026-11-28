@@ -1995,12 +1995,12 @@ Boolean FindHoleTriangleHit(
     PlaneTriangle triangle;
     TrianglePlane plane;
     s32 edgeCrosses[TRIANGLE_CORNER_COUNT];
-    s32 lowestX;
-    s32 highestX;
-    s32 lowestY;
-    s32 highestY;
-    s32 lowestZ;
-    s32 highestZ;
+    s32 xMin;
+    s32 xMax;
+    s32 yMin;
+    s32 yMax;
+    s32 zMin;
+    s32 zMax;
     s32 hitIndex;
     s32 triangleIndex;
     HoleTriangle *candidate;
@@ -2038,30 +2038,30 @@ Boolean FindHoleTriangleHit(
     }
 
     if (startX < endX) {
-        lowestX = startX / WHOLE_UNIT_SIZE;
-        highestX = endX / WHOLE_UNIT_SIZE;
+        xMin = startX / WHOLE_UNIT_SIZE;
+        xMax = endX / WHOLE_UNIT_SIZE;
     }
     else {
-        lowestX = endX / WHOLE_UNIT_SIZE;
-        highestX = startX / WHOLE_UNIT_SIZE;
+        xMin = endX / WHOLE_UNIT_SIZE;
+        xMax = startX / WHOLE_UNIT_SIZE;
     }
 
     if (startY < endY) {
-        lowestY = startY / WHOLE_UNIT_SIZE;
-        highestY = endY / WHOLE_UNIT_SIZE;
+        yMin = startY / WHOLE_UNIT_SIZE;
+        yMax = endY / WHOLE_UNIT_SIZE;
     }
     else {
-        lowestY = endY / WHOLE_UNIT_SIZE;
-        highestY = startY / WHOLE_UNIT_SIZE;
+        yMin = endY / WHOLE_UNIT_SIZE;
+        yMax = startY / WHOLE_UNIT_SIZE;
     }
 
     if (startZ < endZ) {
-        lowestZ = startZ / WHOLE_UNIT_SIZE;
-        highestZ = endZ / WHOLE_UNIT_SIZE;
+        zMin = startZ / WHOLE_UNIT_SIZE;
+        zMax = endZ / WHOLE_UNIT_SIZE;
     }
     else {
-        lowestZ = endZ / WHOLE_UNIT_SIZE;
-        highestZ = startZ / WHOLE_UNIT_SIZE;
+        zMin = endZ / WHOLE_UNIT_SIZE;
+        zMax = startZ / WHOLE_UNIT_SIZE;
     }
 
     nearestFraction = NO_PLANE_HIT_FRACTION;
@@ -2075,18 +2075,18 @@ Boolean FindHoleTriangleHit(
             continue;
         }
 
-        if (highestY < candidate->bounds[AXIS_Y][BOUND_LOWEST] ||
-            candidate->bounds[AXIS_Y][BOUND_HIGHEST] < lowestY) {
+        if (yMax < candidate->bounds[AXIS_Y][BOUND_MIN] ||
+            candidate->bounds[AXIS_Y][BOUND_MAX] < yMin) {
             continue;
         }
 
-        if (highestX < candidate->bounds[AXIS_X][BOUND_LOWEST] ||
-            candidate->bounds[AXIS_X][BOUND_HIGHEST] < lowestX) {
+        if (xMax < candidate->bounds[AXIS_X][BOUND_MIN] ||
+            candidate->bounds[AXIS_X][BOUND_MAX] < xMin) {
             continue;
         }
 
-        if (highestZ < candidate->bounds[AXIS_Z][BOUND_LOWEST] ||
-            candidate->bounds[AXIS_Z][BOUND_HIGHEST] < lowestZ) {
+        if (zMax < candidate->bounds[AXIS_Z][BOUND_MIN] ||
+            candidate->bounds[AXIS_Z][BOUND_MAX] < zMin) {
             continue;
         }
 
@@ -2219,12 +2219,12 @@ Boolean FindWallHit(
     s32 edgeCrosses[TRIANGLE_CORNER_COUNT];
     f32 cornersU[TRIANGLE_CORNER_COUNT];
     f32 cornersV[TRIANGLE_CORNER_COUNT];
-    s32 lowestX;
-    s32 highestX;
-    s32 lowestY;
-    s32 highestY;
-    s32 lowestZ;
-    s32 highestZ;
+    s32 xMin;
+    s32 xMax;
+    s32 yMin;
+    s32 yMax;
+    s32 zMin;
+    s32 zMax;
     s32 hitIndex;
     s32 hitX;
     s32 hitY;
@@ -2265,30 +2265,30 @@ Boolean FindWallHit(
     }
 
     if (startX < endX) {
-        lowestX = startX / WHOLE_UNIT_SIZE;
-        highestX = endX / WHOLE_UNIT_SIZE;
+        xMin = startX / WHOLE_UNIT_SIZE;
+        xMax = endX / WHOLE_UNIT_SIZE;
     }
     else {
-        lowestX = endX / WHOLE_UNIT_SIZE;
-        highestX = startX / WHOLE_UNIT_SIZE;
+        xMin = endX / WHOLE_UNIT_SIZE;
+        xMax = startX / WHOLE_UNIT_SIZE;
     }
 
     if (startY < endY) {
-        lowestY = startY / WHOLE_UNIT_SIZE;
-        highestY = endY / WHOLE_UNIT_SIZE;
+        yMin = startY / WHOLE_UNIT_SIZE;
+        yMax = endY / WHOLE_UNIT_SIZE;
     }
     else {
-        lowestY = endY / WHOLE_UNIT_SIZE;
-        highestY = startY / WHOLE_UNIT_SIZE;
+        yMin = endY / WHOLE_UNIT_SIZE;
+        yMax = startY / WHOLE_UNIT_SIZE;
     }
 
     if (startZ < endZ) {
-        lowestZ = startZ / WHOLE_UNIT_SIZE;
-        highestZ = endZ / WHOLE_UNIT_SIZE;
+        zMin = startZ / WHOLE_UNIT_SIZE;
+        zMax = endZ / WHOLE_UNIT_SIZE;
     }
     else {
-        lowestZ = endZ / WHOLE_UNIT_SIZE;
-        highestZ = startZ / WHOLE_UNIT_SIZE;
+        zMin = endZ / WHOLE_UNIT_SIZE;
+        zMax = startZ / WHOLE_UNIT_SIZE;
     }
 
     nearestFraction = NO_PLANE_HIT_FRACTION;
@@ -2299,18 +2299,18 @@ Boolean FindWallHit(
             continue;
         }
 
-        if (highestY < candidate->bounds[AXIS_Y][BOUND_LOWEST] ||
-            candidate->bounds[AXIS_Y][BOUND_HIGHEST] < lowestY) {
+        if (yMax < candidate->bounds[AXIS_Y][BOUND_MIN] ||
+            candidate->bounds[AXIS_Y][BOUND_MAX] < yMin) {
             continue;
         }
 
-        if (highestX < candidate->bounds[AXIS_X][BOUND_LOWEST] ||
-            candidate->bounds[AXIS_X][BOUND_HIGHEST] < lowestX) {
+        if (xMax < candidate->bounds[AXIS_X][BOUND_MIN] ||
+            candidate->bounds[AXIS_X][BOUND_MAX] < xMin) {
             continue;
         }
 
-        if (highestZ < candidate->bounds[AXIS_Z][BOUND_LOWEST] ||
-            candidate->bounds[AXIS_Z][BOUND_HIGHEST] < lowestZ) {
+        if (zMax < candidate->bounds[AXIS_Z][BOUND_MIN] ||
+            candidate->bounds[AXIS_Z][BOUND_MAX] < zMin) {
             continue;
         }
 
@@ -2836,12 +2836,12 @@ s32 PushBallOutOfWalls(BallSimulation *simulation, Boolean checksHeight) {
     s32 y;
     s32 z;
     Boolean isPushed;
-    s32 lowestX;
-    s32 highestX;
-    s32 lowestY;
-    s32 highestY;
-    s32 lowestZ;
-    s32 highestZ;
+    s32 xMin;
+    s32 xMax;
+    s32 yMin;
+    s32 yMax;
+    s32 zMin;
+    s32 zMax;
     s32 triangleIndex;
     s32 corner;
     HoleTriangle *candidate;
@@ -2859,12 +2859,12 @@ s32 PushBallOutOfWalls(BallSimulation *simulation, Boolean checksHeight) {
     }
     while (isPushed) {
         isPushed = FALSE;
-        lowestX = (x / WHOLE_UNIT_SIZE) - 1;
-        highestX = (x / WHOLE_UNIT_SIZE) + 1;
-        lowestY = (y / WHOLE_UNIT_SIZE) - 1;
-        highestY = (y / WHOLE_UNIT_SIZE) + 1;
-        lowestZ = (z / WHOLE_UNIT_SIZE) - 1;
-        highestZ = (z / WHOLE_UNIT_SIZE) + 1;
+        xMin = (x / WHOLE_UNIT_SIZE) - 1;
+        xMax = (x / WHOLE_UNIT_SIZE) + 1;
+        yMin = (y / WHOLE_UNIT_SIZE) - 1;
+        yMax = (y / WHOLE_UNIT_SIZE) + 1;
+        zMin = (z / WHOLE_UNIT_SIZE) - 1;
+        zMax = (z / WHOLE_UNIT_SIZE) + 1;
         for (triangleIndex = 0; triangleIndex < HOLE_TRIANGLE_COUNT; triangleIndex++) {
             candidate = &g_WorkArea.hole.triangles[triangleIndex];
             if (candidate->kind != HOLE_TRIANGLE_KIND_SHADED) {
@@ -2872,28 +2872,28 @@ s32 PushBallOutOfWalls(BallSimulation *simulation, Boolean checksHeight) {
             }
 
             if (checksHeight == TRUE) {
-                if (highestY < candidate->bounds[AXIS_Y][BOUND_LOWEST]) {
+                if (yMax < candidate->bounds[AXIS_Y][BOUND_MIN]) {
                     continue;
                 }
 
-                if (candidate->bounds[AXIS_Y][BOUND_HIGHEST] < lowestY) {
+                if (candidate->bounds[AXIS_Y][BOUND_MAX] < yMin) {
                     continue;
                 }
             }
 
-            if (highestX < candidate->bounds[AXIS_X][BOUND_LOWEST]) {
+            if (xMax < candidate->bounds[AXIS_X][BOUND_MIN]) {
                 continue;
             }
 
-            if (candidate->bounds[AXIS_X][BOUND_HIGHEST] < lowestX) {
+            if (candidate->bounds[AXIS_X][BOUND_MAX] < xMin) {
                 continue;
             }
 
-            if (highestZ < candidate->bounds[AXIS_Z][BOUND_LOWEST]) {
+            if (zMax < candidate->bounds[AXIS_Z][BOUND_MIN]) {
                 continue;
             }
 
-            if (candidate->bounds[AXIS_Z][BOUND_HIGHEST] < lowestZ) {
+            if (candidate->bounds[AXIS_Z][BOUND_MAX] < zMin) {
                 continue;
             }
 
