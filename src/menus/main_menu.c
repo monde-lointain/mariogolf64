@@ -2781,7 +2781,7 @@ void UpdateAnimationViewer(void) {
     Boolean isDone = IsHudAnimationDone();
 
     if (isDone == TRUE && UpdateViewerCharacter(1, 2) == -1) {
-        g_ChoosingPlayerIndex = isDone;
+        g_ChoosingPlayerIndex = 1;
         g_MenuScreen = MENU_SCREEN_TITLE;
         FreeAllCharacterSlots();
     }
