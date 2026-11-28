@@ -32,12 +32,19 @@
 #define FIRST_GLYPH ' '
 #define LAST_GLYPH 'z'
 // The font is 4 bits per pixel, so each u16 holds 4 pixels
+#define FONT_PIXEL_BITS 4
 #define PIXELS_PER_FONT_WORD 4
 #define FONT_ROW_WORD_COUNT (GLYPHS_PER_FONT_ROW * DEBUG_GLYPH_SIZE / PIXELS_PER_FONT_WORD)
 #define FONT_WIDTH 256
 #define FONT_HEIGHT 24
 // The pixel value that is drawn as ink in messages
 #define FONT_INK 0xF
+// The pixel at pixelColumn of a font row, from the word that holds it. A
+// word's first pixel is in its top bits.
+#define FontWordPixel(word, pixelColumn) \
+    (((word) >> ((PIXELS_PER_FONT_WORD - 1 - ((pixelColumn) & (PIXELS_PER_FONT_WORD - 1))) * \
+                    FONT_PIXEL_BITS)) & \
+        ((1 << FONT_PIXEL_BITS) - 1))
 
 #define HIGHLIGHT_BIT 0x80
 #define CHARACTER_MASK 0x7F
@@ -229,13 +236,12 @@ void DrawMessageCharacter(s8 character, u32 column, u32 row) {
 
     for (; pixelRow < DEBUG_GLYPH_SIZE; pixelRow++) {
         for (pixelColumn = 0; pixelColumn < DEBUG_GLYPH_SIZE; pixelColumn++) {
-            color = ((f_DebugFont
-                             [glyphStart + (pixelRow * FONT_ROW_WORD_COUNT) +
-                                 (pixelColumn / PIXELS_PER_FONT_WORD)] >>
-                         ((3 - (pixelColumn & 3)) * 4)) &
-                        0xF) == FONT_INK ?
-                MESSAGE_INK_COLOR :
-                MESSAGE_PAPER_COLOR;
+            u16 word = f_DebugFont
+                [glyphStart + (pixelRow * FONT_ROW_WORD_COUNT) +
+                    (pixelColumn / PIXELS_PER_FONT_WORD)];
+
+            color = (FontWordPixel(word, pixelColumn) == FONT_INK) ? MESSAGE_INK_COLOR :
+                                                                     MESSAGE_PAPER_COLOR;
             pixelIndex = (((row * DEBUG_GLYPH_SIZE) + pixelRow) * SCREEN_WIDTH) +
                 ((column * DEBUG_GLYPH_SIZE) + pixelColumn);
             currentFramebuffer[pixelIndex] = color;
