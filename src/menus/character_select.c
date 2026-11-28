@@ -407,8 +407,13 @@ Outcome MoveGridCursorDiagonal(
             }
         }
         else {
-            column -= diagonal == STICK_DIAGONAL_UP_LEFT || diagonal == STICK_DIAGONAL_DOWN_LEFT;
-            column += diagonal == STICK_DIAGONAL_UP_RIGHT || diagonal == STICK_DIAGONAL_DOWN_RIGHT;
+            if (diagonal == STICK_DIAGONAL_UP_LEFT || diagonal == STICK_DIAGONAL_DOWN_LEFT) {
+                column--;
+            }
+
+            if (diagonal == STICK_DIAGONAL_UP_RIGHT || diagonal == STICK_DIAGONAL_DOWN_RIGHT) {
+                column++;
+            }
         }
 
         if (row < 0) {

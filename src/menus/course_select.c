@@ -255,7 +255,9 @@ s32 CountOpenRingShotCourses(void) {
 
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            starCount += save->records.hasRingShotStar[courseIndex][holeIndex] > 0;
+            if (save->records.hasRingShotStar[courseIndex][holeIndex] > 0) {
+                starCount++;
+            }
         }
     }
 

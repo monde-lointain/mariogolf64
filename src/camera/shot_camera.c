@@ -1038,7 +1038,9 @@ void PlayFlightSounds(s32 step) {
     if (g_GameState.gameMode == GAME_MODE_RING_SHOT) {
         player = &g_Players[g_RoundHud.shooterIndex];
         for (i = 0; i != RING_COUNT; i++) {
-            shownRingCount += player->ringStates[i] == RING_STATE_SHOWN;
+            if (player->ringStates[i] == RING_STATE_SHOWN) {
+                shownRingCount++;
+            }
         }
     }
 

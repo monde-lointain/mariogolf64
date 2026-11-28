@@ -3130,6 +3130,11 @@ RingHit FindRingHit(
     return RING_HIT_NONE;
 }
 
+// Whether a billboard's hit mask cell is anything but '0', the empty cell
+static inline Boolean IsMaskCellFilled(s32 textureIndex, s32 row, s32 column) {
+    return GetBillboardMaskCell(textureIndex, row, column) != '0';
+}
+
 // Returns how solid a billboard's hit mask is around a point: the cell
 // there counted BILLBOARD_CENTER_CELL_WEIGHT times, plus each of its four
 // neighbors that is not empty
@@ -3153,22 +3158,27 @@ s32 GetBillboardSolidity(s32 textureIndex, f32 across, f32 down) {
     }
 
     row = BILLBOARD_MASK_SIZE - 1 - row;
-    solidity =
-        (GetBillboardMaskCell(textureIndex, row, column) != '0') * BILLBOARD_CENTER_CELL_WEIGHT;
-    if (row > 0) {
-        solidity += GetBillboardMaskCell(textureIndex, row - 1, column) != '0';
+    if (IsMaskCellFilled(textureIndex, row, column)) {
+        solidity = BILLBOARD_CENTER_CELL_WEIGHT;
+    }
+    else {
+        solidity = 0;
     }
 
-    if (row < BILLBOARD_MASK_SIZE - 1) {
-        solidity += GetBillboardMaskCell(textureIndex, row + 1, column) != '0';
+    if (row > 0 && IsMaskCellFilled(textureIndex, row - 1, column)) {
+        solidity++;
     }
 
-    if (column > 0) {
-        solidity += GetBillboardMaskCell(textureIndex, row, column - 1) != '0';
+    if (row < BILLBOARD_MASK_SIZE - 1 && IsMaskCellFilled(textureIndex, row + 1, column)) {
+        solidity++;
     }
 
-    if (column < BILLBOARD_MASK_SIZE - 1) {
-        solidity += GetBillboardMaskCell(textureIndex, row, column + 1) != '0';
+    if (column > 0 && IsMaskCellFilled(textureIndex, row, column - 1)) {
+        solidity++;
+    }
+
+    if (column < BILLBOARD_MASK_SIZE - 1 && IsMaskCellFilled(textureIndex, row, column + 1)) {
+        solidity++;
     }
 
     return solidity;

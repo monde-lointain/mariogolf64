@@ -1195,7 +1195,9 @@ void DrawClubSlotsLogo(Gfx **displayListHead, s32 centerX, s32 centerY, f32 scal
                 symbolIndex += REEL_SYMBOL_COUNT;
             }
 
-            starCount += f_ReelStrips[index][symbolIndex] == SYMBOL_STAR;
+            if (f_ReelStrips[index][symbolIndex] == SYMBOL_STAR) {
+                starCount++;
+            }
         }
 
         if (IsGameFlagSet(GAME_FLAG_OPTIONS_SOUND_TEST)) {

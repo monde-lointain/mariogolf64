@@ -1821,7 +1821,9 @@ void DrawBetsPage(Gfx **displayListHead) {
             }
         }
 
-        j += g_GameState.betRates[i] >= 0;
+        if (g_GameState.betRates[i] >= 0) {
+            j++;
+        }
     }
 
     SetUpShadowedTextDrawing(&gfx);
@@ -3944,7 +3946,9 @@ void DrawScoresPage(Gfx **displayListHead) {
             }
         }
         else {
-            shownHoleCount += g_Players[i].holeStatus != HOLE_STATUS_PLAYING;
+            if (g_Players[i].holeStatus != HOLE_STATUS_PLAYING) {
+                shownHoleCount++;
+            }
             for (j = firstHole; j != shownHoleCount; j++) {
                 standing = g_Players[i].holes[j].strokeCount - course->holes[j].par;
                 if (j < HOLES_PER_NINE) {

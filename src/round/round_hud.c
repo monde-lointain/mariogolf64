@@ -4628,7 +4628,9 @@ void DrawRoundHud(CameraView *view) {
         if (g_GameState.gameMode == GAME_MODE_RING_SHOT) {
             shooter = &g_Players[g_RoundHud.shooterIndex];
             for (i = 0; i != RING_COUNT; i++) {
-                ringCount += shooter->ringStates[i] == RING_STATE_SHOWN;
+                if (shooter->ringStates[i] == RING_STATE_SHOWN) {
+                    ringCount++;
+                }
             }
 
             sprintf(g_PrintBuffer, "%d", ringCount);

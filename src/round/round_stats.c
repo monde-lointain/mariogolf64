@@ -69,7 +69,9 @@ s32 GetNetScoreToPar(s32 endHole, s32 playerIndex) {
     s32 holeIndex;
 
     if (g_GameState.holeIndex == endHole) {
-        endHole += g_Players[playerIndex].holeStatus != HOLE_STATUS_PLAYING;
+        if (g_Players[playerIndex].holeStatus != HOLE_STATUS_PLAYING) {
+            endHole++;
+        }
     }
 
     for (holeIndex = GetFirstHoleIndex(); holeIndex < endHole; holeIndex++) {
@@ -104,7 +106,9 @@ void TallySkins(s32 endHole) {
         }
     }
 
-    endHole += !winner;
+    if (!winner) {
+        endHole++;
+    }
     g_Scorecard.skinsCarryover.intoLastHole = NO_LAST_HOLE_SKINS;
     g_Scorecard.skinsCarryover.onLastHole = 0;
     g_Scorecard.skinsCarryover.fromLastHole = 0;
@@ -306,7 +310,9 @@ void UpdateContest(Boolean isHoleOver) {
 
             measuredCount = 0;
             for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
-                measuredCount += g_Players[playerIndex].driveDistance != UNMEASURED_DISTANCE;
+                if (g_Players[playerIndex].driveDistance != UNMEASURED_DISTANCE) {
+                    measuredCount++;
+                }
             }
 
             if (measuredCount == g_GameState.playerCount) {
@@ -325,7 +331,9 @@ void UpdateContest(Boolean isHoleOver) {
 
             measuredCount = 0;
             for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
-                measuredCount += g_Players[playerIndex].pinDistance != UNMEASURED_DISTANCE;
+                if (g_Players[playerIndex].pinDistance != UNMEASURED_DISTANCE) {
+                    measuredCount++;
+                }
             }
 
             if (measuredCount == g_GameState.playerCount) {
@@ -766,7 +774,9 @@ void SettleHoleBets(void) {
 
                 count = 0;
                 for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
-                    count += bestScore == scores[playerIndex];
+                    if (bestScore == scores[playerIndex]) {
+                        count++;
+                    }
                 }
 
                 if (count == 1) {

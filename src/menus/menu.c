@@ -1889,7 +1889,9 @@ void InsertBestTime(
 
             count = 0;
             for (index = 0; index != BEST_TIME_COUNT; index++) {
-                count += save->records.bestTimes[courseIndex][index] > 0;
+                if (save->records.bestTimes[courseIndex][index] > 0) {
+                    count++;
+                }
             }
 
             // Both sorts copy the smaller entry over the larger one instead
@@ -1989,7 +1991,9 @@ Boolean HasEveryRingShotStar(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            starCount += save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE;
+            if (save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE) {
+                starCount++;
+            }
         }
     }
 
@@ -2006,7 +2010,9 @@ Boolean IsDonkeyKongUnlocked(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            starCount += save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE;
+            if (save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE) {
+                starCount++;
+            }
         }
     }
 
@@ -2025,7 +2031,9 @@ s32 GetRingShotCourseOpenedAtStarCount(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            starCount += save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE;
+            if (save->records.hasRingShotStar[courseIndex][holeIndex] != FALSE) {
+                starCount++;
+            }
         }
     }
 
@@ -2058,7 +2066,9 @@ Boolean IsMapleUnlocked(void) {
     badgeCount = 0;
     for (courseIndex = 0; courseIndex != COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != COURSE_HOLE_COUNT; holeIndex++) {
-            badgeCount += save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != FALSE;
+            if (save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != FALSE) {
+                badgeCount++;
+            }
         }
     }
 
@@ -2075,7 +2085,9 @@ Boolean IsMetalMarioUnlocked(void) {
     badgeCount = 0;
     for (courseIndex = 0; courseIndex != COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != COURSE_HOLE_COUNT; holeIndex++) {
-            badgeCount += save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != FALSE;
+            if (save->records.awards.birdieBadgeCounts[courseIndex][holeIndex] != FALSE) {
+                badgeCount++;
+            }
         }
     }
 

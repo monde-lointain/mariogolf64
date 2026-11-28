@@ -930,7 +930,9 @@ s32 PlanShot(CurrentShot *plannedShot) {
                 f_TrialShot.surface,
                 f_TrialShot.shotMode
             );
-            mishitMax -= mishitMax != 0;
+            if (mishitMax != 0) {
+                mishitMax--;
+            }
             if (strokeCount < par + f_HoleTargetToPar - 2) {
                 switch (
                     f_GolferTraits[g_Players[f_TrialShot.playerIndex].characterIndex].consistency) {

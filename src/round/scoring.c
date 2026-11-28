@@ -176,8 +176,13 @@ MatchSide GetMatchWinner(s32 playerIndex, s32 opponentIndex) {
                 holeIndex,
                 g_Players[opponentIndex].handicap
             );
-        lead += playerScore < opponentScore;
-        lead -= opponentScore < playerScore;
+        if (playerScore < opponentScore) {
+            lead++;
+        }
+
+        if (opponentScore < playerScore) {
+            lead--;
+        }
     }
 
     if (Abs(lead) > holesAfterCurrent + 1) {

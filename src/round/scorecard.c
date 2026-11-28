@@ -288,7 +288,9 @@ void OpenScorecard(CourseIndex courseIndex, s32 holeIndex) {
             g_Scorecard.placeArrowImage =
                 AllocMemory(OpenEncodedAsset(ASSET_PLACE_ARROW_IMAGE, &asset));
             ReadEncodedAsset(g_Scorecard.placeArrowImage, &asset);
-            shownHoleCount += g_Players[0].holeStatus != HOLE_STATUS_PLAYING;
+            if (g_Players[0].holeStatus != HOLE_STATUS_PLAYING) {
+                shownHoleCount++;
+            }
             pageTitlesRow = PAGE_TITLES_TOURNAMENT;
             if (shownHoleCount > 0) {
                 if (g_Scorecard.content.holeIndex == 1) {
