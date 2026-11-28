@@ -94,7 +94,7 @@ void GrantWinsStarsAndBadges(void) {
 
     for (row = 0; row != RING_SHOT_COURSE_COUNT; row++) {
         for (column = 0; column != RING_SHOT_HOLE_COUNT; column++) {
-            save->records.hasRingShotStar[row][column] = TRUE;
+            save->records.ringShotClearTotals[row][column] = 1;
         }
     }
 
@@ -115,7 +115,7 @@ void GrantRingShotProgressAndPoints(void) {
 
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            save->records.hasRingShotStar[courseIndex][holeIndex] = TRUE;
+            save->records.ringShotClearTotals[courseIndex][holeIndex] = 1;
             for (index = 0; index != GRANTED_CLEAR_CHARACTER_COUNT; index++) {
                 save->ringShotClearCounts[courseIndex][holeIndex][index] = 1;
             }

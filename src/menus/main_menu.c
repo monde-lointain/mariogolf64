@@ -6297,7 +6297,7 @@ void DrawModeSelect(Gfx **displayListHead) {
         (f_ModeChoiceIcons[0][g_MenuMemory.modeChoice] == MODE_ICON_RING_SHOT)) {
         for (courseIndex = 0, starCount = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
             for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-                if (save->records.hasRingShotStar[courseIndex][holeIndex] > 0) {
+                if (save->records.ringShotClearTotals[courseIndex][holeIndex] > 0) {
                     starCount++;
                 }
             }
@@ -9308,7 +9308,7 @@ void DrawMenuRingShotStars(Gfx **displayListHead, s32 centerX, s32 centerY) {
 
         // A hole with its star draws the gold star, from the render tile, and
         // one without draws the silver star
-        if (save->records.hasRingShotStar[g_MenuMemory.courseIndex][holeIndex]) {
+        if (save->records.ringShotClearTotals[g_MenuMemory.courseIndex][holeIndex] != 0) {
             tile = G_TX_RENDERTILE;
         }
         else {

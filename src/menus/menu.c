@@ -1991,7 +1991,7 @@ Boolean HasEveryRingShotStar(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex]) {
+            if (save->records.ringShotClearTotals[courseIndex][holeIndex] != 0) {
                 starCount++;
             }
         }
@@ -2010,7 +2010,7 @@ Boolean IsDonkeyKongUnlocked(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex]) {
+            if (save->records.ringShotClearTotals[courseIndex][holeIndex] != 0) {
                 starCount++;
             }
         }
@@ -2031,7 +2031,7 @@ s32 GetRingShotCourseOpenedAtStarCount(void) {
     starCount = 0;
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex]) {
+            if (save->records.ringShotClearTotals[courseIndex][holeIndex] != 0) {
                 starCount++;
             }
         }

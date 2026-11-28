@@ -255,7 +255,7 @@ s32 CountOpenRingShotCourses(void) {
 
     for (courseIndex = 0; courseIndex != RING_SHOT_COURSE_COUNT; courseIndex++) {
         for (holeIndex = 0; holeIndex != RING_SHOT_HOLE_COUNT; holeIndex++) {
-            if (save->records.hasRingShotStar[courseIndex][holeIndex] > 0) {
+            if (save->records.ringShotClearTotals[courseIndex][holeIndex] > 0) {
                 starCount++;
             }
         }
@@ -1302,13 +1302,14 @@ void DrawRingShotStars(Gfx **displayListHead, s32 centerX UNUSED, s32 centerY UN
 
         courseIndex = memory->courseIndex;
         if (holeIndex == memory->holeIndex) {
-            tile = !save->records.hasRingShotStar[courseIndex][holeIndex] ?
+            tile = save->records.ringShotClearTotals[courseIndex][holeIndex] == 0 ?
                 TILE_SPINNING_EMPTY_STAR :
                 TILE_SPINNING_STAR;
         }
         else {
-            tile = !save->records.hasRingShotStar[courseIndex][holeIndex] ? TILE_STILL_EMPTY_STAR :
-                                                                            TILE_STILL_STAR;
+            tile = save->records.ringShotClearTotals[courseIndex][holeIndex] == 0 ?
+                TILE_STILL_EMPTY_STAR :
+                TILE_STILL_STAR;
         }
 
         DrawTextureRectangle(
