@@ -247,9 +247,9 @@ s32 MarkUsableClubs(s32 unused UNUSED, s16 *clubs, Boolean8 *isUsable) {
     return CLUB_SET_SIZE;
 }
 
-// The height that the aim camera keeps above at (x, z): the ground or
-// water there, or outside Mini-Golf where that is above zero, the ball's
-// height (at least zero)
+// The height that the aim camera keeps above at (x, z): the ground or water
+// there, or outside Mini-Golf where that is below the course's zero height,
+// the lower of the ball and the zero height. Course y grows downward.
 s32 GetAimCameraGround(s32 x, s32 z) {
     s32 height = GetGroundOrWaterHeight(x, z);
     s32 ballHeight;
