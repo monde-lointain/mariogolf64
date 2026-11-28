@@ -885,7 +885,9 @@ typedef s32 BallSprite;
 #define CUP_VIEW_SHADOW_SHADE_MIN 0x3F
 #define SHADOW_DEPTH_GAP_MIN 8
 #define AFTERIMAGE_HALF_SIZE_MIN QuarterPixels(1)
-#define UNDERGROUND_BALL_DEPTH 153.6f
+// 1 cm: a ball no higher than this above the ground lies on it, and sinks into
+// it as its surface's sinkDepth says; a higher one is drawn whole
+#define GROUNDED_BALL_HEIGHT_MAX (0.1f * UNITS_PER_DECIMETER)
 #define SHADOWLESS_CUP_BALL_HEIGHT 768.0f
 // The pika balls are drawn as models only while the current ball is nearer than
 // this
@@ -935,14 +937,14 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
     ScreenPoint ballPoint;
     ScreenPoint shadowPoint;
     s32 i;
-    Boolean isCurrentBallAboveGround = FALSE;
+    Boolean isCurrentBallOnGround = FALSE;
     GolfBall *ball;
     BallAfterimage *afterimage;
     SurfaceTraits *surface;
     SurfaceTraits *pikaBallSurface;
     s32 groundHeight;
     BallSprite spriteKind;
-    Boolean isAboveGround;
+    Boolean isOnGround;
     BallLie exposure;
     Boolean isAboveCup;
     s32 ballDepth;
@@ -1099,13 +1101,13 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                 ball->position[AXIS_Z] * WORLD_TO_COURSE_SCALE
             );
             spriteKind = BALL_SPRITE_FULL;
-            isAboveGround = TRUE;
+            isOnGround = TRUE;
             if (ball->position[AXIS_Y] * WORLD_TO_COURSE_SCALE <
-                groundHeight - UNDERGROUND_BALL_DEPTH) {
-                isAboveGround = FALSE;
+                groundHeight - GROUNDED_BALL_HEIGHT_MAX) {
+                isOnGround = FALSE;
             }
 
-            if (isAboveGround) {
+            if (isOnGround) {
                 if (surface->sinkDepth == SINK_DEPTH_BURIED) {
                     exposure = BALL_BURIED;
                 }
@@ -1209,7 +1211,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
 
                     primDepth &= ~3;
                     if (g_GameState.currentPlayerIndex == i) {
-                        isCurrentBallAboveGround = isAboveGround;
+                        isCurrentBallOnGround = isOnGround;
                         f_CurrentBallScreenPoint.depth = primDepth;
                         f_CurrentBallScreenPoint.x = ballPoint.x;
                         f_CurrentBallScreenPoint.y = ballPoint.y;
@@ -1297,7 +1299,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         gDPSetRenderMode(gfx++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
                         gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 0x3F);
                         gDPPipeSync(gfx++);
-                        if (isAboveGround == TRUE) {
+                        if (isOnGround == TRUE) {
                             spriteKind = BALL_SPRITE_DOT_SHADOWED;
                             gSPStretchedTextureRectangle(
                                 gfx++,
@@ -1337,7 +1339,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, OPAQUE_ALPHA);
                         gDPPipeSync(gfx++);
                         spriteKind = BALL_SPRITE_FAR_DOT;
-                        if (isAboveGround == TRUE) {
+                        if (isOnGround == TRUE) {
                             spriteKind = BALL_SPRITE_FAR_DOT_SHADOWED;
                         }
                     }
@@ -1752,7 +1754,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                 f_GolfBalls[i].alpha == BALL_SHOWN &&
                 (g_IsCupViewShown || ball->isInCup != TRUE)) {
                 pikaBallSurface = ball->surface;
-                if ((!isCurrentBallAboveGround || pikaBallSurface->sinkDepth == SINK_DEPTH_NONE) &&
+                if ((!isCurrentBallOnGround || pikaBallSurface->sinkDepth == SINK_DEPTH_NONE) &&
                     ball->alpha > 0) {
                     gDPPipeSync(gfx++);
                     gSPMatrix(
