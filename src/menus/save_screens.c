@@ -1327,23 +1327,23 @@ s32 GetOpenRingShotCourseCount(void) {
         }
     }
 
-    if (starCount >= RING_SHOT_STARS_PER_OPENED_COURSE * 5) {
+    if (starCount >= StarsToOpen(6)) {
         return 6;
     }
 
-    if (starCount >= RING_SHOT_STARS_PER_OPENED_COURSE * 4) {
+    if (starCount >= StarsToOpen(5)) {
         return 5;
     }
 
-    if (starCount >= RING_SHOT_STARS_PER_OPENED_COURSE * 3) {
+    if (starCount >= StarsToOpen(4)) {
         return 4;
     }
 
-    if (starCount >= RING_SHOT_STARS_PER_OPENED_COURSE * 2) {
+    if (starCount >= StarsToOpen(3)) {
         return 3;
     }
 
-    if (starCount >= RING_SHOT_STARS_PER_OPENED_COURSE) {
+    if (starCount >= StarsToOpen(2)) {
         return 2;
     }
 

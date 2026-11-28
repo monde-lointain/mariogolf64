@@ -17,6 +17,8 @@
 #define RING_SHOT_HOLE_COUNT 6
 // Each Ring Shot course after the first opens after this many more stars
 #define RING_SHOT_STARS_PER_OPENED_COURSE 4
+// The stars needed to open a count of Ring Shot courses
+#define StarsToOpen(courseCount) (((courseCount) - 1) * RING_SHOT_STARS_PER_OPENED_COURSE)
 
 // The courses' layouts are kept as course records. The six main courses
 // have one each, as do the two mini-golf courses and the driving range.

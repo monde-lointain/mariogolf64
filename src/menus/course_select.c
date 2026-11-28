@@ -56,9 +56,6 @@ enum PlanksState {
 
 typedef s32 PlanksState;
 
-// The stars needed to open a count of Ring Shot courses
-#define StarsToOpen(courseCount) (((courseCount) - 1) * RING_SHOT_STARS_PER_OPENED_COURSE)
-
 // The asset IDs of the images
 #define ASSET_HOLE_SIGN 0x739
 #define ASSET_PLANKS 0x8ED
