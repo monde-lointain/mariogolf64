@@ -365,7 +365,8 @@ static Vtx f_UnusedSquareVertices[] UNUSED = {
     {{{7, -14, 0}, 0, {0x800, 0}, {0x00, 0x00, 0xFF, 0x00}}},
     {{{-7, -14, 0}, 0, {0, 0}, {0xFF, 0x00, 0x00, 0x00}}},
 };
-static Vtx f_PikaBallVertices[] = {
+// A quad on each of the ball's four sides
+static Vtx f_PikaBallVertices[4 * QUAD_VERTEX_COUNT] = {
     {{{-2, -1, -5}, 0, {0, 0x200}, {0xFF, 0x00, 0x00, 0xFF}}},
     {{{2, -1, -5}, 0, {0x800, 0x200}, {0xFF, 0x00, 0x00, 0xFF}}},
     {{{-2, 1, -5}, 0, {0, 0}, {0xFF, 0x00, 0x00, 0xFF}}},
@@ -1757,7 +1758,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         &ball->matrices[g_DrawBufferIndex],
                         G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW
                     );
-                    gSPVertex(gfx++, f_PikaBallVertices, 16, 0);
+                    gSPVertex(gfx++, f_PikaBallVertices, ARRAY_COUNT(f_PikaBallVertices), 0);
                     gSP2Triangles(gfx++, 0, 2, 1, 0, 1, 2, 3, 0);
                     gSP2Triangles(gfx++, 4, 6, 5, 0, 5, 6, 7, 0);
                     gSP2Triangles(gfx++, 8, 9, 10, 0, 9, 11, 10, 0);
