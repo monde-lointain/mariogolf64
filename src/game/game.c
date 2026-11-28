@@ -361,7 +361,7 @@ FILE_STATIC s32 f_PerspectiveNormalization;
 // alone rather than a Camera: nothing reaches the four bytes before it, and
 // libc's errno follows it where a Camera's mode would be.
 FILE_STATIC CameraView f_SpareCameraView;
-FILE_STATIC Gfx f_DisplayLists[2][DISPLAY_LIST_LENGTH];
+FILE_STATIC Gfx f_DisplayLists[DRAW_BUFFER_COUNT][DISPLAY_LIST_LENGTH];
 
 // Where StartGame places the spare view and the inset camera's view
 #define SPARE_VIEW_LEFT 128
