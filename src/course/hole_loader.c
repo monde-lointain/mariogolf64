@@ -456,7 +456,7 @@ NO_RESULT ChooseHoleConditions(void) {
     u32 cupDraw;
     CourseRecordIndex courseRecordIndex;
 
-    g_TurnBallSimulation.playerIndex = -1;
+    g_TurnBallSimulation.playerIndex = NO_LAUNCHING_PLAYER;
     if (g_Scene == SCENE_PLAY_BEST_SHOT_REPLAY ||
         g_GameState.gameMode == GAME_MODE_RECORD_REPLAY ||
         g_GameState.replayKind != REPLAY_KIND_NONE) {

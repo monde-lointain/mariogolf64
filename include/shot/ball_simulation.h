@@ -182,6 +182,9 @@ typedef s8 LaunchPurpose8;
 #define IsStrokeOrTrialLaunch(purpose) \
     ((purpose) == LAUNCH_PURPOSE_STROKE || (purpose) == LAUNCH_PURPOSE_TRIAL)
 
+// The playerIndex of a ball simulation that no player has launched
+#define NO_LAUNCHING_PLAYER (-1)
+
 typedef struct BallSimulation {
     s32 startPosition[AXIS_COUNT];
     // The last point the ball crossed over gently sloping ground that is not
@@ -215,7 +218,7 @@ typedef struct BallSimulation {
     Surface8 launchSurface; // The surface launched from
     Surface8 surface; // The surface that the ball is on
     Surface8 surfaceBelow; // The surface under the ball, in the air too
-    s8 playerIndex;
+    s8 playerIndex; // Who launched the ball, or NO_LAUNCHING_PLAYER
     StepFlags8 stepFlags; // Of the last substep
     // The surface of the first bounce, if on the ground; at first, where
     // the ball started
