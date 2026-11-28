@@ -3028,12 +3028,12 @@ void DrawLargeTextWithShadow(
     u8 env[RGB_CHANNEL_COUNT];
     u8 prim[RGB_CHANNEL_COUNT];
 
-    env[RED_CHANNEL] = envColor >> 24;
-    env[GREEN_CHANNEL] = envColor >> 16;
-    env[BLUE_CHANNEL] = envColor >> 8;
-    prim[RED_CHANNEL] = primColor >> 24;
-    prim[GREEN_CHANNEL] = primColor >> 16;
-    prim[BLUE_CHANNEL] = primColor >> 8;
+    env[RED_CHANNEL] = envColor >> RGBA_RED_SHIFT;
+    env[GREEN_CHANNEL] = envColor >> RGBA_GREEN_SHIFT;
+    env[BLUE_CHANNEL] = envColor >> RGBA_BLUE_SHIFT;
+    prim[RED_CHANNEL] = primColor >> RGBA_RED_SHIFT;
+    prim[GREEN_CHANNEL] = primColor >> RGBA_GREEN_SHIFT;
+    prim[BLUE_CHANNEL] = primColor >> RGBA_BLUE_SHIFT;
     gDPPipeSync(gfx++);
     gDPSetEnvColor(
         gfx++,

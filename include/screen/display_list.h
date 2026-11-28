@@ -100,15 +100,22 @@ static inline void SetLightColor(Light *light, s32 red, s32 green, s32 blue) {
 #define TRANSPARENT_ALPHA 0
 #define OPAQUE_ALPHA 0xFF
 
+// Where the 8-bit channels sit in a 32-bit RGBA color, with the alpha lowest
+#define RGBA_RED_SHIFT 24
+#define RGBA_GREEN_SHIFT 16
+#define RGBA_BLUE_SHIFT 8
+
 // A 32-bit RGBA color, as gSPModifyVertex takes a vertex color. A red of
 // 0x80 or more reaches the sign bit, which C leaves undefined to shift as an
 // int; shifting a u32 gives the same bits.
 #ifdef AVOID_UB
 #    define RgbaColor(red, green, blue, alpha) \
-        (((u32)(red) << 24) | ((green) << 16) | ((blue) << 8) | (alpha))
+        (((u32)(red) << RGBA_RED_SHIFT) | ((green) << RGBA_GREEN_SHIFT) | \
+            ((blue) << RGBA_BLUE_SHIFT) | (alpha))
 #else
 #    define RgbaColor(red, green, blue, alpha) \
-        (((red) << 24) | ((green) << 16) | ((blue) << 8) | (alpha))
+        (((red) << RGBA_RED_SHIFT) | ((green) << RGBA_GREEN_SHIFT) | ((blue) << RGBA_BLUE_SHIFT) | \
+            (alpha))
 #endif
 
 // Appends a pipe sync followed by a single-command GBI state setter.
