@@ -2431,7 +2431,7 @@ void SetUpChosenGame(void) {
             sprintf(player->name, "%s", g_GameBoyCharacters[player->gameBoyCharacterIndex].name);
         }
         else {
-            player->gameBoyCharacterIndex = -1;
+            player->gameBoyCharacterIndex = NO_GAME_BOY_CHARACTER;
             sprintf(
                 player->name,
                 "%s",

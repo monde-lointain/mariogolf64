@@ -15,6 +15,8 @@
 #define PAK_ACCESS_OK 0
 
 #define GAME_BOY_CHARACTER_COUNT 4
+// The gameBoyCharacterIndex of a player who isn't a Game Boy character
+#define NO_GAME_BOY_CHARACTER (-1)
 #define GAME_BOY_CHARACTER_NAME_LENGTH 12
 // The most experience a Game Boy character can hold
 #define GAME_BOY_EXPERIENCE_MAX 9999

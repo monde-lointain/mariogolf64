@@ -194,7 +194,8 @@ typedef struct Player {
     s32 stopwatchFrameCount; // The player's time in the stopwatch modes
     RingState8 ringStates[RING_COUNT]; // For Ring Shot
     CButtonPalette8 paletteIndex; // Which of the character's palettes it wears
-    s8 gameBoyCharacterIndex; // For the Game Boy characters, from CHARACTER_KID on
+    // For the Game Boy characters, from CHARACTER_KID on, or NO_GAME_BOY_CHARACTER
+    s8 gameBoyCharacterIndex;
     u8 unusedAfterGameBoyIndex[3];
     s32 driveDistance; // UNMEASURED_DISTANCE, or UNCOUNTED_DISTANCE
     s32 pinDistance; // UNMEASURED_DISTANCE, or UNCOUNTED_DISTANCE
