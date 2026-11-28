@@ -480,7 +480,9 @@ static Gfx f_MovieImageSetupDisplayList[] = {
     gsDPPipeSync(),
     gsDPSetRenderMode(G_RM_AA_TEX_EDGE, G_RM_AA_TEX_EDGE2),
 };
-static Vtx f_ReadyGoVertices[12] = {
+// The edges of DrawReadyGoMovie's strips, a pair of vertices at each from the
+// top; each strip spans from its pair to the next
+static Vtx f_ReadyGoVertices[] = {
     {{{-76, 28, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{76, 28, 0}, 0, {0x1300, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{-76, 16, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
@@ -2115,7 +2117,6 @@ void DrawPuttCaption(Gfx **displayListHead) {
 #define GO_GROWTH_PER_FRAME 2.0f
 #define GO_FADE_PER_FRAME 32
 #define READY_GO_DISTANCE (-300.0f)
-#define READY_GO_VERTEX_COUNT 12
 #define READY_GO_STRIP_COUNT 5
 #define READY_WIDTH 160
 #define READY_STRIP_HEIGHT 12
@@ -2257,7 +2258,7 @@ void DrawReadyGoMovie(Gfx **displayListHead) {
         PhysicalAddress(&f_ReadyGoMatrices[f_MovieBackBuffer]),
         G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW
     );
-    gSPVertex(gfx++, f_ReadyGoVertices, READY_GO_VERTEX_COUNT, 0);
+    gSPVertex(gfx++, f_ReadyGoVertices, ARRAY_COUNT(f_ReadyGoVertices), 0);
     for (stripIndex = 0; stripIndex != READY_GO_STRIP_COUNT; stripIndex++) {
         if (f_MovieDrawCount < GO_DRAW) {
             stripHeight = (stripIndex != READY_GO_STRIP_COUNT - 1) ? READY_STRIP_HEIGHT :
