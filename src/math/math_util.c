@@ -22,6 +22,8 @@
 // CRC-16/X.25: reflected CCITT polynomial, all ones in and inverted out
 #define CRC16_REFLECTED_POLYNOMIAL 0x8408
 #define CRC16_INITIAL_VALUE 0xFFFF
+// The CRC's 16 bits, which ComputeCrc16 computes in a 32-bit word
+#define CRC16_MASK 0xFFFF
 
 static s32 f_RandomSeed = 0;
 // Only the N64 divides by it
@@ -115,7 +117,7 @@ u16 ComputeCrc16(u8 *bytes, u32 size) {
     }
 
     crc = ~crc;
-    crc &= 0xFFFF;
+    crc &= CRC16_MASK;
     osSyncPrintf("CRC = %x\n", crc);
     return crc;
 }
