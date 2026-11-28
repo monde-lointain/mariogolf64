@@ -607,7 +607,7 @@ static u8 f_InsetFrameTexture[] RCP_ALIGNED = {
 DEFINE_ROM_ARRAY(inset_frame_texture, f_InsetFrameTexture);
 static LandingReaction f_LandingReaction = LANDING_REACTION_NONE;
 static s32 f_LandingReactionFrame = NO_LANDING_REACTION_FRAME;
-static Vtx f_LandingPanelVertices[4] = {
+static Vtx f_LandingPanelVertices[QUAD_VERTEX_COUNT] = {
     {{{-72, 20, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{-72, -20, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{72, -20, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
@@ -616,7 +616,7 @@ static Vtx f_LandingPanelVertices[4] = {
 static s32 f_GreenGridAlpha = GREEN_GRID_ALPHA;
 // The quad that each segment of the ball trail, and of the green grid, moves
 // into place on the screen
-static Vtx f_BallTrailVertices[4] = {
+static Vtx f_BallTrailVertices[QUAD_VERTEX_COUNT] = {
     {{{0, 0, -100}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0x7F}}},
     {{{0, -1, -100}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0x7F}}},
     {{{48, -1, -100}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0x7F}}},

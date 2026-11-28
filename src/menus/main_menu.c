@@ -1103,7 +1103,7 @@ static char f_SoundTestSoundNames[][SOUND_TEST_SOUND_NAME_LENGTH] = {
     "NONE_SE",
     "NONE_SE",
 };
-static Vtx f_UnusedQuadVertices[8] UNUSED = {
+static Vtx f_UnusedQuadVertices[2 * QUAD_VERTEX_COUNT] UNUSED = {
     {{{-32, 32, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{-32, 0, 0}, 0, {0, 2048}, {0xFF, 0xFF, 0xFF, 0xFF}}},
     {{{32, 0, 0}, 0, {4096, 2048}, {0xFF, 0xFF, 0xFF, 0xFF}}},

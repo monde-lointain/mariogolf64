@@ -541,7 +541,7 @@ static s32 f_DrawParity = 0;
 static s32 f_UnusedWordAfterDrawParity UNUSED = 0;
 // A square, textured with g_ShadowTexture, laid on the ground plane by
 // f_ShadowMatrices
-static Vtx f_ShadowVertices[4] = {
+static Vtx f_ShadowVertices[QUAD_VERTEX_COUNT] = {
     {
         {
             {-SHADOW_QUAD_HALF_SIZE, SHADOW_QUAD_HALF_SIZE, 0},
