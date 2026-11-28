@@ -2293,8 +2293,9 @@ void CheckControllersAndSetPans(void) {
     }
 
     for (playerIndex = 0; playerIndex != g_GameState.playerCount; playerIndex++) {
-        (&g_Players[playerIndex])->soundPan =
-            f_PlayerSoundPans[g_GameState.playerCount - 1][playerIndex];
+        Player *player = &g_Players[playerIndex];
+
+        player->soundPan = f_PlayerSoundPans[g_GameState.playerCount - 1][playerIndex];
     }
 }
 
