@@ -3961,38 +3961,38 @@ void DrawScoresPage(Gfx **displayListHead) {
                     backTotal += g_Players[i].holes[j].strokeCount;
                 }
 
-                if ((standing < -2 && course->holes[j].par == PAR_FIVE) ||
-                    (standing < -1 && course->holes[j].par != PAR_FIVE)) {
+                if ((standing < SCORE_TO_PAR_EAGLE && course->holes[j].par == PAR_FIVE) ||
+                    (standing < SCORE_TO_PAR_BIRDIE && course->holes[j].par != PAR_FIVE)) {
                     if (colorIndex != PULSING_COLOR) {
                         colorIndex = PULSING_COLOR;
                         SetTextColor(&gfx, pulseRed, pulseGreen, pulseBlue);
                     }
                 }
-                else if (standing < -1) {
+                else if (standing < SCORE_TO_PAR_BIRDIE) {
                     if (colorIndex != EAGLE_COLOR) {
                         colorIndex = EAGLE_COLOR;
                         SetTextColor(&gfx, 0xFF, 0, 0);
                     }
                 }
-                else if (standing < 0) {
+                else if (standing < SCORE_TO_PAR_PAR) {
                     if (colorIndex != BIRDIE_COLOR) {
                         colorIndex = BIRDIE_COLOR;
                         SetTextColor(&gfx, 0xFF, 0x7F, 0x1F);
                     }
                 }
-                else if (standing == 0) {
+                else if (standing == SCORE_TO_PAR_PAR) {
                     if (colorIndex != PAR_COLOR) {
                         colorIndex = PAR_COLOR;
                         SetTextColor(&gfx, 0xFF, 0xFF, 0xFF);
                     }
                 }
-                else if (standing >= 2) {
+                else if (standing >= SCORE_TO_PAR_DOUBLE_BOGEY) {
                     if (colorIndex != DOUBLE_BOGEY_COLOR) {
                         colorIndex = DOUBLE_BOGEY_COLOR;
                         SetTextColor(&gfx, 0x9F, 0xBF, 0xFF);
                     }
                 }
-                else if (standing > 0) {
+                else if (standing > SCORE_TO_PAR_PAR) {
                     if (colorIndex != BOGEY_COLOR) {
                         colorIndex = BOGEY_COLOR;
                         SetTextColor(&gfx, 0x7F, 0xFF, 0x7F);
