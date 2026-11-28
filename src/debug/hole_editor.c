@@ -2112,7 +2112,7 @@ void UpdateWallEditor(void) {
     PrintDebugHex(editKind, TRIANGLE_TEXT_COLUMN, EDIT_KIND_TEXT_ROW);
     sprintf(text, "EditNo%d   ", f_WallTriangleIndex);
     PrintDebugText(text, WALL_TEXT_COLUMN, WALL_TEXT_ROW);
-    if ((editKind == TRIANGLE_EDIT_MOVE) | (isDropping == TRUE)) {
+    if (editKind == TRIANGLE_EDIT_MOVE || isDropping == TRUE) {
         // Left over from the triangle editor, though walls move along the world
         // axes: both turned steps are overwritten
         stepZ = stepUp;
@@ -2288,7 +2288,7 @@ void UpdateWallEditor(void) {
     f_WallCameraYaw = f_WallCameraYawAngle * EDITOR_ANGLE_TO_RADIANS;
 
     // The first frame without an edit rebuilds the slopes
-    if ((f_LastWallEditKind != TRIANGLE_EDIT_NONE) & (editKind == TRIANGLE_EDIT_NONE)) {
+    if (f_LastWallEditKind != TRIANGLE_EDIT_NONE && editKind == TRIANGLE_EDIT_NONE) {
         UpdateTriangleSlopes();
     }
 

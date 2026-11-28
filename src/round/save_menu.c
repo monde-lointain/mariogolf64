@@ -600,7 +600,8 @@ void AnimateModeIcons(Boolean isImmediate) {
     s32 slot;
 
     save = GetSaveData();
-    if ((++f_IconFrameTime >= ICON_FRAME_PERIOD) | (isImmediate == TRUE)) {
+    f_IconFrameTime++;
+    if (f_IconFrameTime >= ICON_FRAME_PERIOD || isImmediate == TRUE) {
         f_IconFrameTime = 0;
         for (slot = 0; slot != SAVED_GAME_COUNT; slot++) {
             if (!save->savedGames[slot].isValid) {

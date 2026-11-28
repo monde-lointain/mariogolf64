@@ -970,7 +970,7 @@ s32 PlanShot(CurrentShot *plannedShot) {
             }
         }
 
-        if ((f_HoleTargetToPar <= 0) & (mishit != 0) && !IsTrialShotSafe()) {
+        if (f_HoleTargetToPar <= 0 && mishit != 0 && !IsTrialShotSafe()) {
             f_TrialShot.impactGaugeFrame = savedImpactGaugeFrame;
             f_TrialShot.powerGaugeFrame = savedPowerGaugeFrame;
         }
