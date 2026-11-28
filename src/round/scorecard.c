@@ -70,6 +70,8 @@
 #define ROW_FLIP_END_DEGREES 175
 #define ROW_FLIP_SOUND_CHANNEL 13
 
+// The face shown for a player who is not behind
+#define USUAL_FACE_IMAGE_OFFSET 0
 // The face shown for a player behind
 #define BEHIND_FACE_IMAGE_OFFSET 4
 #define THREE_PAGE_COUNT 3
@@ -654,7 +656,7 @@ HALVED:
         case GAME_MODE_RECORD_REPLAY:
         case GAME_MODE_RING_SHOT:
             for (i = 0; i != g_GameState.playerCount; i++) {
-                g_Scorecard.content.faceImageOffsets[i] = 0;
+                g_Scorecard.content.faceImageOffsets[i] = USUAL_FACE_IMAGE_OFFSET;
             }
 
             break;
@@ -685,7 +687,7 @@ HALVED:
                             g_Players[i].handicap
                         ) <=
                     0) {
-                    g_Scorecard.content.faceImageOffsets[i] = 0;
+                    g_Scorecard.content.faceImageOffsets[i] = USUAL_FACE_IMAGE_OFFSET;
                 }
                 else {
                     g_Scorecard.content.faceImageOffsets[i] = BEHIND_FACE_IMAGE_OFFSET;
@@ -697,17 +699,17 @@ HALVED:
         case GAME_MODE_GET_CHARACTER:
             if (g_Players[0].holes[g_Scorecard.content.holeIndex - 1].strokeCount <
                 g_Players[1].holes[g_Scorecard.content.holeIndex - 1].strokeCount) {
-                g_Scorecard.content.faceImageOffsets[0] = 0;
+                g_Scorecard.content.faceImageOffsets[0] = USUAL_FACE_IMAGE_OFFSET;
                 g_Scorecard.content.faceImageOffsets[1] = BEHIND_FACE_IMAGE_OFFSET;
             }
             else if (g_Players[1].holes[g_Scorecard.content.holeIndex - 1].strokeCount <
                 g_Players[0].holes[g_Scorecard.content.holeIndex - 1].strokeCount) {
                 g_Scorecard.content.faceImageOffsets[0] = BEHIND_FACE_IMAGE_OFFSET;
-                g_Scorecard.content.faceImageOffsets[1] = 0;
+                g_Scorecard.content.faceImageOffsets[1] = USUAL_FACE_IMAGE_OFFSET;
             }
             else {
-                g_Scorecard.content.faceImageOffsets[0] = 0;
-                g_Scorecard.content.faceImageOffsets[1] = 0;
+                g_Scorecard.content.faceImageOffsets[0] = USUAL_FACE_IMAGE_OFFSET;
+                g_Scorecard.content.faceImageOffsets[1] = USUAL_FACE_IMAGE_OFFSET;
             }
 
             break;
@@ -717,7 +719,7 @@ HALVED:
             // they did. The test seems reversed: only the players with the most
             // strokes keep the usual face.
             for (i = 0; i != g_GameState.playerCount; i++) {
-                g_Scorecard.content.faceImageOffsets[i] = 0;
+                g_Scorecard.content.faceImageOffsets[i] = USUAL_FACE_IMAGE_OFFSET;
                 for (j = 0; j != g_GameState.playerCount; j++) {
                     if (g_Players[i].holes[g_Scorecard.content.holeIndex - 1].strokeCount <
                         g_Players[j].holes[g_Scorecard.content.holeIndex - 1].strokeCount) {
@@ -779,7 +781,7 @@ void SetScorecardLayout(ScorecardLayout layout) {
         case GAME_MODE_RECORD_REPLAY:
         case GAME_MODE_RING_SHOT:
             for (i = 0; i != g_GameState.playerCount; i++) {
-                g_Scorecard.content.faceImageOffsets[i] = 0;
+                g_Scorecard.content.faceImageOffsets[i] = USUAL_FACE_IMAGE_OFFSET;
             }
 
             break;
@@ -798,10 +800,10 @@ void SetScorecardLayout(ScorecardLayout layout) {
                 }
             }
 
-            // Every rank is below the player count, so this always picks 0
+            // Every rank is below the player count, so every player gets the usual face
             for (i = 0; i != g_GameState.playerCount; i++) {
                 if (ranks[i] < g_GameState.playerCount + 1) {
-                    g_Scorecard.content.faceImageOffsets[i] = 0;
+                    g_Scorecard.content.faceImageOffsets[i] = USUAL_FACE_IMAGE_OFFSET;
                 }
                 else {
                     g_Scorecard.content.faceImageOffsets[i] = BEHIND_FACE_IMAGE_OFFSET;
@@ -823,16 +825,16 @@ void SetScorecardLayout(ScorecardLayout layout) {
             }
 
             if (holesWon[0] > holesWon[1]) {
-                g_Scorecard.content.faceImageOffsets[0] = 0;
+                g_Scorecard.content.faceImageOffsets[0] = USUAL_FACE_IMAGE_OFFSET;
                 g_Scorecard.content.faceImageOffsets[1] = BEHIND_FACE_IMAGE_OFFSET;
             }
             else if (holesWon[0] < holesWon[1]) {
                 g_Scorecard.content.faceImageOffsets[0] = BEHIND_FACE_IMAGE_OFFSET;
-                g_Scorecard.content.faceImageOffsets[1] = 0;
+                g_Scorecard.content.faceImageOffsets[1] = USUAL_FACE_IMAGE_OFFSET;
             }
             else {
-                g_Scorecard.content.faceImageOffsets[0] = 0;
-                g_Scorecard.content.faceImageOffsets[1] = 0;
+                g_Scorecard.content.faceImageOffsets[0] = USUAL_FACE_IMAGE_OFFSET;
+                g_Scorecard.content.faceImageOffsets[1] = USUAL_FACE_IMAGE_OFFSET;
             }
 
             break;
@@ -848,10 +850,10 @@ void SetScorecardLayout(ScorecardLayout layout) {
                 }
             }
 
-            // Every rank is below the player count, so this always picks 0
+            // Every rank is below the player count, so every player gets the usual face
             for (i = 0; i != g_GameState.playerCount; i++) {
                 if (skinsRanks[i] < g_GameState.playerCount + 1) {
-                    g_Scorecard.content.faceImageOffsets[i] = 0;
+                    g_Scorecard.content.faceImageOffsets[i] = USUAL_FACE_IMAGE_OFFSET;
                 }
                 else {
                     g_Scorecard.content.faceImageOffsets[i] = BEHIND_FACE_IMAGE_OFFSET;
