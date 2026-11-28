@@ -1905,23 +1905,23 @@ void InitSkyColors(void) {
                 SKY_IMAGE_DIVISOR;
         }
         else {
-            blended[0] = from->backgroundColor[RED_CHANNEL] +
+            blended[RED_CHANNEL] = from->backgroundColor[RED_CHANNEL] +
                 ((to->backgroundColor[RED_CHANNEL] - from->backgroundColor[RED_CHANNEL]) *
                     f_SkyBlendStep / SKY_BLEND_STEP_COUNT);
-            blended[1] = from->backgroundColor[GREEN_CHANNEL] +
+            blended[GREEN_CHANNEL] = from->backgroundColor[GREEN_CHANNEL] +
                 ((to->backgroundColor[GREEN_CHANNEL] - from->backgroundColor[GREEN_CHANNEL]) *
                     f_SkyBlendStep / SKY_BLEND_STEP_COUNT);
-            blended[2] = from->backgroundColor[BLUE_CHANNEL] +
+            blended[BLUE_CHANNEL] = from->backgroundColor[BLUE_CHANNEL] +
                 ((to->backgroundColor[BLUE_CHANNEL] - from->backgroundColor[BLUE_CHANNEL]) *
                     f_SkyBlendStep / SKY_BLEND_STEP_COUNT);
             red = ((red * (PERCENT_PER_WHOLE - colors->backgroundColor[SKY_BACKGROUND_ALPHA])) +
-                      (blended[0] * colors->backgroundColor[SKY_BACKGROUND_ALPHA])) /
+                      (blended[RED_CHANNEL] * colors->backgroundColor[SKY_BACKGROUND_ALPHA])) /
                 PERCENT_PER_WHOLE;
             green = ((green * (PERCENT_PER_WHOLE - colors->backgroundColor[SKY_BACKGROUND_ALPHA])) +
-                        (blended[1] * colors->backgroundColor[SKY_BACKGROUND_ALPHA])) /
+                        (blended[GREEN_CHANNEL] * colors->backgroundColor[SKY_BACKGROUND_ALPHA])) /
                 PERCENT_PER_WHOLE;
             blue = ((blue * (PERCENT_PER_WHOLE - colors->backgroundColor[SKY_BACKGROUND_ALPHA])) +
-                       (blended[2] * colors->backgroundColor[SKY_BACKGROUND_ALPHA])) /
+                       (blended[BLUE_CHANNEL] * colors->backgroundColor[SKY_BACKGROUND_ALPHA])) /
                 PERCENT_PER_WHOLE;
         }
 
