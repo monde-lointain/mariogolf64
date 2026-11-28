@@ -227,9 +227,10 @@ typedef struct GroundLightColor {
 // The points of a tile's grid, edges included, that MeasureGroundTiles averages
 #define GROUND_TILE_AVERAGED_POINT_COUNT \
     ((GROUND_TILE_POINT_SPAN + 1) * (GROUND_TILE_POINT_SPAN + 1))
-// A tile's lowest and highest heights start past any point's
-#define UNMEASURED_LOWEST_HEIGHT 0x40000000
-#define UNMEASURED_HIGHEST_HEIGHT (-0x40000000)
+// A tile's least and greatest y start past any point's. Course y grows
+// downward, so the least is the highest ground.
+#define UNMEASURED_Y_MIN 0x40000000
+#define UNMEASURED_Y_MAX (-0x40000000)
 #define GROUND_TILE_HEIGHT_RANGE_MIN 32
 #define FLAT_GROUND_TILE_HEIGHT_RANGE 30
 // Splits a map column or row into a tile and a texel within it
@@ -2448,8 +2449,8 @@ f32 MeasureGroundTiles(void) {
     s32 xSum;
     s32 ySum;
     s32 zSum;
-    s32 lowest;
-    s32 highest;
+    s32 yMin;
+    s32 yMax;
     s32 heightRange;
     Vtx *point;
 
@@ -2459,8 +2460,8 @@ f32 MeasureGroundTiles(void) {
             xSum = 0;
             ySum = 0;
             zSum = 0;
-            lowest = UNMEASURED_LOWEST_HEIGHT;
-            highest = UNMEASURED_HIGHEST_HEIGHT;
+            yMin = UNMEASURED_Y_MIN;
+            yMax = UNMEASURED_Y_MAX;
             for (pointRow = 0; pointRow <= GROUND_TILE_POINT_SPAN; pointRow++) {
                 for (pointColumn = 0; pointColumn <= GROUND_TILE_POINT_SPAN; pointColumn++) {
                     point = GetGroundPoint(
@@ -2470,17 +2471,17 @@ f32 MeasureGroundTiles(void) {
                     xSum += point->v.ob[AXIS_X];
                     ySum += point->v.ob[AXIS_Y];
                     zSum += point->v.ob[AXIS_Z];
-                    if (point->v.ob[AXIS_Y] < lowest) {
-                        lowest = point->v.ob[AXIS_Y];
+                    if (point->v.ob[AXIS_Y] < yMin) {
+                        yMin = point->v.ob[AXIS_Y];
                     }
 
-                    if (point->v.ob[AXIS_Y] > highest) {
-                        highest = point->v.ob[AXIS_Y];
+                    if (point->v.ob[AXIS_Y] > yMax) {
+                        yMax = point->v.ob[AXIS_Y];
                     }
                 }
             }
 
-            heightRange = highest - lowest;
+            heightRange = yMax - yMin;
             if (heightRange != 0 && heightRange < GROUND_TILE_HEIGHT_RANGE_MIN) {
                 heightRange = GROUND_TILE_HEIGHT_RANGE_MIN;
             }
