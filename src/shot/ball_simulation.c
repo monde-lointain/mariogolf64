@@ -1378,13 +1378,13 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
             }
 
             if (simulation->purpose != LAUNCH_PURPOSE_CLUB_TEST &&
-                speed >= KilometersPerHour(5) &&
+                speed >= LANDING_TILT_SPEED_MIN &&
                 !g_GameState.isMiniGolf) {
                 f32 sideX = velocity[AXIS_X];
                 f32 sideY = 0.0f;
                 f32 sideZ = velocity[AXIS_Z];
 
-                if (fabsf(sideX) + fabsf(sideZ) >= KilometersPerHour(5)) {
+                if (fabsf(sideX) + fabsf(sideZ) >= LANDING_TILT_SPEED_MIN) {
                     f32 tilt = (GetStepNoise() - NOISE_MIDDLE) * LANDING_TILT_NOISE_SCALE;
 
                     if (tilt < 0.0f) {
@@ -1775,7 +1775,7 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                     f32 sideX = velocity[AXIS_X];
                     f32 sideZ = velocity[AXIS_Z];
 
-                    if (fabsf(sideX) + fabsf(sideZ) >= KilometersPerHour(5)) {
+                    if (fabsf(sideX) + fabsf(sideZ) >= ROLL_TILT_SPEED_MIN) {
                         f32 tilt = (GetStepNoise() - NOISE_MIDDLE) * ROLL_TILT_NOISE_SCALE;
 
                         sideX *= (1.0f / ROLL_TILT_FULL_SPEED);

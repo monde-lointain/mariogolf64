@@ -155,8 +155,10 @@
 // this much before it is normalized.
 #define CUP_PULL_TILT 0.7f
 #define CUP_PULL_SLIDE_RATIO_MAX 0.5f
-// Off mini golf, a fast landing tilts the ground to one side or the other at
+// Off mini golf, a landing at least LANDING_TILT_SPEED_MIN fast, whose x and z
+// speeds also add up to that much, tilts the ground to one side or the other at
 // random, by at least LANDING_TILT_MIN
+#define LANDING_TILT_SPEED_MIN KilometersPerHour(5)
 #define LANDING_TILT_NOISE_SCALE 0.1f
 #define LANDING_TILT_MIN 0.02f
 // A slower ball takes a fixed slide along the ground
@@ -196,9 +198,10 @@ typedef s32 BunkerBurial;
 #define MINI_GOLF_ROLL_JUMP_SPEED 655.0f
 #define ROLL_JUMP_SPEED KilometersPerHour(50)
 #define ROLL_JUMP_SPEED_KEPT 0.1f
-// Off mini golf, the ground under a rolling ball tilts at random to one side,
-// by up to a quarter of the share that the ball's speed is of
-// ROLL_TILT_FULL_SPEED
+// Off mini golf, the ground under a rolling ball whose x and z speeds add up to
+// at least ROLL_TILT_SPEED_MIN tilts at random to one side, by up to a quarter
+// of the share that the ball's speed is of ROLL_TILT_FULL_SPEED
+#define ROLL_TILT_SPEED_MIN KilometersPerHour(5)
 #define ROLL_TILT_NOISE_SCALE 0.5f
 #define ROLL_TILT_FULL_SPEED KilometersPerHour(20)
 // The chances that a ball on the fairway, off mini golf, sits in a divot or
