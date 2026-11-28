@@ -661,10 +661,10 @@ void StartBanner(Banner banner) {
         f_LoadedBanner = f_CurrentBanner;
 
         // The "+" and the digits
-        if (f_BannerNumber < 10) {
+        if (f_BannerNumber < TWO_DIGIT_FIRST) {
             f_BannerNumberLetterCount = 2;
         }
-        else if (f_BannerNumber < 100) {
+        else if (f_BannerNumber < THREE_DIGIT_FIRST) {
             f_BannerNumberLetterCount = 3;
         }
         else {
