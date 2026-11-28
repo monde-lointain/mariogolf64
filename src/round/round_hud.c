@@ -1706,7 +1706,6 @@ u32 GetWarmthTint(s32 warmth, s32 alpha) {
 #define GREEN_GRID_PUTT_COLUMN_SPACING 18000.0f
 #define GREEN_GRID_LANDING_WIDTH 307200.0f
 #define GREEN_GRID_SHORT_ROW_SPACING 25600.0f
-#define GREEN_GRID_PUTT_ROW_SPACING 4681.728f
 #define GREEN_GRID_ROW_SPACING 15360.0f
 #define GREEN_GRID_LANDING_ROW_SPACING 28800.0f
 #define GREEN_GRID_SCROLL_STEP 0.025f
@@ -1858,7 +1857,7 @@ void DrawGreenGrid(Gfx **displayListHead, CameraMatrices *matrices) {
             center[AXIS_X] = g_CurrentShot.ballPosition[AXIS_X];
             center[AXIS_Y] = g_CurrentShot.ballPosition[AXIS_Y];
             center[AXIS_Z] = g_CurrentShot.ballPosition[AXIS_Z];
-            rowSpacing = distance * GREEN_GRID_PUTT_ROW_SPACING / puttDistanceMax;
+            rowSpacing = distance * UNITS_PER_FOOT / puttDistanceMax;
         }
     }
     else if (distance < GREEN_GRID_LANDING_DISTANCE) {
