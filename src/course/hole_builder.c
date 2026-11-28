@@ -2372,6 +2372,9 @@ void PaintGroundTiles(void) {
                 code = nearestCode;
                 nearestDistance = searchSpans[code];
                 if (nearestDistance != 0) {
+                    // A negative span takes the code's painting at the origin.
+                    // Testing for it first, with the search and paint in an
+                    // else, changes the code.
                     if (nearestDistance < 0) {
                         painting = codePaintings[code];
 
