@@ -1421,15 +1421,18 @@ void DrawHandicaps(
             }
         }
 
-        rotation[0] = DegreesToRadians(f_HandicapGolferAngles[0]);
-        rotation[1] = DegreesToRadians(f_HandicapGolferAngles[1]);
-        rotation[2] = 0.0f;
-        translation[0] = f_HandicapGolferPositions[g_ChosenPlayerCount - 1][playerIndex][0] + slide;
-        translation[1] = f_HandicapGolferPositions[g_ChosenPlayerCount - 1][playerIndex][1];
-        translation[2] = f_HandicapGolferPositions[g_ChosenPlayerCount - 1][playerIndex][2];
-        scale[0] = f_HandicapGolferScales[playerIndex];
-        scale[1] = f_HandicapGolferScales[playerIndex];
-        scale[2] = f_HandicapGolferScales[playerIndex];
+        rotation[AXIS_X] = DegreesToRadians(f_HandicapGolferAngles[AXIS_X]);
+        rotation[AXIS_Y] = DegreesToRadians(f_HandicapGolferAngles[AXIS_Y]);
+        rotation[AXIS_Z] = 0.0f;
+        translation[AXIS_X] =
+            f_HandicapGolferPositions[g_ChosenPlayerCount - 1][playerIndex][AXIS_X] + slide;
+        translation[AXIS_Y] =
+            f_HandicapGolferPositions[g_ChosenPlayerCount - 1][playerIndex][AXIS_Y];
+        translation[AXIS_Z] =
+            f_HandicapGolferPositions[g_ChosenPlayerCount - 1][playerIndex][AXIS_Z];
+        scale[AXIS_X] = f_HandicapGolferScales[playerIndex];
+        scale[AXIS_Y] = f_HandicapGolferScales[playerIndex];
+        scale[AXIS_Z] = f_HandicapGolferScales[playerIndex];
 
         BuildTransformMatrix(transform, rotation, translation, scale);
         ConvertMatrixToFixed(

@@ -726,11 +726,13 @@ void UpdateGolfBalls(void) {
         {
             Vec3 offset;
 
-            offset[0] = ball->position[AXIS_X] - previous->position[AXIS_X];
-            offset[1] = ball->position[AXIS_Y] - previous->position[AXIS_Y];
-            offset[2] = ball->position[AXIS_Z] - previous->position[AXIS_Z];
-            distance =
-                sqrtf((offset[0] * offset[0]) + (offset[1] * offset[1]) + (offset[2] * offset[2]));
+            offset[AXIS_X] = ball->position[AXIS_X] - previous->position[AXIS_X];
+            offset[AXIS_Y] = ball->position[AXIS_Y] - previous->position[AXIS_Y];
+            offset[AXIS_Z] = ball->position[AXIS_Z] - previous->position[AXIS_Z];
+            distance = sqrtf(
+                (offset[AXIS_X] * offset[AXIS_X]) + (offset[AXIS_Y] * offset[AXIS_Y]) +
+                (offset[AXIS_Z] * offset[AXIS_Z])
+            );
         }
 
         if (f_IsBallAfterimageFast == TRUE) {

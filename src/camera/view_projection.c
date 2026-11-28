@@ -325,28 +325,28 @@ void BuildRotationMatrix(Mat4 matrix, Vec3 rotation, Vec3 translation) {
 }
 
 void BuildTransformMatrix(Mat4 matrix, Vec3 rotation, Vec3 translation, Vec3 scale) {
-    f32 sinX = sinf(rotation[0]);
-    f32 cosX = cosf(rotation[0]);
-    f32 sinY = sinf(rotation[1]);
-    f32 cosY = cosf(rotation[1]);
-    f32 sinZ = sinf(rotation[2]);
-    f32 cosZ = cosf(rotation[2]);
+    f32 sinX = sinf(rotation[AXIS_X]);
+    f32 cosX = cosf(rotation[AXIS_X]);
+    f32 sinY = sinf(rotation[AXIS_Y]);
+    f32 cosY = cosf(rotation[AXIS_Y]);
+    f32 sinZ = sinf(rotation[AXIS_Z]);
+    f32 cosZ = cosf(rotation[AXIS_Z]);
 
-    matrix[0][0] = cosY * cosZ * scale[0];
-    matrix[0][1] = cosY * sinZ * scale[0];
-    matrix[0][2] = -sinY * scale[0];
+    matrix[0][0] = cosY * cosZ * scale[AXIS_X];
+    matrix[0][1] = cosY * sinZ * scale[AXIS_X];
+    matrix[0][2] = -sinY * scale[AXIS_X];
     matrix[0][3] = 0;
-    matrix[1][0] = ((sinX * sinY * cosZ) - (cosX * sinZ)) * scale[1];
-    matrix[1][1] = ((sinX * sinY * sinZ) + (cosX * cosZ)) * scale[1];
-    matrix[1][2] = sinX * cosY * scale[1];
+    matrix[1][0] = ((sinX * sinY * cosZ) - (cosX * sinZ)) * scale[AXIS_Y];
+    matrix[1][1] = ((sinX * sinY * sinZ) + (cosX * cosZ)) * scale[AXIS_Y];
+    matrix[1][2] = sinX * cosY * scale[AXIS_Y];
     matrix[1][3] = 0;
-    matrix[2][0] = ((cosX * sinY * cosZ) + (sinX * sinZ)) * scale[2];
-    matrix[2][1] = ((cosX * sinY * sinZ) - (sinX * cosZ)) * scale[2];
-    matrix[2][2] = cosX * cosY * scale[2];
+    matrix[2][0] = ((cosX * sinY * cosZ) + (sinX * sinZ)) * scale[AXIS_Z];
+    matrix[2][1] = ((cosX * sinY * sinZ) - (sinX * cosZ)) * scale[AXIS_Z];
+    matrix[2][2] = cosX * cosY * scale[AXIS_Z];
     matrix[2][3] = 0;
-    matrix[3][0] = translation[0];
-    matrix[3][1] = translation[1];
-    matrix[3][2] = translation[2];
+    matrix[3][0] = translation[AXIS_X];
+    matrix[3][1] = translation[AXIS_Y];
+    matrix[3][2] = translation[AXIS_Z];
     matrix[3][3] = 1.0f;
 }
 
