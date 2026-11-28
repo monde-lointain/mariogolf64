@@ -871,6 +871,10 @@ typedef s32 BallSprite;
 #else
 #    define PulledAfterimageDepth(point, offset) PulledBallDepth(point, offset)
 #endif
+// A ball in the water is drawn with this alpha at the ground under the water,
+// less WATER_BALL_FADE_PER_METER for each meter above it
+#define WATER_BALL_ALPHA 100
+#define WATER_BALL_FADE_PER_METER 50
 #define FULL_SHADOW_SHADE 0x7F
 #define SHADOW_FADE_DEPTH 512
 #define SHADOW_SHADE_MIN 0x5F
@@ -1141,8 +1145,8 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         );
                         waterShade = (s32)(((ball->position[AXIS_Y] * WORLD_TO_COURSE_SCALE) -
                                                groundHeight) *
-                            0.0032552085f);
-                        waterShade = 100 - waterShade;
+                            (METERS_PER_UNIT * WATER_BALL_FADE_PER_METER));
+                        waterShade = WATER_BALL_ALPHA - waterShade;
                         gDPPipeSync(gfx++);
                         gDPSetRenderMode(
                             gfx++,
