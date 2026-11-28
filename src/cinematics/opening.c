@@ -2458,7 +2458,7 @@ void UpdateOpening(void) {
                 }
 
                 if (f_OpeningSceneFramesLeft >= 23 && f_OpeningSceneFramesLeft < 42) {
-                    GetCharacterPointPosition(2, 2, point);
+                    GetCharacterPointPosition(2, CHARACTER_POINT_SHADOW, point);
                     g_CurrentShot.ballPosition[AXIS_X] = WorldToCourse((s32)point[AXIS_X]);
                     g_CurrentShot.ballPosition[AXIS_Z] = WorldToCourse((s32)point[AXIS_Z]);
                     g_CurrentShot.ballPosition[AXIS_Y] = GetGroundHeight(
@@ -3385,7 +3385,7 @@ void UpdateOpening(void) {
             g_ControllerStates[OPENING_SCENE_CONTROLLER].stickY * UNUSED_STICK_OFFSET_SCALE;
         for (slotIndex = 0; slotIndex < CHARACTER_SLOT_COUNT; slotIndex++) {
             if (IsCharacterSlotBusy(slotIndex)) {
-                GetCharacterPointPosition(slotIndex, 1, point);
+                GetCharacterPointPosition(slotIndex, CHARACTER_POINT_FOCUS, point);
             }
         }
 

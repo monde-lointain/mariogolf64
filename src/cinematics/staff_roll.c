@@ -238,7 +238,6 @@
 #define PITCH_STICK_RATE 0.002f
 
 #define STAFF_ROLL_FIELD_OF_VIEW 65.0f
-#define CAST_FOCUS_POINT 1
 // A cast member is framed in a sphere 0.7 of its shadow's half side, which is
 // 0.15 world units for each unit of CharacterSlot.shadowScale, as character.c's
 // SHADOW_SCALE_UNIT and SHADOW_QUAD_HALF_SIZE give
@@ -1260,7 +1259,7 @@ void RunStaffRollTimeline(s32 frame) {
         slot = GetUsedCharacterSlot(f_CastSlot);
         ClearFramedSpheres();
         SetFramingAngles(f_CastFramingPitch, f_CastFramingYaw);
-        GetCharacterPointPosition(f_CastSlot, CAST_FOCUS_POINT, focus);
+        GetCharacterPointPosition(f_CastSlot, CHARACTER_POINT_FOCUS, focus);
         if (slot != NULL) {
             radius = slot->shadowScale * SHADOW_SCALE_TO_RADIUS;
         }

@@ -111,6 +111,8 @@ typedef struct CharacterPoint {
 
 #define END_OF_JOINT_PATH (-1)
 
+// The CharacterPoint.id of the point that cameras frame a character by
+#define CHARACTER_POINT_FOCUS 1
 // The CharacterPoint.id of the point the shadow lies under
 #define CHARACTER_POINT_SHADOW 2
 

@@ -2346,7 +2346,7 @@ void PlaceFlightCamera(s32 step) {
                 f32 besideDistance;
 
                 g_Cameras[MAIN_CAMERA].view.fieldOfView = BESIDE_GOLFER_FIELD_OF_VIEW;
-                GetCharacterPointPosition(0, 1, position);
+                GetCharacterPointPosition(0, CHARACTER_POINT_FOCUS, position);
                 f_IsCameraKindNew = FALSE;
                 if (g_Players[g_CurrentShot.playerIndex].isLefty == TRUE) {
                     besideYaw = BinaryAngleToRadians(g_CurrentShot.heading) + (M_PI / 2);
