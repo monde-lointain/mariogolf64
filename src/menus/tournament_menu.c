@@ -103,6 +103,8 @@ typedef s32 CodeHandMotion;
 // The codes that enter club tournaments: how many there are, and their length
 #define CLUB_TOURNAMENT_CODE_COUNT 36
 #define CLUB_TOURNAMENT_CODE_LENGTH 8
+// What FindEnteredCodeIndex returns when the entered code is none of them
+#define NO_ENTERED_CODE (-1)
 
 // What the club tournament code prompt shows
 enum ClubCodeState {
@@ -2440,10 +2442,10 @@ void DrawCodePrompt(Gfx **displayListHead) {
     *displayListHead = gfx;
 }
 
-// Returns which of f_ClubTournamentCodes's codes was entered, or -1 after
-// marking the code incorrect; no routine calls it
+// Returns which of f_ClubTournamentCodes's codes was entered, or
+// NO_ENTERED_CODE after marking the code incorrect; no routine calls it
 s32 FindEnteredCodeIndex(void) {
-    s32 foundIndex = -1;
+    s32 foundIndex = NO_ENTERED_CODE;
     s32 codeIndex;
     s32 matchCount;
     s32 codeLetterIndex;
@@ -2466,7 +2468,7 @@ s32 FindEnteredCodeIndex(void) {
         }
     }
 
-    if (foundIndex == -1) {
+    if (foundIndex == NO_ENTERED_CODE) {
         f_ClubCodeState = CLUB_CODE_STATE_INCORRECT;
     }
 
@@ -2579,8 +2581,8 @@ Boolean IsClubCharacterChoosable(void) {
     return g_ClubTournamentRules.characterIndex == ANY_CHARACTER;
 }
 
-// Returns the character that the club tournament's rules set, or -1 when the
-// player chooses one
+// Returns the character that the club tournament's rules set, or ANY_CHARACTER
+// when the player chooses one
 CharacterIndex GetClubTournamentCharacter(void) {
     return g_ClubTournamentRules.characterIndex;
 }
