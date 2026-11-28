@@ -15,6 +15,9 @@
 #define BILLBOARD_TEXTURE_COUNT 46
 // A billboard texture's hit mask has this many rows of this many cells
 #define BILLBOARD_MASK_SIZE 16
+// The textureIndex that marks an unused billboard. The code tests for any
+// negative index.
+#define NO_BILLBOARD_TEXTURE (-1)
 
 typedef struct Billboard {
     s16 x;

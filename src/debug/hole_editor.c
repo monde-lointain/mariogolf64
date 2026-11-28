@@ -3223,7 +3223,7 @@ PLANTED:
     }
 
     for (billboardIndex = treeCount; billboardIndex < BILLBOARD_COUNT; billboardIndex++) {
-        g_Billboards[billboardIndex].textureIndex = -1;
+        g_Billboards[billboardIndex].textureIndex = NO_BILLBOARD_TEXTURE;
     }
 
     PlaceBillboards();
