@@ -204,9 +204,10 @@ static inline Boolean FindUsedSlot(u32 slotIndex, CharacterSlot **slot) {
 #define IMPACT_EVENT_ANIMATION_INDEX 2
 
 // How far PlaceAndViewCharacter puts the camera from the character, and how
-// far below it the view sits, in course units
+// far above the character's position the eye and the look-at point sit, in
+// course units
 #define VIEW_DISTANCE 61440.0f
-#define VIEW_DROP 15360.0f
+#define VIEW_RISE 15360.0f
 
 // How a slot starts out when LoadCharacter loads it
 #define LOADED_ALPHA 0x60
@@ -2153,14 +2154,14 @@ void PlaceAndViewCharacter(u32 slotIndex) {
         PlaceAtReactionSpot(slot->position, slot->rotation, slot->scale);
         g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_X] = slot->position[AXIS_X] * COURSE_TO_WORLD_SCALE;
         g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Y] =
-            (slot->position[AXIS_Y] - VIEW_DROP) * COURSE_TO_WORLD_SCALE;
+            (slot->position[AXIS_Y] - VIEW_RISE) * COURSE_TO_WORLD_SCALE;
         g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_Z] = slot->position[AXIS_Z] * COURSE_TO_WORLD_SCALE;
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_X] =
             (slot->position[AXIS_X] +
                 (cosf(-slot->rotation[AXIS_Y] - QUARTER_TURN_RADIANS) * VIEW_DISTANCE)) *
             COURSE_TO_WORLD_SCALE;
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_Y] =
-            (slot->position[AXIS_Y] - VIEW_DROP) * COURSE_TO_WORLD_SCALE;
+            (slot->position[AXIS_Y] - VIEW_RISE) * COURSE_TO_WORLD_SCALE;
         g_Cameras[MAIN_CAMERA].view.eye[AXIS_Z] =
             (slot->position[AXIS_Z] +
                 (sinf(-slot->rotation[AXIS_Y] - QUARTER_TURN_RADIANS) * VIEW_DISTANCE)) *
