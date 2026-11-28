@@ -44,6 +44,7 @@ typedef u8 HoleCreatureKind;
 #define ASSET_CHEEP_CHEEP 0x6E0
 #define ASSET_CHEEP_CHEEP_FIRST_VIEW 0x6DE
 #define CHEEP_CHEEP_VIEW_COUNT 5
+#define CHEEP_CHEEP_IMAGE_SIZE 32
 #define ASSET_GOLD_CHEEP_CHEEP 0x6E5
 // The first of its frames
 #define ASSET_MONKEY 0x6F0
@@ -434,13 +435,13 @@ void DrawHoleCreatures(Gfx **displayListHead) {
                 TextureAddress(ImageBody(f_CheepCheepImages[creature->isGold])),
                 G_IM_FMT_RGBA,
                 G_IM_SIZ_16b,
-                32,
-                32,
+                CHEEP_CHEEP_IMAGE_SIZE,
+                CHEEP_CHEEP_IMAGE_SIZE,
                 0,
                 G_TX_NOMIRROR | G_TX_WRAP,
                 G_TX_NOMIRROR | G_TX_WRAP,
-                5,
-                5,
+                TextureMask(CHEEP_CHEEP_IMAGE_SIZE),
+                TextureMask(CHEEP_CHEEP_IMAGE_SIZE),
                 G_TX_NOLOD,
                 G_TX_NOLOD
             );
