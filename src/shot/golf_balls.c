@@ -888,7 +888,9 @@ typedef s32 BallSprite;
 // 1 cm: a ball no higher than this above the ground lies on it, and sinks into
 // it as its surface's sinkDepth says; a higher one is drawn whole
 #define GROUNDED_BALL_HEIGHT_MAX (0.1f * UNITS_PER_DECIMETER)
-#define SHADOWLESS_CUP_BALL_HEIGHT 768.0f
+// 5 cm: a ball in the cup deeper than this below the ground is sunk. It casts
+// no shadow, and outside the cup view it is drawn only when placed at rest.
+#define SUNK_BALL_DEPTH (0.5f * UNITS_PER_DECIMETER)
 // The pika balls are drawn as models only while the current ball is nearer than
 // this
 #define PIKA_BALL_DEPTH 20000
@@ -946,7 +948,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
     BallSprite spriteKind;
     Boolean isOnGround;
     BallLie exposure;
-    Boolean isAboveCup;
+    Boolean isSunkInCup;
     s32 ballDepth;
     s32 afterimageProjectedDepth;
     s32 shadowDepth;
@@ -1122,10 +1124,9 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                 exposure = BALL_EXPOSED;
             }
 
-            isAboveCup = FALSE;
-            if (groundHeight + SHADOWLESS_CUP_BALL_HEIGHT <
-                ball->position[AXIS_Y] * WORLD_TO_COURSE_SCALE) {
-                isAboveCup = ball->isInCup == TRUE;
+            isSunkInCup = FALSE;
+            if (groundHeight + SUNK_BALL_DEPTH < ball->position[AXIS_Y] * WORLD_TO_COURSE_SCALE) {
+                isSunkInCup = ball->isInCup == TRUE;
             }
 
             ballDepth = ProjectPoint(
@@ -1178,14 +1179,14 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         }
                         else {
                             primDepth =
-                                isAboveCup ? CUP_VIEW_SUNK_BALL_DEPTH : CUP_VIEW_FAR_BALL_DEPTH;
+                                isSunkInCup ? CUP_VIEW_SUNK_BALL_DEPTH : CUP_VIEW_FAR_BALL_DEPTH;
                         }
                     }
                     else if (ball->purpose == LAUNCH_PURPOSE_PLACED_AT_REST) {
                         primDepth = ballPoint.depth;
                     }
                     else if (ballDepth < g_CupViewDepth) {
-                        if (isAboveCup == TRUE) {
+                        if (isSunkInCup == TRUE) {
                             continue;
                         }
 
@@ -1197,7 +1198,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         }
                     }
                     else {
-                        if (isAboveCup == TRUE) {
+                        if (isSunkInCup == TRUE) {
                             continue;
                         }
 
@@ -1352,7 +1353,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
 
                 if (exposure == BALL_EXPOSED &&
                     shadowDepth < BALL_NEAREST_DEPTH &&
-                    !isAboveCup &&
+                    !isSunkInCup &&
                     !ball->hasEnteredWater) {
                     size = (s32)(AbsFloat(shadowPoint.scaleX) * (0.6f * (2.0f * g_PinVertexScale)) *
                         0.25f);
