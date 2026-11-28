@@ -815,7 +815,8 @@ Boolean IsAnyBallInCup(void) {
 #define BALL_ROLL_IMAGE_COUNT 4
 #define BALL_ROLL_DRAWS_PER_IMAGE 4
 #define BALL_ROLL_FRAME_COUNT (BALL_ROLL_IMAGE_COUNT * BALL_ROLL_DRAWS_PER_IMAGE)
-#define BALL_ROLL_FRAME_SIZE 0x400
+// The bytes of each of the rolling ball's 8-bit images
+#define BALL_ROLL_IMAGE_SIZE (BALL_TEXTURE_SIZE * BALL_TEXTURE_SIZE)
 // The tiles that the ball images are loaded into
 #define BALL_TILE_ROLLING G_TX_RENDERTILE
 #define BALL_TILE_STILL 1
@@ -995,7 +996,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         gfx++,
         TextureAddress(ImageBodyAt(
             f_RollingBallImage,
-            f_BallRollFrame / BALL_ROLL_DRAWS_PER_IMAGE * BALL_ROLL_FRAME_SIZE
+            f_BallRollFrame / BALL_ROLL_DRAWS_PER_IMAGE * BALL_ROLL_IMAGE_SIZE
         )),
         G_IM_FMT_I,
         G_IM_SIZ_8b,
