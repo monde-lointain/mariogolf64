@@ -1012,15 +1012,15 @@ void DrawStatsBadgeCount(Gfx **displayListHead) {
     }
 
     // Centers the count by its number of digits
-    if (badgeCount < 10) {
+    if (badgeCount < TWO_DIGIT_FIRST) {
         index = DIGIT_GLYPH_SIZE;
     }
 
-    if (badgeCount >= 10 && badgeCount < 100) {
+    if (badgeCount >= TWO_DIGIT_FIRST && badgeCount < THREE_DIGIT_FIRST) {
         index = 0;
     }
 
-    if (badgeCount >= 100) {
+    if (badgeCount >= THREE_DIGIT_FIRST) {
         index = -DIGIT_GLYPH_SIZE;
     }
 

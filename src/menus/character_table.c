@@ -27,6 +27,7 @@
 #include "system/asset.h"
 #include "system/compiler.h"
 #include "system/memory_address.h"
+#include "text/text.h"
 
 // The table of screen 15: its columns and rows, and how many of each fit on the
 // screen
@@ -806,13 +807,13 @@ void DrawTablePopup(Gfx **displayListHead) {
     );
 
     // Each count starts farther left the more digits it has
-    if (rowWins < 10) {
+    if (rowWins < TWO_DIGIT_FIRST) {
         index = 20;
     }
-    else if (rowWins >= 10 && rowWins < 100) {
+    else if (rowWins >= TWO_DIGIT_FIRST && rowWins < THREE_DIGIT_FIRST) {
         index = 12;
     }
-    else if (rowWins >= 100 && rowWins < 1000) {
+    else if (rowWins >= THREE_DIGIT_FIRST && rowWins < FOUR_DIGIT_FIRST) {
         index = 4;
     }
     else {
@@ -849,13 +850,13 @@ void DrawTablePopup(Gfx **displayListHead) {
         );
     }
 
-    if (columnWins < 10) {
+    if (columnWins < TWO_DIGIT_FIRST) {
         index = 80;
     }
-    else if (columnWins >= 10 && columnWins < 100) {
+    else if (columnWins >= TWO_DIGIT_FIRST && columnWins < THREE_DIGIT_FIRST) {
         index = 72;
     }
-    else if (columnWins >= 100 && columnWins < 1000) {
+    else if (columnWins >= THREE_DIGIT_FIRST && columnWins < FOUR_DIGIT_FIRST) {
         index = 64;
     }
     else {
