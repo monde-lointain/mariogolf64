@@ -2960,7 +2960,7 @@ void DrawShotPanelIcons(Gfx **displayListHead, CameraView *view UNUSED) {
             ReadEncodedAsset(f_ClubNameImages[f_ClubNameImageIndex], &asset);
         }
 
-        clubHeadAngle = g_RoundHud.clubHeadTilt * BINARY_ANGLE_TO_RADIANS;
+        clubHeadAngle = BinaryAngleToRadians(g_RoundHud.clubHeadTilt);
         if (clubHeadAngle > M_PI) {
             clubHeadAngle -= FULL_TURN_RADIANS;
         }
@@ -3024,7 +3024,7 @@ void DrawShotPanelIcons(Gfx **displayListHead, CameraView *view UNUSED) {
     }
 
     if ((g_RoundHud.isLieIconShown || g_RoundHud.areLieArrowsShown) && !g_IsCupViewShown) {
-        lieAngle = g_RoundHud.lieTilt * BINARY_ANGLE_TO_RADIANS;
+        lieAngle = BinaryAngleToRadians(g_RoundHud.lieTilt);
         if (lieAngle > M_PI) {
             lieAngle -= FULL_TURN_RADIANS;
         }

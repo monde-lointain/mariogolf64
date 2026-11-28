@@ -3469,8 +3469,8 @@ void CastBillboardShadows(void) {
     u32 alpha;
 
     lastTextureIndex = NO_BILLBOARD_TEXTURE;
-    lightYaw = g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS;
-    lightPitch = g_HoleSetup.conditions.lightPitch * BINARY_ANGLE_TO_RADIANS;
+    lightYaw = BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw);
+    lightPitch = BinaryAngleToRadians(g_HoleSetup.conditions.lightPitch);
 
     for (index = 0; index != BILLBOARD_COUNT; index++) {
         hasShadowStarted = FALSE;
@@ -3827,7 +3827,7 @@ void ShadeGroundTiles(void) {
     GetGroundLightColors(&light, &shade);
     shade.green <<= TEXEL_GREEN_SHIFT;
     shade.blue <<= TEXEL_BLUE_SHIFT;
-    pitch = g_HoleSetup.conditions.lightPitch * BINARY_ANGLE_TO_RADIANS;
+    pitch = BinaryAngleToRadians(g_HoleSetup.conditions.lightPitch);
 
     // The light's pitch is unused
     cosf(pitch);
@@ -3850,9 +3850,9 @@ void ShadeGroundTiles(void) {
     }
 
     lightColumnOffset =
-        cosf(g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS) * LIGHT_OFFSET_LENGTH;
+        cosf(BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw)) * LIGHT_OFFSET_LENGTH;
     lightRowOffset =
-        sinf(g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS) * LIGHT_OFFSET_LENGTH;
+        sinf(BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw)) * LIGHT_OFFSET_LENGTH;
     osSyncPrintf("LightXd%d Zd%d\n", lightColumnOffset, lightRowOffset);
     for (row = 1 - HEIGHT_BAND_ROW_COUNT; row < MAP_ROW_COUNT; row++) {
         bandRow = row + HEIGHT_BAND_LEAD;

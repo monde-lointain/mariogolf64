@@ -408,8 +408,8 @@ void DrawBillboards(CameraMatrices *matrices, s32 cameraIndex) {
     gDPPipeSync(gfx++);
     gDPSetEnvColor(gfx++, envColor.red, envColor.green, envColor.blue, 0x20);
 
-    lightYaw = g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS;
-    lightPitch = g_HoleSetup.conditions.lightPitch * BINARY_ANGLE_TO_RADIANS;
+    lightYaw = BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw);
+    lightPitch = BinaryAngleToRadians(g_HoleSetup.conditions.lightPitch);
     viewDirection[AXIS_X] =
         g_Cameras[MAIN_CAMERA].view.lookAt[AXIS_X] - g_Cameras[MAIN_CAMERA].view.eye[AXIS_X];
     viewDirection[AXIS_Y] = 0.0f;

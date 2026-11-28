@@ -1957,8 +1957,8 @@ void SetCharacterLights(void) {
             break;
     }
 
-    lightPitch = g_HoleSetup.conditions.lightPitch * BINARY_ANGLE_TO_RADIANS;
-    lightYaw = g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS;
+    lightPitch = BinaryAngleToRadians(g_HoleSetup.conditions.lightPitch);
+    lightYaw = BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw);
     lightDirection[AXIS_X] = -sinf(lightPitch) * cosf(lightYaw) * LIGHT_DIRECTION_SCALE;
     lightDirection[AXIS_Y] = -cosf(lightPitch) * LIGHT_DIRECTION_SCALE;
     lightDirection[AXIS_Z] = -sinf(lightPitch) * sinf(lightYaw) * LIGHT_DIRECTION_SCALE;

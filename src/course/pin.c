@@ -210,7 +210,7 @@ s32 GetCupDistance(s32 x, s32 z) {
 void BuildPinShadow(void) {
     s32 points[PIN_SHADOW_VERTEX_COUNT][AXIS_COUNT];
     s32 i;
-    Radians heading = (g_HoleSetup.conditions.lightYaw * BINARY_ANGLE_TO_RADIANS) + (M_PI / 2);
+    Radians heading = BinaryAngleToRadians(g_HoleSetup.conditions.lightYaw) + (M_PI / 2);
     f32 rowSpacing = PIN_SHADOW_ROW_SPACING;
 
     for (i = 0; i != PIN_SHADOW_ROW_COUNT; i++) {
@@ -873,8 +873,7 @@ void DrawPin(CameraMatrices *matrices UNUSED, CameraView *view, s32 cameraIndex)
         flagTranslation[AXIS_Y] =
             (g_HoleSetup.cupPosition[AXIS_Y] - FLAGSTICK_HEIGHT) * COURSE_TO_WORLD_SCALE;
         flagTranslation[AXIS_Z] = g_HoleSetup.cupPosition[AXIS_Z] * COURSE_TO_WORLD_SCALE;
-        flagRotation[AXIS_Y] =
-            wave - (g_HoleSetup.conditions.windDirection * BINARY_ANGLE_TO_RADIANS);
+        flagRotation[AXIS_Y] = wave - BinaryAngleToRadians(g_HoleSetup.conditions.windDirection);
         BuildTransformMatrix(flagMatrix, flagRotation, flagTranslation, flagScale);
         ConvertMatrixToFixed(flagMatrix, &f_FlagMatrices[g_DrawBufferIndex]);
         gDPPipeSync(g_DisplayListHead++);

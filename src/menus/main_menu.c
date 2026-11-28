@@ -1559,16 +1559,12 @@ void UpdateMenus(void) {
         MIDPOINT_TO_WORLD_SCALE;
     center[AXIS_Z] = (g_HoleSetup.cupPosition[AXIS_Z] + g_HoleSetup.teePosition[AXIS_Z]) *
         MIDPOINT_TO_WORLD_SCALE;
-    eye[AXIS_X] = (cosf(
-                       ((f_CameraOrbitUpdateCount * ORBIT_ANGLE_PER_UPDATE) & BINARY_ANGLE_MASK) *
-                       BINARY_ANGLE_TO_RADIANS
-                   ) * ORBIT_RADIUS) +
+    eye[AXIS_X] = (cosf(BinaryAngleToRadians(f_CameraOrbitUpdateCount * ORBIT_ANGLE_PER_UPDATE)) *
+                      ORBIT_RADIUS) +
         center[AXIS_X];
     eye[AXIS_Y] = center[AXIS_Y] + ORBIT_EYE_OFFSET_Y;
-    eye[AXIS_Z] = (sinf(
-                       ((f_CameraOrbitUpdateCount * ORBIT_ANGLE_PER_UPDATE) & BINARY_ANGLE_MASK) *
-                       BINARY_ANGLE_TO_RADIANS
-                   ) * ORBIT_RADIUS) +
+    eye[AXIS_Z] = (sinf(BinaryAngleToRadians(f_CameraOrbitUpdateCount * ORBIT_ANGLE_PER_UPDATE)) *
+                      ORBIT_RADIUS) +
         center[AXIS_Z];
     g_Cameras[INSET_CAMERA].view.eye[AXIS_X] = eye[AXIS_X];
     g_Cameras[INSET_CAMERA].view.eye[AXIS_Y] = eye[AXIS_Y];

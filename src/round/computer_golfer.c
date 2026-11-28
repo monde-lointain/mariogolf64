@@ -718,7 +718,7 @@ s32 PlanShot(CurrentShot *plannedShot) {
                                 g_HoleSetup.cupPosition[AXIS_Z] - f_Shot.ballPosition[AXIS_Z]
                             ) >>
                             3;
-                        missAngle = ((rand() * 4) & BINARY_ANGLE_MASK) * BINARY_ANGLE_TO_RADIANS;
+                        missAngle = BinaryAngleToRadians(rand() * 4);
                         aimAngle = BinaryAngleToRadians(f_Shot.heading);
                         if (missDistance >= MISS_DISTANCE_MAX) {
                             missDistance = MISS_DISTANCE_MAX;

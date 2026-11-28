@@ -2543,7 +2543,7 @@ s32 LaunchBallSimulation(BallSimulation *simulation, LaunchPurpose purpose, Shot
 
     windScale = WIND_SPEED_TO_VELOCITY;
     if (simulation->purpose != LAUNCH_PURPOSE_CLUB_TEST) {
-        windAngle = g_HoleSetup.conditions.windDirection * BINARY_ANGLE_TO_RADIANS;
+        windAngle = BinaryAngleToRadians(g_HoleSetup.conditions.windDirection);
         simulation->windVelocityX = cosf(windAngle) * g_HoleSetup.conditions.windSpeed * windScale;
         simulation->windVelocityZ = sinf(windAngle) * g_HoleSetup.conditions.windSpeed * windScale;
         if (g_HoleSetup.conditions.isRaining != TRUE) {

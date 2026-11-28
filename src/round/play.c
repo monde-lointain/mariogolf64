@@ -840,8 +840,7 @@ Boolean HasWonFinalChallenge(void) {
 // In binary angle units
 #define INTRO_ORBIT_ANGLE_PER_FRAME 256
 #define IntroOrbitAngle() \
-    (((f_PlayStateFrameCount * INTRO_ORBIT_ANGLE_PER_FRAME) & BINARY_ANGLE_MASK) * \
-        BINARY_ANGLE_TO_RADIANS)
+    (BinaryAngleToRadians(f_PlayStateFrameCount * INTRO_ORBIT_ANGLE_PER_FRAME))
 #define DEBUG_ORBIT_RADIUS 1500.0f
 #define DEBUG_ORBIT_HEIGHT (-1500.0f)
 #define INTRO_ORBIT_RADIUS 3000.0f
