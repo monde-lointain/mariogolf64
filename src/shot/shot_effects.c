@@ -75,6 +75,15 @@ typedef s32 SwingTrailState;
 // The character points at the two edges of the trail
 #define SWING_TRAIL_OUTER_POINT 8
 #define SWING_TRAIL_INNER_POINT 7
+
+// The trail's edges, in the order of each pair of the ribbon's vertex slots,
+// each with a vertex in f_SwingTrailVertices and a matrix in each row of
+// f_SwingTrailMatrices
+enum SwingTrailEdge {
+    SWING_TRAIL_OUTER_EDGE,
+    SWING_TRAIL_INNER_EDGE
+};
+
 // The frames of the swing recorded, each a sample of both points
 #define SWING_TRAIL_SAMPLES 14
 // Each kind's samples, set apart though they are the same
@@ -119,7 +128,7 @@ static s32 f_SwingTrailLength = 0;
 static SwingTrailState f_SwingTrailState = SWING_TRAIL_NONE;
 static s32 f_SwingTrailAlpha = SWING_TRAIL_FULL_ALPHA;
 // A vertex at the origin for each edge of the trail
-static Vtx f_SwingTrailVertices[2] = {
+static Vtx f_SwingTrailVertices[RIBBON_EDGE_COUNT] = {
     {{{0, 0, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0x00}}},
     {{{0, 0, 0}, 0, {0, 0}, {0xC8, 0xDC, 0xC8, 0xBF}}},
 };
@@ -141,7 +150,7 @@ static u8 f_SparkBurstTimers[SPARK_BURST_COUNT];
 static CoursePoint f_SparkBurstPoints[SPARK_BURST_COUNT];
 static ImageAsset *f_SparkImage;
 static ImageAsset *f_SwingTrailImage;
-static Mtx f_SwingTrailMatrices[SWING_TRAIL_MATRIX_COUNT][2];
+static Mtx f_SwingTrailMatrices[SWING_TRAIL_MATRIX_COUNT][RIBBON_EDGE_COUNT];
 static Vec3 f_SwingTrailOuterPath[SWING_TRAIL_PATH_LENGTH];
 static Vec3 f_SwingTrailInnerPath[SWING_TRAIL_PATH_LENGTH];
 
@@ -641,13 +650,13 @@ void StartSwingTrail(SwingTrailKind kind) {
 
         for (i = 0; i != SWING_TRAIL_MATRIX_COUNT; i++) {
             guTranslate(
-                &f_SwingTrailMatrices[i][0],
+                &f_SwingTrailMatrices[i][SWING_TRAIL_OUTER_EDGE],
                 f_SwingTrailOuterPath[0][AXIS_X],
                 f_SwingTrailOuterPath[0][AXIS_Y],
                 f_SwingTrailOuterPath[0][AXIS_Z]
             );
             guTranslate(
-                &f_SwingTrailMatrices[i][1],
+                &f_SwingTrailMatrices[i][SWING_TRAIL_INNER_EDGE],
                 f_SwingTrailInnerPath[0][AXIS_X],
                 f_SwingTrailInnerPath[0][AXIS_Y],
                 f_SwingTrailInnerPath[0][AXIS_Z]
@@ -682,38 +691,58 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
 
             gSPMatrix(
                 gfx++,
-                PhysicalAddress(&f_SwingTrailMatrices[matrixIndex][0]),
+                PhysicalAddress(&f_SwingTrailMatrices[matrixIndex][SWING_TRAIL_OUTER_EDGE]),
                 G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW
             );
-            gSPVertex(gfx++, &f_SwingTrailVertices[0], 1, step * 2);
+            gSPVertex(
+                gfx++,
+                &f_SwingTrailVertices[SWING_TRAIL_OUTER_EDGE],
+                1,
+                RibbonSlot(step, SWING_TRAIL_OUTER_EDGE)
+            );
             gSPPopMatrix(gfx++, G_MTX_MODELVIEW);
             gSPMatrix(
                 gfx++,
-                PhysicalAddress(&f_SwingTrailMatrices[matrixIndex][1]),
+                PhysicalAddress(&f_SwingTrailMatrices[matrixIndex][SWING_TRAIL_INNER_EDGE]),
                 G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW
             );
-            gSPVertex(gfx++, &f_SwingTrailVertices[1], 1, step * 2 + 1);
+            gSPVertex(
+                gfx++,
+                &f_SwingTrailVertices[SWING_TRAIL_INNER_EDGE],
+                1,
+                RibbonSlot(step, SWING_TRAIL_INNER_EDGE)
+            );
             gSPPopMatrix(gfx++, G_MTX_MODELVIEW);
 
             // Fades the segments towards the tail of the trail
             nearness = (SWING_TRAIL_SEGMENTS - segment) / 255.0f;
             fade = f_SwingTrailAlpha * nearness / SWING_TRAIL_SEGMENTS;
             alpha = fade * 191.0f;
-            gSPModifyVertex(gfx++, step * 2, G_MWO_POINT_RGBA, 0xFFFFFF00);
+            gSPModifyVertex(
+                gfx++,
+                RibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
+                G_MWO_POINT_RGBA,
+                0xFFFFFF00
+            );
             if (alpha > OPAQUE_ALPHA) {
                 alpha = OPAQUE_ALPHA;
             }
 
-            gSPModifyVertex(gfx++, step * 2 + 1, G_MWO_POINT_RGBA, 0xFFFFFF00 | alpha);
             gSPModifyVertex(
                 gfx++,
-                step * 2,
+                RibbonSlot(step, SWING_TRAIL_INNER_EDGE),
+                G_MWO_POINT_RGBA,
+                0xFFFFFF00 | alpha
+            );
+            gSPModifyVertex(
+                gfx++,
+                RibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(textureStep * segment - 1, 0x400)
             );
             gSPModifyVertex(
                 gfx++,
-                step * 2 + 1,
+                RibbonSlot(step, SWING_TRAIL_INNER_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(textureStep * segment - 1, 0)
             );
@@ -723,13 +752,13 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
         for (step = 0; step != SWING_TRAIL_SEGMENTS; step++) {
             gSP2Triangles(
                 gfx++,
-                step * 2,
-                step * 2 + 2,
-                step * 2 + 1,
+                RibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
+                NextRibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
+                RibbonSlot(step, SWING_TRAIL_INNER_EDGE),
                 0,
-                step * 2 + 2,
-                step * 2 + 3,
-                step * 2 + 1,
+                NextRibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
+                NextRibbonSlot(step, SWING_TRAIL_INNER_EDGE),
+                RibbonSlot(step, SWING_TRAIL_INNER_EDGE),
                 0
             );
         }
@@ -754,13 +783,13 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
             GetCharacterPointPosition(0, SWING_TRAIL_OUTER_POINT, outerPoint);
             GetCharacterPointPosition(0, SWING_TRAIL_INNER_POINT, innerPoint);
             guTranslate(
-                &f_SwingTrailMatrices[f_SwingTrailHead][0],
+                &f_SwingTrailMatrices[f_SwingTrailHead][SWING_TRAIL_OUTER_EDGE],
                 outerPoint[AXIS_X],
                 outerPoint[AXIS_Y],
                 outerPoint[AXIS_Z]
             );
             guTranslate(
-                &f_SwingTrailMatrices[f_SwingTrailHead][1],
+                &f_SwingTrailMatrices[f_SwingTrailHead][SWING_TRAIL_INNER_EDGE],
                 innerPoint[AXIS_X],
                 innerPoint[AXIS_Y],
                 innerPoint[AXIS_Z]
@@ -768,13 +797,13 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
         }
         else {
             guTranslate(
-                &f_SwingTrailMatrices[f_SwingTrailHead][0],
+                &f_SwingTrailMatrices[f_SwingTrailHead][SWING_TRAIL_OUTER_EDGE],
                 f_SwingTrailOuterPath[f_SwingTrailPathIndex][AXIS_X],
                 f_SwingTrailOuterPath[f_SwingTrailPathIndex][AXIS_Y],
                 f_SwingTrailOuterPath[f_SwingTrailPathIndex][AXIS_Z]
             );
             guTranslate(
-                &f_SwingTrailMatrices[f_SwingTrailHead][1],
+                &f_SwingTrailMatrices[f_SwingTrailHead][SWING_TRAIL_INNER_EDGE],
                 f_SwingTrailInnerPath[f_SwingTrailPathIndex][AXIS_X],
                 f_SwingTrailInnerPath[f_SwingTrailPathIndex][AXIS_Y],
                 f_SwingTrailInnerPath[f_SwingTrailPathIndex][AXIS_Z]

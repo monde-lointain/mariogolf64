@@ -48,6 +48,19 @@ typedef struct RgbColor {
 // The vertices of a quad, drawn as two triangles
 #define QUAD_VERTEX_COUNT 4
 
+// A ribbon is a strip of quads drawn between pairs of vertices, one on each of
+// its edges, loaded into the vertex buffer a pair of slots at a time. These
+// are the edges in the order of each pair's slots.
+enum RibbonEdge {
+    RIBBON_LEFT_EDGE,
+    RIBBON_RIGHT_EDGE,
+    RIBBON_EDGE_COUNT
+};
+
+// The vertex slot of a ribbon's edge in a pair of slots, and in the pair after
+#define RibbonSlot(pair, edge) (((pair) * RIBBON_EDGE_COUNT) + (edge))
+#define NextRibbonSlot(pair, edge) (RibbonSlot(pair, edge) + RIBBON_EDGE_COUNT)
+
 // Every geometry mode bit, for gSPClearGeometryMode to clear them all
 #define ALL_GEOMETRY_MODES 0xFFFFFFFF
 
