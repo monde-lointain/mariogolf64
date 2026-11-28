@@ -1742,6 +1742,15 @@ LandingRating GetLandingRating(SurfaceKind surfaceKind) {
 // Rolls shorter than this are not tested for ground in the way
 #define TESTED_ROLL_MIN (2 * UNITS_PER_YARD)
 
+// Whether the direction from the ball to (x, z) is in an excluded sector
+static inline Boolean IsDirectionExcludedToward(s32 x, s32 z) {
+    BinaryAngle direction =
+        (s32)(atan2f(z - f_Shot.ballPosition[AXIS_Z], x - f_Shot.ballPosition[AXIS_X]) *
+            RADIANS_TO_BINARY_ANGLE);
+
+    return f_IsDirectionExcluded[direction >> DIRECTION_SECTOR_SHIFT];
+}
+
 // Chooses where a shot of distance from (x, z) lands. Walking from the cup back
 // toward the ball a step at a time, and out to either side at each step, it
 // takes the first point within reach that is outside the excluded directions,
@@ -1890,14 +1899,7 @@ void ChooseLandingTarget(s32 x, s32 z, s32 distance, s32 *targetX, s32 *targetZ)
                 continue;
             }
 
-            if (f_IsDirectionExcluded
-                    [((u32)(s32)(atan2f(
-                                     candidateZ - f_Shot.ballPosition[AXIS_Z],
-                                     candidateX - f_Shot.ballPosition[AXIS_X]
-                                 ) *
-                          RADIANS_TO_BINARY_ANGLE) &
-                         BINARY_ANGLE_MASK) >>
-                        DIRECTION_SECTOR_SHIFT]) {
+            if (IsDirectionExcludedToward(candidateX, candidateZ)) {
                 continue;
             }
 
