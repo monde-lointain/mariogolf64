@@ -220,8 +220,7 @@ void SetCharacterHighlight(CameraMatrices *matrices UNUSED) {
 // Maps pageCount pages from virtualAddress to physicalAddress, starting at TLB
 // entry firstTlbIndex. The pages are SMALLEST_PAGE_SIZE << pageMode bytes; odd
 // page modes map each page as two TLB pages of half that size. Returns the next
-// free TLB entry, or -1 if the addresses aren't page-aligned or the mode is
-// invalid.
+// free TLB entry, or TLB_MAPPING_FAILED.
 s32 SetMultiTlb(
     s32 firstTlbIndex,
     TlbPageMode pageMode,
@@ -237,7 +236,7 @@ s32 SetMultiTlb(
     pageSize = SMALLEST_PAGE_SIZE << pageMode;
     if ((virtualAddress | physicalAddress) & (pageSize - 1)) {
         osSyncPrintf("kSetMultiTLB : Invalid Virtual or Physical Address\n");
-        return -1;
+        return TLB_MAPPING_FAILED;
     }
 
     switch (pageMode) {
@@ -275,7 +274,7 @@ s32 SetMultiTlb(
             break;
         default:
             osSyncPrintf("kSetMultiTLB : Invalid Page Mode\n");
-            return -1;
+            return TLB_MAPPING_FAILED;
     }
 
     // A TLB entry maps an even and odd page pair, so a lone odd page goes first

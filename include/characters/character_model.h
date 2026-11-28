@@ -398,6 +398,9 @@ Boolean IsCharacterSlotBusy(u32 slotIndex);
 Boolean IsAnyCharacterSlotBusy(void);
 CharacterSlot *GetUsedCharacterSlot(u32 slotIndex);
 void FreeAllCharacterSlots(void);
+// What SetMultiTlb returns, in place of the next free TLB entry, when the
+// addresses aren't page-aligned or the page mode is invalid
+#define TLB_MAPPING_FAILED (-1)
 s32 SetMultiTlb(
     s32 firstTlbIndex,
     TlbPageMode pageMode,
