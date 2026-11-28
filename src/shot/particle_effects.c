@@ -2621,9 +2621,8 @@ void DrawRain(Gfx **displayListHead, CameraMatrices *matrices) {
     s32 texelStep;
 
     if (g_HoleSetup.conditions.isRaining == TRUE &&
-        f_Weather == WEATHER_RAIN
-
-        && IsCloseUpCameraMode(g_Cameras[MAIN_CAMERA].mode) == FALSE) {
+        f_Weather == WEATHER_RAIN &&
+        IsCloseUpCameraMode(g_Cameras[MAIN_CAMERA].mode) == FALSE) {
         UpdateRain();
         for (index = 0; index != f_RaindropCount; index++) {
             drop = &f_Raindrops[index];
