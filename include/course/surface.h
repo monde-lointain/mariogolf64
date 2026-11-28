@@ -8,6 +8,7 @@
 
 #include <ultra64.h>
 
+#include "course/course_space.h"
 #include "system/asset.h"
 
 // Indexes into the surface table. Names with UNKNN share another's kind or
@@ -88,8 +89,8 @@ enum SurfaceKind {
 
 // An enum SurfaceKind value
 typedef s32 SurfaceKind;
-// How far above the tee a ball starts on the main courses
-#define TEE_HEIGHT 307.2f
+// 2 cm: how far above the tee a ball starts on the main courses
+#define TEE_HEIGHT (0.2f * UNITS_PER_DECIMETER)
 
 // Whether a ball on a surface kind is out of bounds, which costs a stroke
 #define IsOutOfBoundsKind(kind) \
