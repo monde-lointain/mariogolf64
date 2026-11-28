@@ -365,6 +365,12 @@ typedef s32 LogoFadeStage;
 #define LAKITU_TRAIL_START_ALPHA 220
 // How fast the look-at point first eases, before it speeds up
 #define LOOK_AT_START_EASE_RATE 0.05f
+// The shares of the way to its target that the look-at point eases a frame.
+// LOOK_AT_EASE_SPEEDING_UP's rate grows by LOOK_AT_EASE_RATE_STEP a frame, up
+// to LOOK_AT_FAST_EASE_RATE.
+#define LOOK_AT_FAST_EASE_RATE 0.1f
+#define LOOK_AT_SLOW_EASE_RATE 0.01f
+#define LOOK_AT_EASE_RATE_STEP 0.002f
 #define LOGO_FADE_FIRST_FRAMES_LEFT 63
 #define LOGO_CLUB_SPIN_FRAMES_MIN 40
 // Where the club starts its spiral, in pixels and degrees
@@ -5407,30 +5413,30 @@ void EaseOpeningLookAt(void) {
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X] +=
                 ((f_OpeningShotSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X]) *
-                0.1f;
+                LOOK_AT_FAST_EASE_RATE;
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y] +=
                 ((f_OpeningShotSimulation.position[AXIS_Y] * COURSE_TO_WORLD_SCALE) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y]) *
-                0.1f;
+                LOOK_AT_FAST_EASE_RATE;
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z] +=
                 ((f_OpeningShotSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z]) *
-                0.1f;
+                LOOK_AT_FAST_EASE_RATE;
             MeasureEditorCamera();
             break;
         case LOOK_AT_EASE_SLOW:
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X] +=
                 ((f_OpeningShotSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X]) *
-                0.01f;
+                LOOK_AT_SLOW_EASE_RATE;
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y] +=
                 ((f_OpeningShotSimulation.position[AXIS_Y] * COURSE_TO_WORLD_SCALE) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y]) *
-                0.01f;
+                LOOK_AT_SLOW_EASE_RATE;
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z] +=
                 ((f_OpeningShotSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE) -
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z]) *
-                0.01f;
+                LOOK_AT_SLOW_EASE_RATE;
             MeasureEditorCamera();
             break;
         case LOOK_AT_EASE_SPEEDING_UP:
@@ -5447,9 +5453,9 @@ void EaseOpeningLookAt(void) {
                     g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z]) *
                 f_LookAtEaseRate;
             MeasureEditorCamera();
-            f_LookAtEaseRate += 0.002f;
-            if (f_LookAtEaseRate > 0.1f) {
-                f_LookAtEaseRate = 0.1f;
+            f_LookAtEaseRate += LOOK_AT_EASE_RATE_STEP;
+            if (f_LookAtEaseRate > LOOK_AT_FAST_EASE_RATE) {
+                f_LookAtEaseRate = LOOK_AT_FAST_EASE_RATE;
             }
 
             break;
