@@ -306,7 +306,7 @@ static char f_UnusedHoleLabel[] UNUSED = "Hole";
 static s32 f_SavedGameModeLabelOffsets[MODE_ICON_COUNT] =
     {85, 85, 41, 60, 55, 60, 75, 66, 59, 0, 61};
 // The saved games' golfers' turn, in degrees about X and Y
-static f32 f_SavedGolferAngles[3] = {0.0f, 0.0f, 0.0f};
+static Vec3 f_SavedGolferAngles = {0.0f, 0.0f, 0.0f};
 static s32 f_UnusedWordAfterSavedGolferAngles UNUSED = 0;
 // Where DrawSavedGolfers stands each golfer, by the player count
 static Vec3 f_SavedGolferPositions[PLAYER_COUNT_MAX][PLAYER_COUNT_MAX] = {
@@ -2934,14 +2934,14 @@ void DrawSavedGolfers(Gfx **displayListHead) {
             }
         }
 
-        rotation[AXIS_X] = DegreesToRadians(f_SavedGolferAngles[0]);
-        rotation[AXIS_Y] = DegreesToRadians(f_SavedGolferAngles[1]);
+        rotation[AXIS_X] = DegreesToRadians(f_SavedGolferAngles[AXIS_X]);
+        rotation[AXIS_Y] = DegreesToRadians(f_SavedGolferAngles[AXIS_Y]);
         rotation[AXIS_Z] = 0.0f;
         raise =
             (players[playerIndex].characterIndex == CHARACTER_BABY_MARIO) ? BABY_MARIO_RAISE : 0;
-        translation[AXIS_X] = f_SavedGolferPositions[playerCount - 1][playerIndex][0];
-        translation[AXIS_Y] = f_SavedGolferPositions[playerCount - 1][playerIndex][1] + raise;
-        translation[AXIS_Z] = f_SavedGolferPositions[playerCount - 1][playerIndex][2];
+        translation[AXIS_X] = f_SavedGolferPositions[playerCount - 1][playerIndex][AXIS_X];
+        translation[AXIS_Y] = f_SavedGolferPositions[playerCount - 1][playerIndex][AXIS_Y] + raise;
+        translation[AXIS_Z] = f_SavedGolferPositions[playerCount - 1][playerIndex][AXIS_Z];
         scale[AXIS_X] = f_SavedGolferScales[playerIndex];
         scale[AXIS_Y] = f_SavedGolferScales[playerIndex];
         scale[AXIS_Z] = f_SavedGolferScales[playerIndex];

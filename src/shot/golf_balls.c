@@ -1612,10 +1612,10 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         for (i = 0; i != ROUTE_POINT_COUNT; i++) {
             afterimage = &f_BallAfterimages[i];
             routePointDepth = ProjectPoint(
-                g_HolePoints.routePoints[i][0] * COURSE_TO_WORLD_SCALE,
-                (g_HolePoints.routePoints[i][1] * COURSE_TO_WORLD_SCALE) -
+                g_HolePoints.routePoints[i][AXIS_X] * COURSE_TO_WORLD_SCALE,
+                (g_HolePoints.routePoints[i][AXIS_Y] * COURSE_TO_WORLD_SCALE) -
                     (g_PinVertexScale * 0.27f),
-                g_HolePoints.routePoints[i][2] * COURSE_TO_WORLD_SCALE,
+                g_HolePoints.routePoints[i][AXIS_Z] * COURSE_TO_WORLD_SCALE,
                 &shadowPoint
             );
             if (routePointDepth < BALL_NEAREST_DEPTH) {

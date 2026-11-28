@@ -1478,7 +1478,12 @@ PointLookup GetCharacterPointModelPosition(u32 slotIndex, s32 pointId, f32 *posi
             }
 
             guMtxIdent(&offsetMatrix);
-            guTranslate(&offsetMatrix, point->offset[0], point->offset[1], point->offset[2]);
+            guTranslate(
+                &offsetMatrix,
+                point->offset[AXIS_X],
+                point->offset[AXIS_Y],
+                point->offset[AXIS_Z]
+            );
             guMtxCatL(&offsetMatrix, &pointMatrix, &pointMatrix);
             guMtxXFML(
                 &pointMatrix,

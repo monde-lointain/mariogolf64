@@ -1298,17 +1298,17 @@ void EditOpeningCamera(void) {
         else {
             PlaySound(SOUND_IMPACT_ON_MARK, EDITOR_SOUND_CHANNEL, SOUND_FULL_SCALE);
             f_IsSnapshotSaved[f_SnapshotIndex] = TRUE;
-            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][0] =
+            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][AXIS_X] =
                 g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X];
-            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][1] =
+            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][AXIS_Y] =
                 g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y];
-            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][2] =
+            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][AXIS_Z] =
                 g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z];
-            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][0] =
+            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][AXIS_X] =
                 g_CameraEditor.points[EDITOR_POINT_EYE][AXIS_X];
-            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][1] =
+            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][AXIS_Y] =
                 g_CameraEditor.points[EDITOR_POINT_EYE][AXIS_Y];
-            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][2] =
+            f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][AXIS_Z] =
                 g_CameraEditor.points[EDITOR_POINT_EYE][AXIS_Z];
         }
     }
@@ -1318,17 +1318,17 @@ void EditOpeningCamera(void) {
         if (f_IsSnapshotSaved[f_SnapshotIndex]) {
             PlaySound(SOUND_SNAPSHOT_LOAD, EDITOR_SOUND_CHANNEL, SOUND_FULL_SCALE);
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_X] =
-                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][0];
+                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][AXIS_X];
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Y] =
-                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][1];
+                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][AXIS_Y];
             g_CameraEditor.points[EDITOR_POINT_LOOK_AT][AXIS_Z] =
-                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][2];
+                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_LOOK_AT][AXIS_Z];
             g_CameraEditor.points[EDITOR_POINT_EYE][AXIS_X] =
-                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][0];
+                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][AXIS_X];
             g_CameraEditor.points[EDITOR_POINT_EYE][AXIS_Y] =
-                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][1];
+                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][AXIS_Y];
             g_CameraEditor.points[EDITOR_POINT_EYE][AXIS_Z] =
-                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][2];
+                f_CameraSnapshots[f_SnapshotIndex][SNAPSHOT_EYE][AXIS_Z];
         }
         else {
             PlaySound(SOUND_MENU_BLOCKED, EDITOR_SOUND_CHANNEL, SOUND_FULL_SCALE);
