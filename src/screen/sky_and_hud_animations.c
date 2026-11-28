@@ -4028,8 +4028,7 @@ void DrawMenuBackdrop(Gfx **displayListHead) {
             height = StripHeight(strip);
             gDPLoadTextureTile(
                 gfx++,
-                AddressNumber(&f_CapturedFrame[strip * BACKDROP_STRIP_STEP * FRAME_WORDS_PER_ROW]) &
-                    ~7,
+                TextureAddress(&f_CapturedFrame[strip * BACKDROP_STRIP_STEP * FRAME_WORDS_PER_ROW]),
                 G_IM_FMT_RGBA,
                 G_IM_SIZ_16b,
                 SCREEN_WIDTH,
@@ -4076,8 +4075,7 @@ void DrawMenuBackdrop(Gfx **displayListHead) {
             height = StripHeight(strip);
             gDPLoadTextureTile(
                 gfx++,
-                AddressNumber(&f_CapturedFrame[strip * BACKDROP_STRIP_STEP * FRAME_WORDS_PER_ROW]) &
-                    ~7,
+                TextureAddress(&f_CapturedFrame[strip * BACKDROP_STRIP_STEP * FRAME_WORDS_PER_ROW]),
                 G_IM_FMT_IA,
                 G_IM_SIZ_16b,
                 SCREEN_WIDTH,

@@ -1656,10 +1656,9 @@ void DrawStaffRoll(Gfx **displayListHead) {
                 ((index != IMAGE_STRIP_COUNT - 1) ? IMAGE_STRIP_STEP : 0) | IMAGE_STRIP_OVERLAP;
             gDPLoadTextureTile(
                 gfx++,
-                AddressNumber(&(
+                TextureAddress(&(
                     (u16 *)f_StaffRollImage.texels
-                )[index * IMAGE_STRIP_STEP * STAFF_ROLL_IMAGE_WIDTH]) &
-                    ~7,
+                )[index * IMAGE_STRIP_STEP * STAFF_ROLL_IMAGE_WIDTH]),
                 G_IM_FMT_RGBA,
                 G_IM_SIZ_16b,
                 STAFF_ROLL_IMAGE_WIDTH,
@@ -1905,10 +1904,9 @@ void DrawStaffRollPainting(Gfx **displayListHead) {
                 IMAGE_STRIP_OVERLAP;
             gDPLoadTextureTile(
                 gfx++,
-                AddressNumber(&(
+                TextureAddress(&(
                     (u8 *)&f_StaffRollImage
-                )[(stripIndex * IMAGE_STRIP_STEP * STAFF_ROLL_IMAGE_WIDTH) + texelOffset]) &
-                    ~7,
+                )[(stripIndex * IMAGE_STRIP_STEP * STAFF_ROLL_IMAGE_WIDTH) + texelOffset]),
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 STAFF_ROLL_IMAGE_WIDTH,
