@@ -355,7 +355,8 @@ static ImageAsset *f_ResultsShineImage;
 // An image and palette that are loaded and freed, but never drawn
 static ImageAsset *f_UnusedResultsImage;
 static PaletteColor *f_UnusedResultsPalette;
-static ImageAsset *f_TrophyImage;
+// The trophy image's texels, with no header; its palette is f_TrophyPalette
+static u8 *f_TrophyImage;
 static PaletteColor *f_TrophyPalette;
 static ImageAsset *f_ResultsHandImage;
 static ImageAsset *f_MatchStandingWordsImage;
@@ -2237,6 +2238,12 @@ void SetResultsBanner(BannerState state, BannerKind kind) {
 
 // The trophy is drawn in two parts, as each must fit in texture memory
 #define TROPHY_PART_COUNT 2
+// The texels of a part of the course's trophy; the second part starts after
+// the first part's rows
+#define TrophyPartTexels(courseIndex, part) \
+    (f_TrophyImage + \
+        ((part) * f_TrophySizes[courseIndex][TROPHY_WIDTH] * \
+            f_TrophySizes[courseIndex][TROPHY_PART_HEIGHTS]))
 
 // Off the screen's left
 #define BANNER_GONE_X (-SCREEN_WIDTH)
@@ -2583,11 +2590,7 @@ void DrawResultsBanner(Gfx **displayListHead) {
             for (i = 0; i != TROPHY_PART_COUNT; i++) {
                 gDPLoadTextureTile(
                     gfx++,
-                    TextureAddress(
-                        AddressNumber(f_TrophyImage) +
-                        (i * f_TrophySizes[courseIndex][TROPHY_WIDTH] *
-                            f_TrophySizes[courseIndex][TROPHY_PART_HEIGHTS])
-                    ),
+                    TextureAddress(TrophyPartTexels(courseIndex, i)),
                     G_IM_FMT_CI,
                     G_IM_SIZ_8b,
                     f_TrophySizes[courseIndex][TROPHY_WIDTH],
@@ -2659,11 +2662,7 @@ void DrawResultsBanner(Gfx **displayListHead) {
             for (i = 0; i != TROPHY_PART_COUNT; i++) {
                 gDPLoadTextureTile(
                     gfx++,
-                    TextureAddress(
-                        AddressNumber(f_TrophyImage) +
-                        (i * f_TrophySizes[courseIndex][TROPHY_WIDTH] *
-                            f_TrophySizes[courseIndex][TROPHY_PART_HEIGHTS])
-                    ),
+                    TextureAddress(TrophyPartTexels(courseIndex, i)),
                     G_IM_FMT_CI,
                     G_IM_SIZ_8b,
                     f_TrophySizes[courseIndex][TROPHY_WIDTH],
