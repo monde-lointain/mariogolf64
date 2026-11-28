@@ -234,7 +234,8 @@ static PlanksState f_PlankMotion = PLANKS_SHUT;
 
 static ImageAsset *f_BoardImage; // The name plate or the hole sign
 static u8 *f_CourseBadges[COURSE_INDEX_COUNT];
-static ImageAsset *f_CourseImage;
+// The course image's texels, with no header; its palette is f_CourseImagePalette
+static u8 *f_CourseImage;
 static PaletteColor *f_CourseImagePalette;
 static ImageAsset *f_ArrowsImage;
 static ImageAsset *f_StarImages[STAR_IMAGE_COUNT];
@@ -754,7 +755,7 @@ void DrawRingShotSelect(Gfx **displayListHead) {
         for (; stripIndex != COURSE_IMAGE_STRIP_COUNT; stripIndex++) {
             LoadTextureBlock(
                 &gfx,
-                f_CourseImage + (stripIndex * COURSE_IMAGE_STRIP_SIZE),
+                &f_CourseImage[stripIndex * COURSE_IMAGE_STRIP_SIZE],
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 COURSE_IMAGE_WIDTH,
@@ -957,7 +958,7 @@ void DrawHoleSelect(Gfx **displayListHead) {
         for (stripIndex = 0; stripIndex != COURSE_IMAGE_STRIP_COUNT; stripIndex++) {
             LoadTextureBlock(
                 &gfx,
-                f_CourseImage + (stripIndex * COURSE_IMAGE_STRIP_SIZE),
+                &f_CourseImage[stripIndex * COURSE_IMAGE_STRIP_SIZE],
                 G_IM_FMT_CI,
                 G_IM_SIZ_8b,
                 COURSE_IMAGE_WIDTH,
