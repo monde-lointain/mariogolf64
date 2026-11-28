@@ -92,11 +92,12 @@
 // Steps that the inset view takes to open or close fully
 #define INSET_VIEW_STEP_COUNT 8
 
-// Where SetInsetViewRect puts the inset view, which opens out from its
-// center
+// The steps at which the opening and the closing inset view play their sounds
 #define INSET_VIEW_OPEN_SOUND_STEP 1
 #define INSET_VIEW_CLOSE_SOUND_STEP (INSET_VIEW_STEP_COUNT - 1)
 
+// Where SetInsetViewRectangle puts the inset view, which opens out from its
+// center
 typedef struct InsetViewRectangle {
     s32 centerX;
     s32 centerY;
