@@ -621,7 +621,7 @@ StepFlags StepBallSimulation(BallSimulation *simulation) {
                             (velocity[AXIS_Z] * velocity[AXIS_Z])
                         );
 
-                        if (speed > KilometersPerHour(1)) {
+                        if (speed > FLAGSTICK_SOUND_SPEED_MIN) {
                             SoundVolume volume = speed * FLAGSTICK_SOUND_VOLUME_PER_SPEED;
 
                             if (volume >= SOUND_FULL_SCALE) {

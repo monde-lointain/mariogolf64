@@ -351,6 +351,9 @@ typedef s32 BunkerBurial;
 #define CUP_SOUND_VOLUME_PER_SPEED ((SOUND_FULL_SCALE - 1) / KilometersPerHour(1))
 // The flagstick's sound grows ten times as fast, written to fewer places
 #define FLAGSTICK_SOUND_VOLUME_PER_SPEED 8.858665f
+// A ball that hits the flagstick no faster than this along x and z plays no
+// sound
+#define FLAGSTICK_SOUND_SPEED_MIN KilometersPerHour(1)
 // The wall's and flagstick's sounds play no louder than this
 #define KNOCK_VOLUME_MAX (SOUND_FULL_SCALE - 1)
 
