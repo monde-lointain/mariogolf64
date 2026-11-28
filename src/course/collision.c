@@ -47,7 +47,7 @@
 // The flagstick and flag, in 1/1024ths of a unit
 #define PIN_COUNT 1
 #define FLAGSTICK_RADIUS 614.4f
-#define FLAGSTICK_RADIUS_SQUARED 377487.38f
+#define FLAGSTICK_RADIUS_SQUARED (FLAGSTICK_RADIUS * FLAGSTICK_RADIUS)
 #define FLAG_REACH 1228.8f
 #define FLAG_BOTTOM_HEIGHT 39936.0f
 // A ball that hits the flag keeps only this speed along y, which points down
