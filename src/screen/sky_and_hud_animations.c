@@ -3184,8 +3184,10 @@ void DrawBackdrop(Gfx **displayListHead, CameraView *view, s32 cameraIndex) {
         gDPPipeSync(gfx++);
         gDPSetCycleType(gfx++, G_CYC_1CYCLE);
         zoom = view->zoom;
+        // Moves the strips half a texel for each texel the smaller view crops
+        // from them, which centers them in it
         textureX =
-            yawOffset + (s32)(((zoom * FULL_VIEW_WIDTH) - view->scissorWidth) * 16.0f / zoom);
+            yawOffset + (s32)(((zoom * FULL_VIEW_WIDTH) - view->scissorWidth) * HALF_TEXEL / zoom);
         top = stripY + view->scissorY - centerShift;
         bottom = (f32)stripY + (f_BackdropStripHeight * zoom) + view->scissorY - centerShift;
         for (row = 0;; row++) {
