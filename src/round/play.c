@@ -2421,7 +2421,11 @@ void DrawGround(CameraMatrices *matrices, TerrainStyle terrainStyle) {
                         }
                     }
                     else if (g_WorkArea.hole.tiles[tileIndex].detail > GROUND_DETAIL_HIDDEN) {
-                        // A medium tile among fine ones loads only its own vertices
+                        // A medium tile among fine ones loads only its own
+                        // vertices, three slots to a vertex row: the row's
+                        // two even-column vertices, which the grid stores
+                        // side by side, then the odd-column vertex between
+                        // them
                         gSPVertex(
                             gfx++,
                             GridVertex(HalfFirstColumn(half) + (groupOffset * 2), row * 2),
