@@ -304,7 +304,7 @@ static inline s32 GetCellCodeOffset(s32 cellEntry, s32 column, s32 row) {
 }
 
 // Returns the terrain code at a code column and row, clamped to the grid,
-// or -1 where there is none.
+// or TERRAIN_CODE_NONE where there is none.
 TerrainCode GetTerrainCode(s32 column, s32 row) {
     s32 cellEntry;
     s32 cellOffset;
@@ -327,7 +327,7 @@ TerrainCode GetTerrainCode(s32 column, s32 row) {
         ((row / TERRAIN_CODE_CELL_SPAN) * TERRAIN_CODE_CELL_ROW_SIZE);
     cellEntry = *(s16 *)AddressPast(g_TerrainCodeCells, cellOffset);
     if (cellEntry == NO_CELL_TERRAIN_CODE) {
-        return NO_CELL_TERRAIN_CODE;
+        return TERRAIN_CODE_NONE;
     }
 
     if (cellEntry >= 0) {
