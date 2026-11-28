@@ -1335,6 +1335,8 @@ void UpdatePlay(void) {
                                 RememberPlayedHole();
                             }
 
+                            // RememberPlayedHole leaves f_PlayExit alone, but
+                            // joining the two tests changes the code
                             if (f_PlayExit == PLAY_EXIT_NONE) {
                                 if (!f_IsRingShotCleared) {
                                     nextStep = HOLE_END_STEP_RING_SHOT_FREE_SLOT;
