@@ -244,13 +244,18 @@
 #define CAST_EASE_RATE 0.1f
 // Camera 0's view shrinks from the whole screen to its upper right
 #define VIEW_SHRINK_FRAMES 30
-// The scissor box's size before the shrink, and its changes per frame of it
+// The scissor box before the shrink, at the screen's corner, and after it
 #define UNSHRUNK_VIEW_WIDTH 303.0f
 #define UNSHRUNK_VIEW_HEIGHT 223.0f
-#define SHRINK_LEFT_STEP 5.0000005f
-#define SHRINK_TOP_STEP 0.5f
-#define SHRINK_WIDTH_STEP 5.3333335f
-#define SHRINK_HEIGHT_STEP 4.0f
+#define SHRUNK_VIEW_LEFT 150.0f
+#define SHRUNK_VIEW_TOP 15.0f
+#define SHRUNK_VIEW_WIDTH 143.0f
+#define SHRUNK_VIEW_HEIGHT 103.0f
+// The box's changes per frame of the shrink
+#define SHRINK_LEFT_STEP (SHRUNK_VIEW_LEFT / VIEW_SHRINK_FRAMES)
+#define SHRINK_TOP_STEP (SHRUNK_VIEW_TOP / VIEW_SHRINK_FRAMES)
+#define SHRINK_WIDTH_STEP ((UNSHRUNK_VIEW_WIDTH - SHRUNK_VIEW_WIDTH) / VIEW_SHRINK_FRAMES)
+#define SHRINK_HEIGHT_STEP ((UNSHRUNK_VIEW_HEIGHT - SHRUNK_VIEW_HEIGHT) / VIEW_SHRINK_FRAMES)
 // The scissor height that gives a zoom of 2
 #define UNIT_ZOOM_HEIGHT 224
 
