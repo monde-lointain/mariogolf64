@@ -418,8 +418,10 @@ void DrawWindSpeed(Gfx **displayListHead, f32 x, f32 y);
 #define INITIAL_HUD_OFFSET_Y (-2)
 // The green grid's alpha while it shows
 #define GREEN_GRID_ALPHA 0x7F
-// The long shot effect's vertex groups, and the spark trail's frames
+// The long shot effect's vertex groups and each one's vertices, and the spark
+// trail's frames
 #define LONG_SHOT_GROUP_COUNT 4
+#define LONG_SHOT_GROUP_VERTEX_COUNT 8
 #define SPARK_TRAIL_FRAME_COUNT 6
 // The icon cycles through ANIMATED_ICON_FRAME_COUNT images, a new one every few
 // frames
@@ -663,7 +665,7 @@ static Vtx f_SparkTrailVertices[16] = {
     {{{0, 32, 0}, 0, {0xC00, 0x2000}, {0xFF, 0xFF, 0xFF, 0x80}}},
 };
 // Four groups of eight vertices, each three pairs of triangles
-static Vtx f_LongShotVertices[LONG_SHOT_GROUP_COUNT * 8] = {
+static Vtx f_LongShotVertices[LONG_SHOT_GROUP_COUNT * LONG_SHOT_GROUP_VERTEX_COUNT] = {
     {{{-3, 0, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0x80}}},
     {{{-2, -32, 0}, 0, {0, 0}, {0xFF, 0xFF, 0x00, 0x60}}},
     {{{2, -32, 0}, 0, {0, 0}, {0xFF, 0xFF, 0x00, 0x60}}},
@@ -3429,39 +3431,44 @@ void DrawShotEffect(Gfx **displayListHead) {
             PhysicalAddress(&f_ShotEffectMatrices[g_MatrixBufferIndex]),
             G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW
         );
-        gSPVertex(gfx++, f_LongShotVertices, LONG_SHOT_GROUP_COUNT * 8, 0);
+        gSPVertex(
+            gfx++,
+            f_LongShotVertices,
+            LONG_SHOT_GROUP_COUNT * LONG_SHOT_GROUP_VERTEX_COUNT,
+            0
+        );
         for (i = 0; i != LONG_SHOT_GROUP_COUNT; i++) {
             gSP2Triangles(
                 gfx++,
-                i * 8,
-                (i * 8) + 1,
-                (i * 8) + 2,
+                i * LONG_SHOT_GROUP_VERTEX_COUNT,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 1,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 2,
                 0,
-                i * 8,
-                (i * 8) + 2,
-                (i * 8) + 3,
+                i * LONG_SHOT_GROUP_VERTEX_COUNT,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 2,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 3,
                 0
             );
             gSP2Triangles(
                 gfx++,
-                (i * 8) + 1,
-                (i * 8) + 4,
-                (i * 8) + 5,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 1,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 4,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 5,
                 0,
-                (i * 8) + 1,
-                (i * 8) + 5,
-                (i * 8) + 2,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 1,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 5,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 2,
                 0
             );
             gSP2Triangles(
                 gfx++,
-                (i * 8) + 4,
-                (i * 8) + 6,
-                (i * 8) + 7,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 4,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 6,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 7,
                 0,
-                (i * 8) + 4,
-                (i * 8) + 7,
-                (i * 8) + 5,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 4,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 7,
+                (i * LONG_SHOT_GROUP_VERTEX_COUNT) + 5,
                 0
             );
         }
