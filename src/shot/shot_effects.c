@@ -95,6 +95,9 @@ enum SwingTrailEdge {
 #define SWING_TRAIL_MATRIX_COUNT 64
 #define SWING_TRAIL_SEGMENTS 15
 #define SWING_TRAIL_FULL_ALPHA OPAQUE_ALPHA
+// The inner edge's alpha at the trail's head while the trail is at its full
+// alpha. It falls off towards the tail, and the outer edge's alpha is 0.
+#define SWING_TRAIL_HEAD_ALPHA 191.0f
 #define SWING_TRAIL_IMAGE_WIDTH 64
 #define SWING_TRAIL_IMAGE_HEIGHT 32
 // The S coordinate across the whole trail, in 10.5 fixed point
@@ -715,9 +718,9 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
             gSPPopMatrix(gfx++, G_MTX_MODELVIEW);
 
             // Fades the segments towards the tail of the trail
-            nearness = (SWING_TRAIL_SEGMENTS - segment) / 255.0f;
+            nearness = (SWING_TRAIL_SEGMENTS - segment) / (f32)SWING_TRAIL_FULL_ALPHA;
             fade = f_SwingTrailAlpha * nearness / SWING_TRAIL_SEGMENTS;
-            alpha = fade * 191.0f;
+            alpha = fade * SWING_TRAIL_HEAD_ALPHA;
             gSPModifyVertex(
                 gfx++,
                 RibbonSlot(step, SWING_TRAIL_OUTER_EDGE),
