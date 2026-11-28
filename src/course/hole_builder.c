@@ -2954,52 +2954,54 @@ void InitTileMidpoints(void) {
     s32 tileIndex;
     s32 midpointIndex;
 
-    offsets[0][0] = QuarterTileSpans(1);
-    offsets[0][1] = 0;
-    offsets[1][0] = QuarterTileSpans(3);
-    offsets[1][1] = 0;
-    offsets[2][0] = 0;
-    offsets[2][1] = QuarterTileSpans(1);
-    offsets[3][0] = QuarterTileSpans(4);
-    offsets[3][1] = QuarterTileSpans(1);
-    offsets[4][0] = 0;
-    offsets[4][1] = QuarterTileSpans(3);
-    offsets[5][0] = QuarterTileSpans(4);
-    offsets[5][1] = QuarterTileSpans(3);
-    offsets[6][0] = QuarterTileSpans(1);
-    offsets[6][1] = QuarterTileSpans(4);
-    offsets[7][0] = QuarterTileSpans(3);
-    offsets[7][1] = QuarterTileSpans(4);
-    offsets[8][0] = QuarterTileSpans(1);
-    offsets[8][1] = QuarterTileSpans(1);
-    offsets[9][0] = QuarterTileSpans(2);
-    offsets[9][1] = QuarterTileSpans(1);
-    offsets[10][0] = QuarterTileSpans(3);
-    offsets[10][1] = QuarterTileSpans(1);
-    offsets[11][0] = QuarterTileSpans(1);
-    offsets[11][1] = QuarterTileSpans(2);
-    offsets[12][0] = QuarterTileSpans(3);
-    offsets[12][1] = QuarterTileSpans(2);
-    offsets[13][0] = QuarterTileSpans(1);
-    offsets[13][1] = QuarterTileSpans(3);
-    offsets[14][0] = QuarterTileSpans(2);
-    offsets[14][1] = QuarterTileSpans(3);
-    offsets[15][0] = QuarterTileSpans(3);
-    offsets[15][1] = QuarterTileSpans(3);
+    offsets[0][GROUND_AXIS_X] = QuarterTileSpans(1);
+    offsets[0][GROUND_AXIS_Z] = 0;
+    offsets[1][GROUND_AXIS_X] = QuarterTileSpans(3);
+    offsets[1][GROUND_AXIS_Z] = 0;
+    offsets[2][GROUND_AXIS_X] = 0;
+    offsets[2][GROUND_AXIS_Z] = QuarterTileSpans(1);
+    offsets[3][GROUND_AXIS_X] = QuarterTileSpans(4);
+    offsets[3][GROUND_AXIS_Z] = QuarterTileSpans(1);
+    offsets[4][GROUND_AXIS_X] = 0;
+    offsets[4][GROUND_AXIS_Z] = QuarterTileSpans(3);
+    offsets[5][GROUND_AXIS_X] = QuarterTileSpans(4);
+    offsets[5][GROUND_AXIS_Z] = QuarterTileSpans(3);
+    offsets[6][GROUND_AXIS_X] = QuarterTileSpans(1);
+    offsets[6][GROUND_AXIS_Z] = QuarterTileSpans(4);
+    offsets[7][GROUND_AXIS_X] = QuarterTileSpans(3);
+    offsets[7][GROUND_AXIS_Z] = QuarterTileSpans(4);
+    offsets[8][GROUND_AXIS_X] = QuarterTileSpans(1);
+    offsets[8][GROUND_AXIS_Z] = QuarterTileSpans(1);
+    offsets[9][GROUND_AXIS_X] = QuarterTileSpans(2);
+    offsets[9][GROUND_AXIS_Z] = QuarterTileSpans(1);
+    offsets[10][GROUND_AXIS_X] = QuarterTileSpans(3);
+    offsets[10][GROUND_AXIS_Z] = QuarterTileSpans(1);
+    offsets[11][GROUND_AXIS_X] = QuarterTileSpans(1);
+    offsets[11][GROUND_AXIS_Z] = QuarterTileSpans(2);
+    offsets[12][GROUND_AXIS_X] = QuarterTileSpans(3);
+    offsets[12][GROUND_AXIS_Z] = QuarterTileSpans(2);
+    offsets[13][GROUND_AXIS_X] = QuarterTileSpans(1);
+    offsets[13][GROUND_AXIS_Z] = QuarterTileSpans(3);
+    offsets[14][GROUND_AXIS_X] = QuarterTileSpans(2);
+    offsets[14][GROUND_AXIS_Z] = QuarterTileSpans(3);
+    offsets[15][GROUND_AXIS_X] = QuarterTileSpans(3);
+    offsets[15][GROUND_AXIS_Z] = QuarterTileSpans(3);
     x = 0;
     z = 0;
     for (tileIndex = 0; tileIndex < GROUND_TILE_COUNT; tileIndex++) {
         for (midpointIndex = 0; midpointIndex < TILE_MIDPOINT_COUNT; midpointIndex++) {
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.ob[AXIS_X] =
-                x + offsets[midpointIndex][0];
+                x + offsets[midpointIndex][GROUND_AXIS_X];
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.ob[AXIS_Y] = 0;
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.ob[AXIS_Z] =
-                z + offsets[midpointIndex][1];
+                z + offsets[midpointIndex][GROUND_AXIS_Z];
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.flag = 0;
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.tc[TEXTURE_AXIS_S] =
-                ((x + offsets[midpointIndex][0]) * GRID_TEXTURE_SCALE) + GRID_TEXTURE_BORDER;
+                ((x + offsets[midpointIndex][GROUND_AXIS_X]) * GRID_TEXTURE_SCALE) +
+                GRID_TEXTURE_BORDER;
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.tc[TEXTURE_AXIS_T] =
-                ((z + offsets[midpointIndex][1]) * GRID_TEXTURE_SCALE) + GRID_TEXTURE_BORDER;
+                ((z + offsets[midpointIndex][GROUND_AXIS_Z]) * GRID_TEXTURE_SCALE) +
+                GRID_TEXTURE_BORDER;
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.cn[RED_CHANNEL] = 0;
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.cn[GREEN_CHANNEL] = 0;
             g_WorkArea.hole.midpoints[tileIndex][midpointIndex].v.cn[BLUE_CHANNEL] = 0;

@@ -482,16 +482,16 @@ SignedBinaryAngle GetCrossSlopeAngle(Player *player, ShotLaunch *shot) {
 // it.
 SignedBinaryAngle GetAimSlopeAngle(Player *player, ShotLaunch *shot) {
     Radians angle;
-    Vec2 step; // On x, then z
+    Vec2 step;
     s32 aheadHeight;
     s32 behindHeight;
 
     angle = (u16)shot->heading * BINARY_ANGLE_TO_RADIANS;
-    step[0] = cosf(angle) * AIM_SLOPE_STEP;
-    step[1] = sinf(angle) * AIM_SLOPE_STEP;
+    step[GROUND_AXIS_X] = cosf(angle) * AIM_SLOPE_STEP;
+    step[GROUND_AXIS_Z] = sinf(angle) * AIM_SLOPE_STEP;
     aheadHeight = GetGroundHeight(
-        ((s32)step[0] / 2) + player->ballPosition[AXIS_X],
-        ((s32)step[1] / 2) + player->ballPosition[AXIS_Z]
+        ((s32)step[GROUND_AXIS_X] / 2) + player->ballPosition[AXIS_X],
+        ((s32)step[GROUND_AXIS_Z] / 2) + player->ballPosition[AXIS_Z]
     );
     if (aheadHeight < player->ballPosition[AXIS_Y] - AIM_SLOPE_RISE_MAX) {
         aheadHeight = player->ballPosition[AXIS_Y] - AIM_SLOPE_RISE_MAX;
@@ -502,8 +502,8 @@ SignedBinaryAngle GetAimSlopeAngle(Player *player, ShotLaunch *shot) {
     }
 
     behindHeight = GetGroundHeight(
-        player->ballPosition[AXIS_X] - (s32)step[0],
-        player->ballPosition[AXIS_Z] - (s32)step[1]
+        player->ballPosition[AXIS_X] - (s32)step[GROUND_AXIS_X],
+        player->ballPosition[AXIS_Z] - (s32)step[GROUND_AXIS_Z]
     );
     if (behindHeight < player->ballPosition[AXIS_Y] - AIM_SLOPE_RISE_MAX) {
         behindHeight = player->ballPosition[AXIS_Y] - AIM_SLOPE_RISE_MAX;
