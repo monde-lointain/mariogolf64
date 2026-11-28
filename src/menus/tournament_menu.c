@@ -117,6 +117,16 @@ typedef s32 ClubCodeState;
 // "Please enter a code.", which "The code entered is incorrect." follows
 #define MESSAGE_ENTER_CODE 0x165
 
+// The prompts that DrawCodePrompt writes, in the order of their messages from
+// MESSAGE_ENTER_CODE
+enum CodePrompt {
+    NO_CODE_PROMPT = -1,
+    CODE_PROMPT_ENTER,
+    CODE_PROMPT_INCORRECT
+};
+
+typedef s32 CodePrompt;
+
 // The keyboard that the club tournament code is typed on, and its keys that are
 // not characters
 #define CODE_KEYBOARD_ROW_COUNT 4
@@ -2406,34 +2416,34 @@ s32 DeleteCodeCharacter(void) {
 void DrawCodePrompt(Gfx **displayListHead) {
     s32 x = 0;
     Gfx *gfx = *displayListHead;
-    s32 messageOffset;
+    CodePrompt prompt;
     TextFlags flags;
 
     switch (f_ClubCodeState) {
         case CLUB_CODE_STATE_ENTERING:
-            messageOffset = 0;
+            prompt = CODE_PROMPT_ENTER;
             x = CLUB_CODE_PROMPT_X;
             flags = !IsMenuWindowOpen() ? TEXT_FLAG_DRAWN_BY_OWNER | TEXT_FLAG_TYPED :
                                           TEXT_FLAG_DRAWN_BY_OWNER;
             break;
         case CLUB_CODE_STATE_INCORRECT:
-            messageOffset = 1;
+            prompt = CODE_PROMPT_INCORRECT;
             x = CLUB_CODE_INCORRECT_X;
             flags = TEXT_FLAG_DRAWN_BY_OWNER | TEXT_FLAG_TYPED;
             break;
         default:
-            messageOffset = -1;
+            prompt = NO_CODE_PROMPT;
             flags = TEXT_FLAG_DRAWN_BY_OWNER | TEXT_FLAG_TYPED;
             break;
     }
 
-    if (messageOffset >= 0) {
+    if (prompt > NO_CODE_PROMPT) {
         gDPPipeSync(gfx++);
         SetUpTextDrawing(&gfx);
         SetTextSlot(
             x,
             CLUB_CODE_MESSAGE_Y,
-            MESSAGE_ENTER_CODE + messageOffset,
+            MESSAGE_ENTER_CODE + prompt,
             TEXT_SLOT_LARGE_FONT,
             0,
             flags,
