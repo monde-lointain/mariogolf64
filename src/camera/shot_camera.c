@@ -314,8 +314,8 @@ static const char f_UnusedFloatFormat[] = "            %f";
 
 #define STRONG_WIND_SPEED 6
 
-// How far above the ball the look-at point settles, in world units
-#define LOOK_AT_RISE 19.650002f
+// 1.31 m: how far above the ball the look-at point settles, in world units
+#define LOOK_AT_RISE (13.1f * UNITS_PER_DECIMETER * COURSE_TO_WORLD_SCALE)
 // The fractions of the way to the ball that the look-at point eases each frame
 #define LOOK_AT_EASE_FRACTION 0.2f
 #define LOOK_AT_HEIGHT_EASE_FRACTION 0.5f
@@ -2888,10 +2888,11 @@ void ChooseFlightCameraKind(void) {
 #define BALL_SOUND_LATE_STEP 10
 #define BALL_SOUND_CHANNEL 8
 #define BALL_SOUND_REVERB 0x1E
-// The close cup view looks at a point this far above the cup
+// The close cup view looks at a point this far above the cup, from this far
+// away in world units, and from 78 cm above the point
 #define CUP_LOOK_AT_RISE 11520.0f
 #define CUP_CLOSE_VIEW_DISTANCE 60.0f
-#define CUP_CLOSE_VIEW_HEIGHT 11.700001f
+#define CUP_CLOSE_VIEW_HEIGHT (7.8f * UNITS_PER_DECIMETER * COURSE_TO_WORLD_SCALE)
 #define CUP_VIEW_FIELD_OF_VIEW 15.0f
 #define CUP_VIEW_HOLD_COUNT 3
 #define CUP_VIEW_DISTANCE 76800.0f
