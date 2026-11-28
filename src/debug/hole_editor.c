@@ -398,7 +398,8 @@ typedef s32 HolePointMode;
 // FillWaveTexels's 32x32 IA8 wave pattern
 #define WAVE_TEXTURE_WIDTH 32
 #define WAVE_TEXTURE_HEIGHT 32
-// A texel step's angle, pi/16, times the texel steps between samples
+// The wave's angle for each step, pi/16 to five places, and the steps it
+// takes a texel, which make a quarter of pi
 #define WAVE_ANGLE_STEP 0.19635
 #define WAVE_TEXEL_STEP 4
 #define WAVE_AMPLITUDE 256.0
