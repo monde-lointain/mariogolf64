@@ -381,7 +381,9 @@ static u8 f_UnusedBytesAfterCourseImages[0x4] UNUSED;
 
 // Each saved game's numbered board
 static ImageAsset *f_GameBoards[SAVED_GAME_COUNT];
-// The chosen saved game's human players, in the order they take controllers
+// The chosen saved game's human players, in the order they take controllers,
+// then NO_HUMAN_PLAYER
+#define NO_HUMAN_PLAYER (-1)
 static s16 f_HumanPlayerIndices[PLAYER_COUNT_MAX];
 // The drawn board's mode icon size, which DrawChosenGameBoard reads
 static s32 f_ChosenModeIconScale;
@@ -1510,7 +1512,7 @@ void ResetSavedGameControllers(void) {
 
     for (playerIndex = 0; playerIndex != PLAYER_COUNT_MAX; playerIndex++) {
         f_SavedPlayerControllers[playerIndex] = NO_CONTROLLER;
-        f_HumanPlayerIndices[playerIndex] = -1;
+        f_HumanPlayerIndices[playerIndex] = NO_HUMAN_PLAYER;
     }
 
     f_AssignedHumanCount = 0;

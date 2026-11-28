@@ -111,7 +111,7 @@ static Overlay f_Overlays[OVERLAY_COUNT] = {
     OVERLAY_ENTRY(ovl_14, f_StaffRollModuleIds, LoadStaffRoll, FreeStaffRoll),
 };
 
-// The index of the overlay that holds each module, or -1 for none
+// The index of the overlay that holds each module, or NO_OVERLAY for none
 static s8 f_OverlayIndexOfModule[MODULE_COUNT];
 
 // The load hooks of the overlays that load more than one file's resources
