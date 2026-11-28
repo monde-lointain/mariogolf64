@@ -42,8 +42,8 @@
 #define SPOT_RING_COUNT 4
 #define SPOT_RING_SPACING 15360.0f
 #define SPOT_SAMPLES_PER_RING 16
-// A sixteenth of a turn
-#define SPOT_SAMPLE_ANGLE 0.3926991f
+// The angle between a ring's samples, in single precision
+#define SPOT_SAMPLE_ANGLE ((f32)FULL_TURN_RADIANS / SPOT_SAMPLES_PER_RING)
 // A spot this near a billboard's edge, in course units, counts as rough
 #define SPOT_BILLBOARD_CLEARANCE 0x12C00
 #define NEAR_BILLBOARD_ROUGHNESS 0x465000
