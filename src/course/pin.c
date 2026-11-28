@@ -196,7 +196,7 @@ static u8 f_UnusedBufferAfterPinMatrices[0xC0] UNUSED;
 s32 GetCupDistance(s32 x, s32 z) {
     s32 distance = IntLength2D(x, z);
 
-    if ((u32)distance < CUP_DISTANCE_OFFSET) {
+    if (distance >= 0 && distance < CUP_DISTANCE_OFFSET) {
         distance = 0;
     }
     else {

@@ -188,7 +188,7 @@ s32 g_UnusedLaunchCount = 0;
 static s32 f_UnusedWordsAfterLaunchCount[4] UNUSED = {0};
 
 SurfaceTraits *GetSurfaceTraits(Surface surface) {
-    if ((u32)surface >= SURFACE_COUNT) {
+    if (surface < 0 || surface >= SURFACE_COUNT) {
         surface = SURFACE_OUT_OF_BOUNDS;
     }
 

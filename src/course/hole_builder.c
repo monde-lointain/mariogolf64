@@ -4189,7 +4189,8 @@ void ToggleGroundTileBorders(void) {
                         texelRow
                     );
                     // Skips the texels already copied
-                    if ((u32)texelRow < GROUND_TILE_TEXEL_SPAN &&
+                    if (texelRow >= 0 &&
+                        texelRow < GROUND_TILE_TEXEL_SPAN &&
                         texelColumn == -TILE_BORDER_BEFORE) {
                         texel += GROUND_TILE_TEXEL_SPAN + 1;
                         texelColumn += GROUND_TILE_TEXEL_SPAN + 1;

@@ -587,8 +587,8 @@ void ApplyBetPreset(BetPreset requestedPreset) {
     MenuMemory *memory = GetMenuMemory();
     s16 index;
 
-    if ((u8)requestedPreset < BET_PRESET_COUNT) {
-        if ((s8)requestedPreset == BET_PRESET_STROKE && g_ChosenPlayerCount == PLAYER_COUNT_MAX) {
+    if (preset >= 0 && preset < BET_PRESET_COUNT) {
+        if (preset == BET_PRESET_STROKE && g_ChosenPlayerCount == PLAYER_COUNT_MAX) {
             preset = BET_PRESET_STROKE_FOUR_PLAYER;
         }
 

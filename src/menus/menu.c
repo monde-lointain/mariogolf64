@@ -2360,12 +2360,11 @@ void InvalidateBrokenSavedGames(void) {
 
         for (entryIndex = 0; entryIndex != state->playerCount; entryIndex++) {
             player = &save->savedPlayers[index][entryIndex];
-            // The unsigned tests also catch negative indices
-            if ((u8)player->characterIndex >= CHARACTER_COUNT) {
+            if (player->characterIndex < 0 || player->characterIndex >= CHARACTER_COUNT) {
                 isInvalid[index] = TRUE;
             }
 
-            if ((u8)player->paletteIndex >= CHARACTER_PALETTE_COUNT) {
+            if (player->paletteIndex < 0 || player->paletteIndex >= CHARACTER_PALETTE_COUNT) {
                 isInvalid[index] = TRUE;
             }
         }
@@ -2405,20 +2404,19 @@ void InvalidateBrokenRingShotRecords(void) {
             }
         }
 
-        // The unsigned tests also catch negative indices
-        if ((u8)record->characterIndex >= CHARACTER_COUNT) {
+        if (record->characterIndex < 0 || record->characterIndex >= CHARACTER_COUNT) {
             isInvalid[recordIndex] = TRUE;
         }
 
-        if ((u8)record->paletteIndex >= CHARACTER_PALETTE_COUNT) {
+        if (record->paletteIndex < 0 || record->paletteIndex >= CHARACTER_PALETTE_COUNT) {
             isInvalid[recordIndex] = TRUE;
         }
 
-        if ((u8)record->courseIndex >= RING_SHOT_COURSE_COUNT) {
+        if (record->courseIndex < 0 || record->courseIndex >= RING_SHOT_COURSE_COUNT) {
             isInvalid[recordIndex] = TRUE;
         }
 
-        if ((u8)record->holeIndex >= RING_SHOT_HOLE_COUNT) {
+        if (record->holeIndex < 0 || record->holeIndex >= RING_SHOT_HOLE_COUNT) {
             isInvalid[recordIndex] = TRUE;
         }
     }

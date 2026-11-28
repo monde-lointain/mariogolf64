@@ -1172,7 +1172,8 @@ void FrameSherryReaction(u32 slotIndex, CameraView *view) {
     f32 highestHeight;
 
     if (f_ReactionAnimation == REACTION_ANIMATION_EAGLE &&
-        (u32)(f_ReactionFrame - SHERRY_EFFECT_START_FRAME) < SHERRY_EFFECT_FRAME_COUNT) {
+        f_ReactionFrame >= SHERRY_EFFECT_START_FRAME &&
+        f_ReactionFrame < SHERRY_EFFECT_START_FRAME + SHERRY_EFFECT_FRAME_COUNT) {
         SpawnSparkleNearPoint(
             slotIndex,
             (f_ReactionFrame % SHERRY_SPARKLE_RUN_LENGTH) + SHERRY_FIRST_SPARKLE_POINT

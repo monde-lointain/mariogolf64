@@ -2791,7 +2791,9 @@ void StartTurnRumble(s32 playerIndex) {
         s32 controllerIndex = g_Players[playerIndex].controllerIndex;
 
         EndRumbleForceStop();
-        if ((u32)controllerIndex < MAXCONTROLLERS && g_GameState.replayKind == REPLAY_KIND_NONE) {
+        if (controllerIndex >= 0 &&
+            controllerIndex < MAXCONTROLLERS &&
+            g_GameState.replayKind == REPLAY_KIND_NONE) {
             switch (nuContRmbCheck(g_PlayerControllerPorts[controllerIndex])) {
                 case 0:
                     nuContRmbStart(

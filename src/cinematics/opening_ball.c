@@ -252,7 +252,7 @@ Boolean ToggleOpeningCharacter(u32 slotIndex, OpeningModel model) {
 
 // The opening's copy of GetSurfaceInfo, which reads its own surface table
 static SurfaceTraits *GetOpeningSurfaceTraits(Surface surface) {
-    if ((u32)surface >= SURFACE_COUNT) {
+    if (surface < 0 || surface >= SURFACE_COUNT) {
         surface = SURFACE_OUT_OF_BOUNDS;
     }
 
