@@ -646,7 +646,9 @@ static AssetId f_ClubNameAssets[CLUB_SET_SIZE] = {
     0x4FD,
     0x4FE,
 };
-static Vtx f_SparkTrailVertices[16] = {
+// Four quads, though DrawShotEffect only draws the first two, once with each
+// spark trail frame
+static Vtx f_SparkTrailVertices[4 * QUAD_VERTEX_COUNT] = {
     {{{-32, -512, 0}, 0, {0, 0}, {0xFF, 0xFF, 0xFF, 0x80}}},
     {{{-32, 0, 0}, 0, {0, 0x2000}, {0xFF, 0xFF, 0xFF, 0x80}}},
     {{{32, 0, 0}, 0, {0xC00, 0x2000}, {0xFF, 0xFF, 0xFF, 0x80}}},
