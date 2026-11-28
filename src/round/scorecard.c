@@ -568,7 +568,9 @@ HALVED:
             }
 
             for (i = 0, timedHoleCount = 0; i != COURSE_HOLE_COUNT; i++) {
-                timedHoleCount += g_HoleTimeFrames[i] != 0;
+                if (g_HoleTimeFrames[i] != 0) {
+                    timedHoleCount++;
+                }
             }
 
             if (timedHoleCount > 0) {
