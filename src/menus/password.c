@@ -399,7 +399,7 @@ void EncodeScorePassword(ScoreReport *report, char *password) {
     clampedReport = *report;
 
     if (clamped->characterIndex >= CHARACTER_COUNT) {
-        clamped->characterIndex = 0;
+        clamped->characterIndex = CHARACTER_PLUM;
     }
 
     clamped->score += SCORE_PASSWORD_BIAS;
