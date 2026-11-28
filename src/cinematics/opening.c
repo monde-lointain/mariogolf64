@@ -117,13 +117,15 @@ typedef struct OpeningNameLogo {
 } OpeningNameLogo;
 
 // The steps that a name logo's animation starts each phase at
-// Widens over 8 frames
+// Widens over NAME_LOGO_UNFOLD_FRAMES frames
 #define NAME_LOGO_UNFOLD 0
-// Flattens over 4 frames
+// Flattens over NAME_LOGO_FLIP_FRAMES frames
 #define NAME_LOGO_FLIP_DOWN 10
-// Grows back over 4 frames
+// Grows back over NAME_LOGO_FLIP_FRAMES frames
 #define NAME_LOGO_FLIP_UP 20
 #define NAME_LOGO_STILL 30
+#define NAME_LOGO_UNFOLD_FRAMES 8
+#define NAME_LOGO_FLIP_FRAMES 4
 
 // f_OpeningCue's values: the cues, each named for the characters it sets up
 // or what it does to them, then the states past them
@@ -3726,7 +3728,7 @@ void AnimateNameLogos(void) {
 
         if (f_NameSlotSteps[slot] < NAME_LOGO_FLIP_DOWN) {
             f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownWidth +=
-                f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].width / 8;
+                f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].width / NAME_LOGO_UNFOLD_FRAMES;
             f_NameSlotSteps[slot]++;
             if (f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownWidth >
                 f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].width) {
@@ -3734,25 +3736,25 @@ void AnimateNameLogos(void) {
                     f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].width;
             }
 
-            if (f_NameSlotSteps[slot] == NAME_LOGO_UNFOLD + 8) {
+            if (f_NameSlotSteps[slot] == NAME_LOGO_UNFOLD + NAME_LOGO_UNFOLD_FRAMES) {
                 f_NameSlotSteps[slot] = NAME_LOGO_FLIP_DOWN;
             }
         }
         else if (f_NameSlotSteps[slot] < NAME_LOGO_FLIP_UP) {
             f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownHeight -=
-                f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].height / 4;
+                f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].height / NAME_LOGO_FLIP_FRAMES;
             f_NameSlotSteps[slot]++;
             if (f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownHeight <= 0) {
                 f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownHeight = 1;
             }
 
-            if (f_NameSlotSteps[slot] == NAME_LOGO_FLIP_DOWN + 4) {
+            if (f_NameSlotSteps[slot] == NAME_LOGO_FLIP_DOWN + NAME_LOGO_FLIP_FRAMES) {
                 f_NameSlotSteps[slot] = NAME_LOGO_FLIP_UP;
             }
         }
         else if (f_NameSlotSteps[slot] < NAME_LOGO_STILL) {
             f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownHeight +=
-                f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].height / 4;
+                f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].height / NAME_LOGO_FLIP_FRAMES;
             f_NameSlotSteps[slot]++;
             if (f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].shownHeight >
                 f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].height) {
@@ -3760,7 +3762,7 @@ void AnimateNameLogos(void) {
                     f_OpeningNameLogos[f_NameSlotLogoIndices[slot]].height;
             }
 
-            if (f_NameSlotSteps[slot] == NAME_LOGO_FLIP_UP + 4) {
+            if (f_NameSlotSteps[slot] == NAME_LOGO_FLIP_UP + NAME_LOGO_FLIP_FRAMES) {
                 f_NameSlotSteps[slot] = NAME_LOGO_STILL;
             }
         }
