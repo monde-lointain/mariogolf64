@@ -90,7 +90,7 @@ typedef u8 UHoleFlags8;
 typedef struct HoleRecord {
     s8 par;
     s8 handicap; // Ranks a course's holes from 1 to 18
-    u16 yardages[HOLE_YARDAGE_COUNT]; // The three are equal in every hole
+    s16 yardages[HOLE_YARDAGE_COUNT]; // The three are equal in every hole
     UHoleFlags8 flags;
 } HoleRecord;
 
