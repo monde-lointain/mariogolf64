@@ -19,6 +19,8 @@
 #define DEBUG_ROUND_HOLE_COUNT 2
 // Above any score, so the first player compared sets the best one
 #define HIGHER_THAN_ANY_SCORE 0x40000000
+// GetGroupHoleResult's best player while no player has holed out
+#define NO_BEST_PLAYER (-1)
 
 s32 GetFirstHoleIndex(void) {
     return (g_GameState.holeSelection & HOLE_SELECTION_BACK_NINE) ? HOLES_PER_NINE : 0;
@@ -264,7 +266,7 @@ GroupHoleResult GetGroupHoleResult(GroupPlayerMark *playerResults) {
     s32 playerIndex;
 
     bestScore = HIGHER_THAN_ANY_SCORE;
-    bestPlayerIndex = -1;
+    bestPlayerIndex = NO_BEST_PLAYER;
     isDecided = FALSE;
     tieCount = 0;
     outCount = 0;
@@ -292,7 +294,7 @@ GroupHoleResult GetGroupHoleResult(GroupPlayerMark *playerResults) {
         }
     }
 
-    if (bestPlayerIndex == -1) {
+    if (bestPlayerIndex == NO_BEST_PLAYER) {
         for (playerIndex = 0; playerIndex < g_GameState.playerCount; playerIndex++) {
             playerResults[playerIndex] = GROUP_PLAYER_CONTENDING;
         }
