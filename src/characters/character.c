@@ -1111,7 +1111,7 @@ void LoadCharacter(u32 slotIndex, CharacterIndex characterIndex, s32 modelKind) 
         slot->nextAnimationId = NO_NEXT_ANIMATION;
         slot->playsRandomTextureAnimation = TRUE;
         slot->randomTextureAnimationDelay = LOADED_RANDOM_TEXTURE_ANIMATION_DELAY;
-        slot->usesFrontCulling = 0;
+        slot->usesFrontCulling = FALSE;
         slot->reusesLastMatrices = FALSE;
         f_CurrentModelBuffer = slot->modelBuffer;
         // The buffer lies in memory that other scenes use for other objects

@@ -35,7 +35,7 @@ enum EditorChoice {
 
 typedef s32 EditorChoice;
 
-static Boolean f_IsSnapshotSaved[SNAPSHOT_COUNT] = {0};
+static Boolean f_IsSnapshotSaved[SNAPSHOT_COUNT] = {FALSE};
 // The editor's menu choice, an EditorChoice
 static EditorChoice f_EditorChoice = EDITOR_CHOICE_SLIDE;
 static s32 f_SnapshotIndex = 0;
