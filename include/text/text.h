@@ -119,6 +119,16 @@ typedef struct TextSlot {
 
 // The base of the decimal numbers the game shows
 #define DECIMAL_BASE 10
+// The smallest number of each length, which is also the place value of its
+// first digit
+#define TWO_DIGIT_FIRST DECIMAL_BASE
+#define THREE_DIGIT_FIRST (TWO_DIGIT_FIRST * DECIMAL_BASE)
+#define FOUR_DIGIT_FIRST (THREE_DIGIT_FIRST * DECIMAL_BASE)
+// The largest number of each length
+#define ONE_DIGIT_MAX (TWO_DIGIT_FIRST - 1)
+#define TWO_DIGIT_MAX (THREE_DIGIT_FIRST - 1)
+#define THREE_DIGIT_MAX (FOUR_DIGIT_FIRST - 1)
+#define FOUR_DIGIT_MAX (FOUR_DIGIT_FIRST * DECIMAL_BASE - 1)
 
 // The digit font's glyphs are 16 pixels square, one to a row of its image,
 // and drawn 14 pixels apart. The digits start at the second row, after the

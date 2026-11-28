@@ -5695,9 +5695,6 @@ const char f_UnusedEmptyString[] = "";
 #define WON_COUNT_ICON_Y 64
 #define WON_COUNT_X 250
 #define WON_COUNT_Y 72
-// The won counts from which a count takes two digits, and three
-#define TWO_DIGIT_WON_COUNT_MIN 10
-#define THREE_DIGIT_WON_COUNT_MIN 100
 
 // The course select's water plane, f_WaterVertices, blends the water image and
 // the scrolling layer, which scroll different ways, and is fogged white
@@ -6275,15 +6272,15 @@ void DrawModeSelect(Gfx **displayListHead) {
         }
 
         i = 0;
-        if (badgeCount < TWO_DIGIT_WON_COUNT_MIN) {
+        if (badgeCount < TWO_DIGIT_FIRST) {
             i = DIGIT_GLYPH_SIZE;
         }
 
-        if ((badgeCount >= TWO_DIGIT_WON_COUNT_MIN) && (badgeCount < THREE_DIGIT_WON_COUNT_MIN)) {
+        if ((badgeCount >= TWO_DIGIT_FIRST) && (badgeCount < THREE_DIGIT_FIRST)) {
             i = 0;
         }
 
-        if (badgeCount >= THREE_DIGIT_WON_COUNT_MIN) {
+        if (badgeCount >= THREE_DIGIT_FIRST) {
             i = -DIGIT_GLYPH_SIZE;
         }
 
@@ -6304,16 +6301,16 @@ void DrawModeSelect(Gfx **displayListHead) {
         }
 
         i = 0;
-        if (starCount < TWO_DIGIT_WON_COUNT_MIN) {
+        if (starCount < TWO_DIGIT_FIRST) {
             i = DIGIT_GLYPH_SIZE;
         }
 
         // This tests the badge count, which is zero here, for the star count
-        if ((starCount >= TWO_DIGIT_WON_COUNT_MIN) && (badgeCount < THREE_DIGIT_WON_COUNT_MIN)) {
+        if ((starCount >= TWO_DIGIT_FIRST) && (badgeCount < THREE_DIGIT_FIRST)) {
             i = 0;
         }
 
-        if (starCount >= THREE_DIGIT_WON_COUNT_MIN) {
+        if (starCount >= THREE_DIGIT_FIRST) {
             i = -DIGIT_GLYPH_SIZE;
         }
 
@@ -7323,16 +7320,15 @@ void DrawCourseSelect(Gfx **displayListHead) {
             }
 
             // Centers the count by its number of digits
-            if (badgeCount < TWO_DIGIT_WON_COUNT_MIN) {
+            if (badgeCount < TWO_DIGIT_FIRST) {
                 otherIndex = DIGIT_GLYPH_SIZE;
             }
 
-            if ((badgeCount >= TWO_DIGIT_WON_COUNT_MIN) &&
-                (badgeCount < THREE_DIGIT_WON_COUNT_MIN)) {
+            if ((badgeCount >= TWO_DIGIT_FIRST) && (badgeCount < THREE_DIGIT_FIRST)) {
                 otherIndex = 0;
             }
 
-            if (badgeCount >= THREE_DIGIT_WON_COUNT_MIN) {
+            if (badgeCount >= THREE_DIGIT_FIRST) {
                 otherIndex = -DIGIT_GLYPH_SIZE;
             }
 
@@ -7535,16 +7531,15 @@ void DrawCourseSelect(Gfx **displayListHead) {
             }
 
             // Centers the count by its number of digits
-            if (badgeCount < TWO_DIGIT_WON_COUNT_MIN) {
+            if (badgeCount < TWO_DIGIT_FIRST) {
                 otherIndex = DIGIT_GLYPH_SIZE;
             }
 
-            if ((badgeCount >= TWO_DIGIT_WON_COUNT_MIN) &&
-                (badgeCount < THREE_DIGIT_WON_COUNT_MIN)) {
+            if ((badgeCount >= TWO_DIGIT_FIRST) && (badgeCount < THREE_DIGIT_FIRST)) {
                 otherIndex = 0;
             }
 
-            if (badgeCount >= THREE_DIGIT_WON_COUNT_MIN) {
+            if (badgeCount >= THREE_DIGIT_FIRST) {
                 otherIndex = -DIGIT_GLYPH_SIZE;
             }
 

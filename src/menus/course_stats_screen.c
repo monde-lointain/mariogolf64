@@ -86,14 +86,11 @@ typedef s16 CourseStat16;
 // Two of the glyphs of ASSET_LARGE_DIGITS in f_LargeDigitsImage spell "OFF"
 #define DIGIT_GLYPH_OFF_COUNT 2
 
-// The largest number written in one decimal digit, and in two
-#define ONE_DIGIT_NUMBER_MAX (DECIMAL_BASE - 1)
-#define TWO_DIGIT_NUMBER_MAX ((DECIMAL_BASE * DECIMAL_BASE) - 1)
 // Whether a signed number's magnitude takes one digit, and two
-#define IsOneDigitNumber(n) ((n) >= -ONE_DIGIT_NUMBER_MAX && (n) <= ONE_DIGIT_NUMBER_MAX)
+#define IsOneDigitNumber(n) ((n) >= -ONE_DIGIT_MAX && (n) <= ONE_DIGIT_MAX)
 #define IsTwoDigitNumber(n) \
-    (((n) >= DECIMAL_BASE && (n) <= TWO_DIGIT_NUMBER_MAX) || \
-        ((n) >= -TWO_DIGIT_NUMBER_MAX && (n) <= -DECIMAL_BASE))
+    (((n) >= TWO_DIGIT_FIRST && (n) <= TWO_DIGIT_MAX) || \
+        ((n) >= -TWO_DIGIT_MAX && (n) <= -TWO_DIGIT_FIRST))
 
 // The arrows beside the statistics that show there are more rows above or
 // below. Their images follow the digits', the up arrow's first.
@@ -1269,16 +1266,6 @@ void DrawCourseTrophies(Gfx **displayListHead) {
 
     *displayListHead = gfx;
 }
-
-// The smallest number of each length
-#define TWO_DIGIT_FIRST DECIMAL_BASE
-#define THREE_DIGIT_FIRST (TWO_DIGIT_FIRST * DECIMAL_BASE)
-#define FOUR_DIGIT_FIRST (THREE_DIGIT_FIRST * DECIMAL_BASE)
-// The largest number of each length
-#define ONE_DIGIT_MAX (TWO_DIGIT_FIRST - 1)
-#define TWO_DIGIT_MAX (THREE_DIGIT_FIRST - 1)
-#define THREE_DIGIT_MAX (FOUR_DIGIT_FIRST - 1)
-#define FOUR_DIGIT_MAX (FOUR_DIGIT_FIRST * DECIMAL_BASE - 1)
 
 // Draws a number right-aligned in a two-digit field, with narrower spacing,
 // clamped to the digits it holds
