@@ -214,6 +214,11 @@ typedef s32 LogoLetterIndex;
 
 // Where a letter starts, off the screen
 #define LOGO_LETTER_HIDDEN (-1000)
+// The speed that a dropped letter starts at, in pixels a frame down the
+// screen, so that it first rises
+#define LOGO_LETTER_START_SPEED (-14.0f)
+// The share of its size that a letter starts at, before it grows as it falls
+#define LOGO_LETTER_START_SCALE 0.1f
 
 // Where Lakitu drops each letter, on the screen
 #define LOGO_M_DROP_X 57
@@ -5473,11 +5478,11 @@ void LoadOpeningLogo(void) {
     ReadEncodedAsset(f_LogoClubImage, &asset);
     for (letterIndex = 0; letterIndex < LOGO_LETTER_COUNT; letterIndex++) {
         f_LogoLetterStates[letterIndex] = LOGO_LETTER_WAITING;
-        f_LogoLetterSpeeds[letterIndex] = -14.0f;
+        f_LogoLetterSpeeds[letterIndex] = LOGO_LETTER_START_SPEED;
         f_LogoLetters[letterIndex].x = LOGO_LETTER_HIDDEN;
         f_LogoLetters[letterIndex].y = LOGO_LETTER_HIDDEN;
-        f_LogoLetterScales[letterIndex][AXIS_X] = 0.1f;
-        f_LogoLetterScales[letterIndex][AXIS_Y] = 0.1f;
+        f_LogoLetterScales[letterIndex][AXIS_X] = LOGO_LETTER_START_SCALE;
+        f_LogoLetterScales[letterIndex][AXIS_Y] = LOGO_LETTER_START_SCALE;
         f_LogoLetterSquashFrames[letterIndex] = 0;
     }
 
