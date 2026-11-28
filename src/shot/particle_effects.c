@@ -1254,9 +1254,8 @@ void SpawnShotDebris(CoursePoint point, Radians pitch, Radians yaw, s32 launchSp
 #define TEAR_LAST_FRAME 40
 #define SPARKLE_LAST_FRAME 20
 #define CYCLING_FRAME_COUNT 3
-// Drops and divots past the ground height are held this many course units past
-// it
-#define GROUNDED_EFFECT_DEPTH 15.36f
+// 1 mm: drops and divots past the ground height are held this far past it
+#define GROUNDED_EFFECT_DEPTH (0.01f * UNITS_PER_DECIMETER)
 
 #define IsPastSpawnGround(effect) \
     ((f32)f_SpawnGroundHeight < (effect)->position[AXIS_Y] * WORLD_TO_COURSE_SCALE)
