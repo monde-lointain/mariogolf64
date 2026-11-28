@@ -248,7 +248,7 @@ static Mtx f_MeterTranslationMatrix;
 static Gfx f_MeterDisplayLists[2][512];
 static char f_ReadoutText[READOUT_TEXT_CAPACITY];
 
-// Draws text made of digits and spaces into *gfxP at the pixel x, y
+// Draws text made of digits and spaces into *displayListHead at the pixel x, y
 static void DrawDigits(Gfx **displayListHead, u16 x, u16 y, char *text) {
     Gfx *gfx = *displayListHead;
     char character;

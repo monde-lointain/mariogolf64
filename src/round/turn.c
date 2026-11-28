@@ -162,7 +162,7 @@ enum LiePriority {
 // Under GAME_FLAG_FEWEST_STROKES_FIRST, a priority that falls with each stroke
 #define STROKE_PRIORITY_BASE 200
 // The stick turns the aim by half its tilt, times a quarter (a sixth for
-// g_AltHeading) of it
+// g_LookBackHeading) of it
 #define AIM_STICK_SPEED_DIVISOR 4
 #define LOOK_BACK_STICK_SPEED_DIVISOR 6
 // The D-pad's turn speeds up over this many frames
@@ -242,7 +242,7 @@ enum LiePriority {
 #define GAME_FLAG_HIDE_SHOT_PREVIEW 0x4B
 // Lets the D-pad change how far the shot preview reaches
 #define GAME_FLAG_TUNE_SHOT_PREVIEW 0x71
-// PickStartingClub settles for clubs with at least this lie rating
+// ChooseStartingClub settles for clubs with at least this lie rating
 #define STARTING_CLUB_LIE_RATING_MIN 2
 // Aims every shot straight down the driving range
 #define GAME_FLAG_AIM_DOWN_RANGE 0x24
@@ -479,7 +479,7 @@ static s32 f_PuttSlowdownLead = 0;
 // The frames by which the slowed swing puts off the impact
 static s32 f_ImpactDelay = 0;
 static s32 f_UnusedWordAfterImpactDelay UNUSED = 0;
-// The angles of FrameBallAndShot's camera
+// The angles of the GAME_FLAG_FRAME_BALL_AND_SHOT camera
 static Radians f_DebugFramingYaw = 0.0f;
 static Radians f_DebugFramingPitch = 0.0f;
 static s32 f_UnusedWordAfterFramingAngles UNUSED = 0;
@@ -1157,8 +1157,8 @@ void MoveAimCameraDistance(void) {
     }
 }
 
-// Turns the aim with the stick, or g_AltHeading instead when asked, and the
-// shot's heading with the D-pad, faster the longer it is held. While the
+// Turns the aim with the stick, or g_LookBackHeading instead when asked, and
+// the shot's heading with the D-pad, faster the longer it is held. While the
 // heading holds still, the scene is drawn from a saved frame, through two
 // framebuffers.
 void TurnAim(Boolean turnsLookBackHeading) {
@@ -1247,8 +1247,8 @@ void TurnAim(Boolean turnsLookBackHeading) {
     }
 }
 
-// Clamps the aim camera's height between minHeight and AIM_CAMERA_HEIGHT_MAX,
-// and its distance between minDistance and maxDistance. Each view clamps all
+// Clamps the aim camera's height between heightMin and AIM_CAMERA_HEIGHT_MAX,
+// and its distance between distanceMin and distanceMax. Each view clamps all
 // four.
 #define ClampAimCamera(heightMin, distanceMin, distanceMax) \
     { \

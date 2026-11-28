@@ -142,7 +142,7 @@
 
 // The slices that the slice animation copied fill the screen, a column of
 // them at a time, each drawn in strips that fit in texture memory. A new
-// slice appears every SLICE_FRAME_COUNT frames, with a sound.
+// slice appears every FRAMES_PER_SLICE frames, with a sound.
 #define SLICE_ANIMATION_FRAME_COUNT 64
 #define FRAMES_PER_SLICE 8
 #define SLICE_WIDTH ((FRAME_SLICE_RIGHT_WORD - FRAME_SLICE_LEFT_WORD) * 2)

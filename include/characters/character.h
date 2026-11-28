@@ -40,7 +40,7 @@ enum CharacterIndex {
     CHARACTER_JOE
 };
 
-// An enum CharacterId value; fields kept narrower say so in comments
+// An enum CharacterIndex value; fields kept narrower say so in comments
 typedef s32 CharacterIndex;
 typedef s8 CharacterIndex8;
 typedef u8 UCharacterIndex8;
@@ -48,7 +48,7 @@ typedef s16 CharacterIndex16;
 
 // The playable characters in the order that the menus' character grids,
 // g_CharacterNames and the character name messages use, which swaps three
-// of them around from CharacterId's order
+// of them around from CharacterIndex's order
 enum CharacterChoice {
     CHARACTER_CHOICE_PLUM,
     CHARACTER_CHOICE_CHARLIE,
@@ -74,8 +74,8 @@ enum CharacterChoice {
 
 // The first of each character's image assets, of which its face is first
 extern AssetId g_CharacterFirstFaceAssets[CHARACTER_COUNT];
-// Added to a character's g_CharacterImageAssets entry for the face that menus
-// show
+// Added to a character's g_CharacterFirstFaceAssets entry for the face that
+// menus show
 #define CHARACTER_FACE_IMAGE_OFFSET 9
 // The menus draw characters' faces, darkened or with the name beside them
 #define FACE_WIDTH 32
@@ -86,9 +86,9 @@ extern AssetId g_CharacterFirstFaceAssets[CHARACTER_COUNT];
 // other colors
 extern SignedAssetId g_CharacterFirstPaletteFiles[CHARACTER_COUNT];
 #define CHARACTER_PALETTE_COUNT 4
-// What the menus read by character id: each face, its g_CharacterImageAssets
-// entry plus CHARACTER_FACE_IMAGE_OFFSET, and its g_CharacterPaletteAssets
-// entry with the palette files after it
+// What the menus read by character id: each face, its
+// g_CharacterFirstFaceAssets entry plus CHARACTER_FACE_IMAGE_OFFSET, and its
+// g_CharacterFirstPaletteFiles entry with the palette files after it
 extern AssetId g_CharacterFaceAssets[CHARACTER_COUNT];
 extern SignedAssetId g_CharacterPaletteFiles[CHARACTER_COUNT][CHARACTER_PALETTE_COUNT];
 

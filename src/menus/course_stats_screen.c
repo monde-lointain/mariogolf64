@@ -83,7 +83,7 @@ typedef s16 CourseStat16;
 #define STATS_ONE_DIGIT_X 144
 #define STATS_UNIT_X 178
 #define STATS_UNIT_OFFSET_Y 4
-// Two of the glyphs of ASSET_LARGE_DIGITS in f_MenuGlyphs spell "OFF"
+// Two of the glyphs of ASSET_LARGE_DIGITS in f_LargeDigitsImage spell "OFF"
 #define DIGIT_GLYPH_OFF_COUNT 2
 
 // The largest number written in one decimal digit, and in two

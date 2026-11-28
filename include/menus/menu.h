@@ -288,7 +288,7 @@ extern s16 g_ModeIconAnimations[MODE_ICON_ANIMATION_COUNT][MODE_ICON_FRAME_COUNT
 #define NAME_PLATE_STRIP_HEIGHT 10
 #define NAME_PLATE_STRIP_COUNT 3
 
-// The course scene, which DrawMenuScenery draws from g_MenuCourseSceneryAsset
+// The course scene, which DrawMenuCourseScene draws from g_MenuCourseSceneImage
 // at double size as the backdrop. Each strip loads a row either side of the
 // rows it shows, so that the filtering blends across the seams.
 #define COURSE_SCENE_WIDTH 152

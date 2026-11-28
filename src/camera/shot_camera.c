@@ -59,7 +59,8 @@
 #define RANDOM_YAW_MASK 0x7FFF
 #define RANDOM_YAW_TO_RADIANS (M_PI / 16384)
 
-// Values of f_PendingResultSound, which plays when f_LandingWaitFrame reaches RESULT_SOUND_STAGE
+// Values of f_PendingResultSound, which plays when f_LandingWaitFrame reaches
+// RESULT_SOUND_WAIT_FRAME
 enum ResultSound {
     RESULT_SOUND_NONE,
     // Plays SOUND_GOOD_SHOT, after an excellent shot, a near approach or a chip-in

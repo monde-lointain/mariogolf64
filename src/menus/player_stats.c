@@ -414,7 +414,7 @@ static Vtx f_BestShotsCursorVertices[MENU_CURSOR_VERTEX_COUNT] = {
 static s32 f_UnusedWordsAfterBestShotsCursor[2] UNUSED = {0, 0};
 // The angle, in radians, of each corner's color cycle
 static f32 f_BestShotsCursorPhases[MENU_CURSOR_VERTEX_COUNT] = {0.0f, 2.0f, 4.0f, 6.0f};
-// The CharacterChoice of each CharacterId
+// The CharacterChoice of each CharacterIndex
 static s32 f_CharacterChoices[CHARACTER_COUNT] = {
     CHARACTER_CHOICE_PLUM,
     CHARACTER_CHOICE_CHARLIE,

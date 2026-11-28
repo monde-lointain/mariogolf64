@@ -1594,7 +1594,7 @@ Boolean IsCharacterFromSave(GameBoyCharacter *gameBoyCharacter, u8 *characterDat
     return TRUE;
 }
 
-// The menu's options, each the offset of its name from TRANSMIT_OPTION_MESSAGES
+// The menu's options, each the offset of its name from MESSAGE_FIRST_TRANSMIT_OPTION
 static s32 f_ModeOptions[TRANSFER_MODE_COUNT][MODE_OPTION_COUNT] = {
     {TRANSMIT_OPTION_STATUS, TRANSMIT_OPTION_CHARACTERS, TRANSMIT_OPTION_MAIN_MENU},
     {TRANSMIT_OPTION_STATUS, TRANSMIT_OPTION_EXPERIENCE, TRANSMIT_OPTION_NONE},

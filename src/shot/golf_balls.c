@@ -829,7 +829,7 @@ Boolean IsAnyBallInCup(void) {
 #define SMALL_BALL_TEXTURE_SIZE 8
 #define MARKER_TEXTURE_SIZE 16
 
-// How a ball sits in its surface, from SurfaceInfo.sinkDepth
+// How a ball sits in its surface, from SurfaceTraits.sinkDepth
 enum BallLie {
     BALL_BURIED = -1,
     BALL_HALF_SUNK,

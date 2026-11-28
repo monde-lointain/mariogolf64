@@ -368,7 +368,7 @@ typedef struct CharacterSlot {
 extern CharacterSlot g_CharacterSlots[CHARACTER_SLOT_COUNT];
 
 // Display lists drawn before the characters, rebuilt by SetCharacterAlpha and
-// SetCharacterHilite
+// SetCharacterHighlight
 extern Gfx g_CharacterRenderModeDisplayList[3];
 extern Gfx g_CharacterCombineDisplayList[2];
 extern Gfx g_CharacterHighlightDisplayList[3];

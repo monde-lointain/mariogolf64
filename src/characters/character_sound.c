@@ -385,7 +385,7 @@ static s16 f_CharacterSounds[CHARACTER_COUNT][CHARACTER_SOUND_VALUE_COUNT] = {
 };
 static s32 f_UnusedWordsAfterCharacterSounds[2] UNUSED = {0};
 
-// Plays a character's sound, where soundIndex is the sound's pair's first value
+// Plays a character's sound, where sound is the sound's pair's first value
 void PlayCharacterSound(
     CharacterIndex characterIndex,
     s32 voiceSlot,

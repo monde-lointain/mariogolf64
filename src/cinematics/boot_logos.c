@@ -60,7 +60,7 @@ typedef s32 BootLogo;
 #define CAMELOT_SKIP_FRAME_LIMIT 9
 // The Camelot logo leaves from this frame, once g_HasLoaderFinished is set
 #define CAMELOT_LEAVE_FRAME 26
-// The count given to StartScreenFadeOut; the stage ends once HasScreenFadeEnded
+// The count given to StartScreenFadeOut; the stage ends once IsScreenFadeDone
 // sees it below 2
 #define LEAVING_FADE_FRAMES 16
 

@@ -110,7 +110,7 @@ typedef s16 ClubhouseRoom16;
 // Where the options' lit values follow their lit labels in g_MenuLabelImages
 #define OPTION_VALUES_OFFSET 0x3228
 
-// Where the course select's images follow the sky in g_MenuCourseSceneryAsset
+// Where the course select's images follow the sky in g_MenuCourseSceneImage
 #define COURSE_SELECT_WATER_OFFSET 0x1E88
 #define COURSE_SELECT_LAYER_OFFSET 0x2E90
 
@@ -1174,7 +1174,7 @@ static s32 f_CameraOrbitUpdateCount = 0;
 // Each player's sound pan, by the player count
 static u8 f_PlayerSoundPans[PLAYER_COUNT_MAX][PLAYER_COUNT_MAX] =
     {{127, 0, 0, 0}, {15, 240, 0, 0}, {15, 127, 240, 0}, {15, 85, 170, 240}};
-// The CharacterChoice of each CharacterId
+// The CharacterChoice of each CharacterIndex
 static s32 f_CharacterChoices[CHARACTER_COUNT] = {
     CHARACTER_CHOICE_PLUM,
     CHARACTER_CHOICE_CHARLIE,
@@ -1202,7 +1202,7 @@ static ScreenCorner f_TitleLabelCorners[TITLE_LABEL_COUNT] =
 // The mode board's bob phase
 static f32 f_ModeBoardBobPhase = 0.0f;
 // Where the mode select puts each player's controller icon and label, by the
-// player count. save_menu.c has a copy, f_ControllerIconPositions.
+// player count. save_screens.c has a copy, f_SavedGameControllerIconPositions.
 static s32 f_ModeSelectControllerIconPositions[PLAYER_COUNT_MAX][PLAYER_COUNT_MAX]
                                               [PLANE_AXIS_COUNT] = {
                                                   {{42, 140}, {76, 120}, {206, 120}, {248, 140}},
@@ -1212,7 +1212,7 @@ static s32 f_ModeSelectControllerIconPositions[PLAYER_COUNT_MAX][PLAYER_COUNT_MA
 };
 static s32 f_UnusedModeIconValues[11] UNUSED = {110, 109, 117, 97, 106, 105, 105, 97, 84, 124, 99};
 // How far left of the label's place each row of the modes' label image is
-// drawn. save_menu.c has a copy, f_GameModeLabelOffsets.
+// drawn. save_screens.c has a copy, f_SavedGameModeLabelOffsets.
 static s32 f_ModeSelectModeLabelOffsets[MODE_ICON_COUNT] =
     {85, 85, 41, 60, 55, 60, 75, 66, 59, 0, 61};
 // The menu characters' angles, in degrees. The pitch is never changed; the yaw is the rival's spin

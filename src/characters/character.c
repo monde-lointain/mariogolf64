@@ -410,7 +410,7 @@ Gfx g_CharacterCombineDisplayList[2] = {
     ),
     gsSPEndDisplayList(),
 };
-// Starts like g_CharacterRenderModeDisplayList, until SetCharacterHilite
+// Starts like g_CharacterRenderModeDisplayList, until SetCharacterHighlight
 // fills it
 Gfx g_CharacterHighlightDisplayList[3] = {
     gsDPPipeSync(),

@@ -114,7 +114,7 @@ enum GameMode {
     GAME_MODE_UNRECORDED_STROKE = 6,
     // The walkthrough's Speed Golf: the HUD shows g_GameState.stopwatchFrameCount
     // in this mode, and its scorecard page shows each hole's time and the round's
-    // score. EndHoleFlyover skips its call for a strong wind in it.
+    // score. StopHoleFlyover skips its call for a strong wind in it.
     GAME_MODE_SPEED_GOLF = 7,
     // A mode played as a replay is: SetUpPlayers sets up only its first player,
     // from a record, ChooseHoleConditions takes its hole from g_PlayRecords[0],

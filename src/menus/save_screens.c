@@ -268,7 +268,7 @@ static ModeIcon f_SaveMenuModeIcons[SAVE_MENU_MODE_COUNT] = {
     MODE_ICON_MINI_GOLF,
 };
 static s32 f_UnusedWordsAfterModeIcons[4] UNUSED = {0, 0, 0, 0};
-// Read by no routine; the values of main_menu.c's f_MenuCharacterChoices
+// Read by no routine; the values of main_menu.c's f_CharacterChoices
 static s32 f_SavedGamesCharacterChoices[CHARACTER_COUNT] UNUSED = {
     CHARACTER_CHOICE_PLUM,
     CHARACTER_CHOICE_CHARLIE,
@@ -291,7 +291,7 @@ static s32 f_SavedGamesCharacterChoices[CHARACTER_COUNT] UNUSED = {
 };
 // The angle, in radians, of the sine wave that bobs the saved games' boards
 static f32 f_BoardBobPhase = 0.0f;
-// Read by no routine; the values of f_ControllerIconPositions
+// Read by no routine; the values of f_SavedGameControllerIconPositions
 static s32 f_UnusedSaveMenuIconPositions[PLAYER_COUNT_MAX][PLAYER_COUNT_MAX][2] UNUSED = {
     {{42, 140}, {76, 120}, {206, 120}, {248, 140}},
     {{42, 140}, {248, 140}, {206, 120}, {248, 140}},

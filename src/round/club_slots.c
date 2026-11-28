@@ -148,8 +148,8 @@ typedef s32 ClubSlotsState;
 #define FACE_SPACING 34
 #define OTHER_FACE_LEFT 264
 #define OTHER_FACE_TOP 76
-// The spinning player's face changes every FACE_FRAME_TIME frames to the next
-// of its frames
+// The spinning player's face changes every FACE_FRAME_DURATION frames to the
+// next of its frames
 #define FACE_FRAME_DURATION 3
 #define FACE_LAST_FRAME 4
 // ...then stays on the last one for this many changes before the next player

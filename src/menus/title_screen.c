@@ -45,7 +45,7 @@ typedef s32 TitleState;
 #define TITLE_FRAME_LIMIT 900
 // The count given to StartScreenFadeIn as the screen first appears
 #define TITLE_FADE_IN_FRAMES 8
-// The count given to StartScreenFadeOut; the stage ends once HasScreenFadeEnded
+// The count given to StartScreenFadeOut; the stage ends once IsScreenFadeDone
 // sees it below 2
 #define LEAVING_FADE_FRAMES 16
 

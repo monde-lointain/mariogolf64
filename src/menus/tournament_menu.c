@@ -326,7 +326,7 @@ static u8 f_EnteredCode[CLUB_TOURNAMENT_CODE_LENGTH] = {
     CLUB_CODE_NO_CHARACTER,
     CLUB_CODE_NO_CHARACTER,
 };
-// The codes, each padded with CLUB_CODE_NO_CHAR
+// The codes, each padded with CLUB_CODE_NO_CHARACTER
 static u8 f_ClubTournamentCodes[CLUB_TOURNAMENT_CODE_COUNT][CLUB_TOURNAMENT_CODE_LENGTH] = {
     {'0', '0', '0', '0', '0', '0', '0', '0'},
     {'K', 'O', 'D', 'E', 'R', 'A', CLUB_CODE_NO_CHARACTER, CLUB_CODE_NO_CHARACTER},
@@ -379,7 +379,7 @@ static u8 f_ClubTournamentCodes[CLUB_TOURNAMENT_CODE_COUNT][CLUB_TOURNAMENT_CODE
     {'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y'},
     {'Z', 'Z', 'Z', 'Z', 'Z', 'Z', 'Z', 'Z'},
 };
-// Read by no routine; f_MenuCharacterChoices' first 14 values
+// Read by no routine; main_menu.c's f_CharacterChoices' first 14 values
 static s32 f_TournamentCharacterChoices[14] UNUSED = {
     CHARACTER_CHOICE_PLUM,
     CHARACTER_CHOICE_CHARLIE,

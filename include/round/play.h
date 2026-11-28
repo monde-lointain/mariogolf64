@@ -135,7 +135,7 @@ extern Player g_SavedPlayers[PLAYER_COUNT_MAX];
 extern ShotLaunch g_LastShotLaunch;
 
 // FillGroundNoise's random intensities run from a base up through a range,
-// capped at MAX_GROUND_NOISE_INTENSITY. Most courses take the default; Shy
+// capped at COLOR_CHANNEL_MAX. Most courses take the default; Shy
 // Guy Desert and Yoshi's Island take a lighter base, and mini golf a lighter
 // and narrower spread.
 #define GROUND_NOISE_RANGE 0x60

@@ -130,7 +130,7 @@ typedef struct ShotOffset {
 
 #define APPROACH_BAND_COUNT 4
 
-// The rows of f_ClubKindChances
+// The rows of f_ClubCategoryChances
 enum ClubChanceSet {
     CLUB_CHANCE_SET_FOLLOWING_WIND,
     CLUB_CHANCE_SET_HEAD_WIND,
@@ -2806,7 +2806,7 @@ Boolean RollClubCategoryChance(ClubChanceSet chanceSet);
 // Chooses the offset to give the planned shot, from the lie, the golfer's
 // windPlay trait, whether the shot aims at the cup, how far below the ball
 // the target is, and the wind's speed and direction against the shot's yaw.
-// Most offsets also need RollClubKindChance to succeed.
+// Most offsets also need RollClubCategoryChance to succeed.
 ShotOffsetIndex ChooseShotOffset(void) {
     WindPlay windPlay;
     WideBinaryAngle aimYaw;
@@ -2931,8 +2931,8 @@ ShotOffsetIndex ChooseShotOffset(void) {
         FindClubSlot(f_Shot.playerIndex, (lastType)) >= f_Shot.clubSlot)
 
 // Returns TRUE on the golfer's first stroke of the hole. Otherwise it returns
-// TRUE with the percent chance that row chanceSetIndex of f_ClubKindChances
-// gives for the kind of the shot's club.
+// TRUE with the percent chance that row chanceSet of f_ClubCategoryChances
+// gives for the category of the shot's club.
 Boolean RollClubCategoryChance(ClubChanceSet chanceSet) {
     if (g_Players[f_Shot.playerIndex].strokeCount == 0) {
         return TRUE;

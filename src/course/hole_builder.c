@@ -691,7 +691,7 @@ void SetPaintSeed(u32 seed) {
     f_PaintSeed = seed;
 }
 
-// Fills offsets with up to maxCount column and row offsets less than span
+// Fills offsets with up to countMax column and row offsets less than span
 // from the origin, nearest first, and returns how many it wrote. Distances
 // are in units of 1/OFFSET_DISTANCE_SCALE.
 s32 ListOffsetsByDistance(s32 span, GridOffset *offsets, s32 countMax) {
@@ -1171,7 +1171,7 @@ s32 PaintDefaultCourse(
     return (color << PAINTED_COLOR_SHIFT) | paintedCode;
 }
 
-// A paint logic like PaintMainCourse with pale rough, out-of-bounds ground
+// A paint logic like PaintDefaultCourse with pale rough, out-of-bounds ground
 // painted 0xBEEF, and TERRAIN_CODE_NO_DROP_GROUND painted as
 // cart way away from more of it. Neither the paint-logic table nor any code
 // refers to it. The cart way's color where the other terrain isn't one cell
@@ -1300,7 +1300,7 @@ s32 PaintPaleRoughCourse(
     return (color << PAINTED_COLOR_SHIFT) | paintedCode;
 }
 
-// The paint logic of Shy Guy Desert: like PaintMainCourse with other
+// The paint logic of Shy Guy Desert: like PaintDefaultCourse with other
 // colors, except that deep rough is painted as waste area and rough away
 // from fairway is mottled with other random colors
 s32 PaintShyGuyDesert(
@@ -1414,7 +1414,7 @@ s32 PaintShyGuyDesert(
     return (color << PAINTED_COLOR_SHIFT) | paintedCode;
 }
 
-// The paint logic of Boo Valley: PaintMainCourse with other bunker and
+// The paint logic of Boo Valley: PaintDefaultCourse with other bunker and
 // out-of-bounds colors
 s32 PaintBooValley(TerrainCode code, TerrainCode nearestCode, s32 nearestDistance, s32 x, s32 z) {
     u32 color;
@@ -1521,7 +1521,7 @@ s32 PaintBooValley(TerrainCode code, TerrainCode nearestCode, s32 nearestDistanc
     return (color << PAINTED_COLOR_SHIFT) | paintedCode;
 }
 
-// The paint logic of Yoshi's Island: PaintMainCourse with other colors
+// The paint logic of Yoshi's Island: PaintDefaultCourse with other colors
 s32 PaintYoshisIsland(
     TerrainCode code,
     TerrainCode nearestCode,
@@ -1633,7 +1633,7 @@ s32 PaintYoshisIsland(
     return (color << PAINTED_COLOR_SHIFT) | paintedCode;
 }
 
-// PaintMainCourse with PaintFirstMiniGolfCourse's mottling of
+// PaintDefaultCourse with PaintFirstMiniGolfCourse's mottling of
 // TERRAIN_CODE_NO_DROP_GROUND. Neither the paint-logic table nor any code
 // refers to it.
 s32 PaintUnlistedCourse(

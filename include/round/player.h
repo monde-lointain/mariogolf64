@@ -209,7 +209,7 @@ typedef struct Player {
     s32 points; // Earned in the round, towards opening courses
     // Only ever cleared, as the ball is placed at rest
     s16 unusedRestValue;
-    s8 notableShotCounts[NOTABLE_SHOT_COUNT]; // By ShotKind
+    s8 notableShotCounts[NOTABLE_SHOT_COUNT]; // By NotableShot
     u8 unusedAfterShotCounts[0xB8 - 0xB6];
 } Player;
 

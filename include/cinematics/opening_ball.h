@@ -11,7 +11,7 @@
 #include "shot/ball_simulation.h"
 #include "system/c_language.h"
 
-// The opening's own models, as indices into g_OtherCharacterModels. Each is placed on the tee as
+// The opening's own models, as indices into g_OpeningCharacterModels. Each is placed on the tee as
 // the name logo of its character is shown.
 enum OpeningModel {
     OPENING_MODEL_MARIO = 3,

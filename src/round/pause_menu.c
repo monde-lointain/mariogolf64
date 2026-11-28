@@ -114,7 +114,7 @@ enum PauseValueText {
 #define PAUSE_LAYOUT_OPTIONS_MAX 9
 #define MESSAGE_FIRST_PAUSE_OPTION 0x77
 
-// The pause menu's messages, counted from PAUSE_OPTION_MESSAGE_BASE
+// The pause menu's messages, counted from MESSAGE_FIRST_PAUSE_OPTION
 enum PauseMessage {
     PAUSE_MESSAGE_COURSE_VIEW,
     PAUSE_MESSAGE_SCORE_CARD,

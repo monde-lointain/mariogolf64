@@ -53,7 +53,7 @@
 #define SCORECARD_CLOSE_TIME 10
 #define SCORECARD_SLIDE_SPEED 32
 #define SCORECARD_CLOSE_ACCELERATION 8
-// The faces step through their images once every FACE_FRAME_TIME frames
+// The faces step through their images once every FACE_FRAME_DURATION frames
 #define FACE_FRAME_COUNT 5
 #define FACE_FRAME_DURATION 3
 

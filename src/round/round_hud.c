@@ -3819,7 +3819,7 @@ void DrawShotOffsetMarker(void) {
     );
 }
 
-// A new image of the icon every ANIMATED_ICON_FRAME_LENGTH frames
+// A new image of the icon every ANIMATED_ICON_FRAME_DURATION frames
 #define ANIMATED_ICON_FRAME_DURATION 4
 // The 24x24 icon that DrawSpinningBadge animates, such as the birdie badge; each frame shows for
 // two calls

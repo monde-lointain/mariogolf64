@@ -105,7 +105,7 @@ enum CurveLabel {
 };
 
 typedef s32 CurveLabel;
-// g_ComLeftyIcons, asset 0x0709, holds the "R: COM" icon above "L: LEFTY"
+// g_ComputerLeftyIcons holds the "R: COM" icon above "L: LEFTY"
 #define BUTTON_ICON_WIDTH 32
 #define BUTTON_ICON_HEIGHT 24
 #define BUTTON_ICON_TOP 20
@@ -175,7 +175,7 @@ static s32 f_SavedGameBoySlots[GAME_BOY_CHARACTER_COUNT] =
 // The AssetId that LoadCharacterSelectBuffer reads for each buffer kind
 static s32 f_SelectBufferAssets[CHARACTER_SELECT_IMAGE_KIND_COUNT] =
     {0x08E8, 0x05E3, 0x08EF, 0x050F, 0x0521, 0x06EF, 0x05FF, 0x0600, 0x08EE};
-// The CharacterId of each CharacterChoice
+// The CharacterIndex of each CharacterChoice
 static CharacterIndex f_ChoiceCharacters[CHARACTER_COUNT] = {
     CHARACTER_PLUM,
     CHARACTER_CHARLIE,
@@ -573,7 +573,7 @@ StickDiagonal GetStickDiagonal(void) {
 // chooses the character with the palette of a held C button, and B goes back a
 // player or leaves the screen. Holding R as A is pressed leaves the player
 // without a controller. Holding a C button previews its palette in
-// f_PreviewedPalette, and holding R, or Z or L, sets f_IsComButtonHeld or
+// f_PreviewedPalette, and holding R, or Z or L, sets f_IsComputerButtonHeld or
 // f_IsLeftyButtonHeld. Once a club tournament's choice is made, the closing
 // wipe ends the menus and g_GameState.roundSeed, which RankTournament takes,
 // gets the tournament code.

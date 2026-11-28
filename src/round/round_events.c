@@ -1486,7 +1486,7 @@ void DrawMovie(Gfx **displayListHead) {
 #define WINNER_LAST_FRAME 32
 #define WINNER_SOUND_VOLUME 63
 #define WINNER_SOUND_REVERB 30
-// The face's later frames, which g_CharacterImageAssets lists after its first
+// The face's later frames, which g_CharacterFirstFaceAssets lists after its first
 #define WINNER_BLINK_FRAME 8
 #define WINNER_FACE_FRAME_STEP 2
 
@@ -3077,8 +3077,8 @@ void LoadContactImages(Player *player) {
     }
 }
 
-// g_ContactEffect counts the frames since contact, faster while fading, up to
-// here
+// g_ContactEffectAge counts the frames since contact, faster while fading,
+// up to here
 #define CONTACT_AGE_MAX 255
 #define CONTACT_FADE_STEP 4
 #define CONTACT_ALPHA_MIN 4

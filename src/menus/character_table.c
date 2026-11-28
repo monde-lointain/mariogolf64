@@ -132,7 +132,7 @@ static s32 f_TableArrowFrame = 0;
 static s32 f_TableArrowTimer = 0;
 // Reset with the arrows' blink, but read by no routine
 static s32 f_UnreadTableArrowState = 0;
-// The character in each place of the table: the CharacterId of each
+// The character in each place of the table: the CharacterIndex of each
 // CharacterChoice, as character_select.c keeps its own copy
 static CharacterIndex f_ChoiceCharacters[CHARACTER_COUNT] = {
     CHARACTER_PLUM,

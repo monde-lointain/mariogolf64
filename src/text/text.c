@@ -59,7 +59,7 @@ typedef struct MessageTable {
 // Reads the big-endian halfword at offset in a file header
 #define ReadHeaderHalfword(header, offset) (((header)[offset] << 8) | (header)[(offset) + 1])
 
-// The icons of TEXT_ASSET_ICONS, in their order in the image
+// The icons of ASSET_TEXT_ICONS, in their order in the image
 enum TextIcon {
     TEXT_ICON_A_BUTTON,
     TEXT_ICON_B_BUTTON,
@@ -2268,7 +2268,7 @@ void SetTextColor(Gfx **displayListHead, u8 red, u8 green, u8 blue) {
     *displayListHead = gfx;
 }
 
-// Draws text in the shadowed font, which BeginShadowedText loads. A full
+// Draws text in the shadowed font, which SetUpShadowedTextDrawing loads. A full
 // stop is drawn narrower, over the end of the glyph before it.
 void DrawShadowedText(Gfx **displayListHead, s16 x, s16 y, READ_ONLY char *text) {
     Gfx *gfx = *displayListHead;

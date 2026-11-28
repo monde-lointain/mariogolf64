@@ -2074,7 +2074,7 @@ void DrawEffectShadow(Gfx **displayListHead, Effect *effect) {
 #define DROP_IMAGE_SIZE 16
 #define DROP_GRAY 239
 
-// Draws the drop that LaunchDrop placed, turned to face the camera
+// Draws the drop that SpawnDrop placed, turned to face the camera
 void DrawDrop(Gfx **displayListHead, CameraMatrices *matrices, Effect *unusedEffect UNUSED) {
     Gfx *gfx = *displayListHead;
 

@@ -97,7 +97,7 @@ typedef s32 SwingTrailState;
 #define SPARK_MODEL_SCALE 0.1f
 // Texture rectangles beyond these screen coordinates would overflow
 #define SPARK_SCREEN_COORDINATE_MAX 511
-// Whether a screen coordinate lies within SPARK_MAX_SCREEN_COORD of 0
+// Whether a screen coordinate lies within SPARK_SCREEN_COORDINATE_MAX of 0
 #define IsSparkCoordinateInRange(coordinate) \
     ((coordinate) >= -SPARK_SCREEN_COORDINATE_MAX && (coordinate) <= SPARK_SCREEN_COORDINATE_MAX)
 

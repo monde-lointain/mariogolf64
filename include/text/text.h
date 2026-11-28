@@ -55,7 +55,7 @@ enum MessageCode {
     MESSAGE_CODE_GLYPH = 0x100,
     // The first that controls the text instead of drawing a glyph
     MESSAGE_CODE_CONTROL = 0x8000,
-    // The codes up to MESSAGE_CODE_R_BUTTON draw an icon of TEXT_ASSET_ICONS
+    // The codes up to MESSAGE_CODE_R_BUTTON draw an icon of ASSET_TEXT_ICONS
     MESSAGE_CODE_A_BUTTON = MESSAGE_CODE_CONTROL,
     MESSAGE_CODE_B_BUTTON,
     // The five codes from here all draw the Z button. Only the last appears in

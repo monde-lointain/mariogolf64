@@ -33,7 +33,7 @@
 #include "system/c_language.h"
 #include "system/compiler.h"
 
-// LoadCharacter kinds from the kind count on load one of g_OtherCharacterModels
+// LoadCharacter kinds from the kind count on load one of g_OpeningCharacterModels
 #define OPENING_CHARACTER_MODEL_KIND CHARACTER_MODEL_KIND_COUNT
 
 // The clubs that the opening's golfers swing
@@ -42,8 +42,9 @@
 // The opening's copy of g_ClubTestMode
 static ClubTest f_OpeningClubTestMode = CLUB_TEST_NONE;
 
-// The opening's own copy of f_SurfaceInfo, which names the surfaces in
-// half-width katakana and differs from it in eight entries' values
+// The opening's own copy of ball_simulation.c's f_SurfaceTraits, which names
+// the surfaces in half-width katakana and differs from it in eight entries'
+// values
 static SurfaceTraits f_OpeningSurfaceTraits[SURFACE_COUNT] = {
     // SURFACE_OUT_OF_BOUNDS
     {SURFACE_KIND_OUT_OF_BOUNDS, "O.B.", 100, 100, 0, 0, 0, 0x500, SINK_DEPTH_HALF, 7},
@@ -250,7 +251,7 @@ Boolean ToggleOpeningCharacter(u32 slotIndex, OpeningModel model) {
     return TRUE;
 }
 
-// The opening's copy of GetSurfaceInfo, which reads its own surface table
+// The opening's copy of GetSurfaceTraits, which reads its own surface table
 static SurfaceTraits *GetOpeningSurfaceTraits(Surface surface) {
     if (surface < 0 || surface >= SURFACE_COUNT) {
         surface = SURFACE_OUT_OF_BOUNDS;

@@ -133,7 +133,8 @@ FILE_STATIC SaveData f_SaveData RCP_ALIGNED;
 
 // f_SlotCells lists slots in id order up to this count
 #define MARKABLE_CHARACTER_COUNT 10
-// The entries of f_RecordCharacters whose records BuildCharacterGrid checks
+// The characters, from the first, whose matchup records BuildCharacterGrid
+// checks
 #define RECORD_CHARACTER_COUNT 13
 
 // The retail game keeps no save data on the development host
@@ -1016,7 +1017,7 @@ static s16 f_EveryCharacterGrid[CHARACTER_GRID_ROW_COUNT][CHARACTER_GRID_COLUMN_
         EMPTY_GRID_SLOT,
     },
 };
-// The CharacterId in each slot of f_EveryCharacterGrid
+// The CharacterIndex in each slot of f_EveryCharacterGrid
 static s16 f_RecordGrid[CHARACTER_GRID_ROW_COUNT][CHARACTER_GRID_COLUMN_COUNT] = {
     {
         CHARACTER_PLUM,
@@ -1046,7 +1047,7 @@ static s16 f_RecordGrid[CHARACTER_GRID_ROW_COUNT][CHARACTER_GRID_COLUMN_COUNT] =
         EMPTY_GRID_SLOT,
     },
 };
-// The CharacterChoice of each CharacterId
+// The CharacterChoice of each CharacterIndex
 static s16 f_CharacterChoices[CHARACTER_COUNT] = {
     CHARACTER_CHOICE_PLUM,
     CHARACTER_CHOICE_CHARLIE,

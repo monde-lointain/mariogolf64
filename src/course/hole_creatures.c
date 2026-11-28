@@ -40,7 +40,7 @@ enum HoleCreatureKind {
 };
 
 typedef u8 HoleCreatureKind;
-// A Cheep Cheep's images as it turns; CHEEP_CHEEP_ASSET is the middle one
+// A Cheep Cheep's images as it turns; ASSET_CHEEP_CHEEP is the middle one
 #define ASSET_CHEEP_CHEEP 0x6E0
 #define ASSET_CHEEP_CHEEP_FIRST_VIEW 0x6DE
 #define CHEEP_CHEEP_VIEW_COUNT 5

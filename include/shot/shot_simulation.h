@@ -38,7 +38,7 @@ typedef struct SimulatedShot {
     ShotLaunch shot;
     s32 flagHitStep; // The step that hits the flag, or NO_STEP
     Surface8 endSurface;
-    Boolean8 isWaterCut; // See SHOT_KIND_WATER_CUT
+    Boolean8 isWaterCut; // See NOTABLE_SHOT_WATER_CUT
     s8 impactRumbles; // As its ImpactEffect's rumbles
 } SimulatedShot;
 

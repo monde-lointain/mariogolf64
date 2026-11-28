@@ -131,7 +131,7 @@ extern ScorecardState g_ScorecardState;
 // Match games are between two players
 #define MATCH_PLAYER_COUNT 2
 
-// The match result's characters: f_ResultCharactersLoadStep counts up to
+// The match result's characters: g_ResultCharactersLoadStep counts up to
 // LOADING, then waits for LoadResultCharacters
 enum ResultCharactersState {
     RESULT_CHARACTERS_IDLE = -1, // No characters are loading

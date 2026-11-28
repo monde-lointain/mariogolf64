@@ -329,8 +329,8 @@ static u8 f_TextSlotColors[][RGB_CHANNEL_COUNT] = {
     {0x7F, 0xFF, 0x4B},
     {0xFF, 0x7F, 0x9F},
 };
-// Counts up through the pressing hand's frames, HAND_FRAME_DRAWS draws to a
-// frame
+// Counts up through the pressing hand's frames, each of its images showing for
+// PRESSING_HAND_FRAMES_PER_IMAGE of them
 static s32 f_PressingHandFrame = 0;
 static Radians f_TitleBobAngle = 0.0f;
 
