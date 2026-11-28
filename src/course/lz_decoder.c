@@ -335,7 +335,7 @@ DECODE:
                 return BytesBetween(stream->outputStart, output);
             }
 
-            length = reference & 0x1F;
+            length = reference & LZ_REFERENCE_LENGTH_MASK;
             reference = (u16)reference >> LZ_REFERENCE_DISTANCE_SHIFT;
             length++;
             while (TRUE) {
