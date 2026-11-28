@@ -282,6 +282,12 @@ static u32 f_SongRomBounds[(LAST_SONG_ID + 1) * 2] = {
     SongRomBounds(staff_roll),
     SongRomBounds(closing),
 };
+
+// A song's bounds in f_SongRomBounds. The table is flat, as an array of
+// structures or pairs changes PlaySong's code.
+#define SongRomStart(songId) f_SongRomBounds[(songId) * 2]
+#define SongRomEnd(songId) f_SongRomBounds[((songId) * 2) + 1]
+
 static s32 f_UnusedWordsAfterSongRomBounds[10] UNUSED = {5, 0, 5, 5, 0, 5, 5, 5, 0, 0};
 static u32 f_LastAudioFrame;
 
@@ -753,10 +759,7 @@ void PlaySong(SongId songId, SongFlags songFlags) {
                     songId = LAST_SONG_ID;
                 }
 
-                LoadSong(
-                    f_SongRomBounds[songId * 2],
-                    f_SongRomBounds[(songId * 2) + 1] - f_SongRomBounds[songId * 2]
-                );
+                LoadSong(SongRomStart(songId), SongRomEnd(songId) - SongRomStart(songId));
                 MusSetMasterVolume(MUSFLAG_SONGS, SONG_MASTER_VOLUME);
                 f_SongHandle = StartLoadedSong();
                 f_SongHandleCopy = f_SongHandle;
