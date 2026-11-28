@@ -60,6 +60,8 @@
 // Frames from the opening wipe that hides the picture to the hiding circle's
 // first step
 #define HALF_TURN_LEAVE_DELAY_FRAMES 1
+// ShowHalfTurn sets f_HalfTurnTimer before it is read
+#define INITIAL_HALF_TURN_TIMER 9
 #define HALF_TURN_DEBUG_COLUMN 20
 #define HALF_TURN_DEBUG_ROW 5
 // The picture is loaded six rows at a time; the last strip has two
@@ -204,7 +206,7 @@ Gfx g_DecalTextureSetup[] = {
 };
 static Boolean f_IsHalfTurnShown = FALSE;
 static HalfTurnState f_HalfTurnState = HALF_TURN_STATE_SHOWING;
-static s32 f_HalfTurnTimer = 9;
+static s32 f_HalfTurnTimer = INITIAL_HALF_TURN_TIMER;
 static f32 f_WipeProgress = 0.0f;
 static WipeState f_WipeKind = WIPE_NONE;
 // LoadWipeShape's shape for each course index
