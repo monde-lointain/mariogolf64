@@ -453,8 +453,11 @@ MenuWindowCheck IsMenuWindowOpen(void) {
     if (f_MenuWindowState == MENU_WINDOW_OPENING) {
         check = MENU_WINDOW_CHECK_MOVING;
     }
+    else if (f_MenuWindowState == MENU_WINDOW_OPEN) {
+        check = MENU_WINDOW_CHECK_YES;
+    }
     else {
-        check = f_MenuWindowState == MENU_WINDOW_OPEN;
+        check = MENU_WINDOW_CHECK_NO;
     }
 
     return check;
@@ -466,8 +469,11 @@ MenuWindowCheck IsMenuWindowClosed(void) {
     if (f_MenuWindowState == MENU_WINDOW_CLOSING) {
         check = MENU_WINDOW_CHECK_MOVING;
     }
+    else if (f_MenuWindowState == MENU_WINDOW_CLOSED) {
+        check = MENU_WINDOW_CHECK_YES;
+    }
     else {
-        check = f_MenuWindowState == MENU_WINDOW_CLOSED;
+        check = MENU_WINDOW_CHECK_NO;
     }
 
     return check;
