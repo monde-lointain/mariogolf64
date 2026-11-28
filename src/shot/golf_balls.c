@@ -809,8 +809,12 @@ Boolean IsAnyBallInCup(void) {
     return isInCup;
 }
 
-// The rolling ball turns through this many frames, each shown for four draws
-#define BALL_ROLL_FRAME_COUNT 16
+// The rolling ball's texture holds BALL_ROLL_IMAGE_COUNT images of the ball,
+// which it loops through, showing each for BALL_ROLL_DRAWS_PER_IMAGE draws.
+// f_BallRollFrame counts the draws of a loop.
+#define BALL_ROLL_IMAGE_COUNT 4
+#define BALL_ROLL_DRAWS_PER_IMAGE 4
+#define BALL_ROLL_FRAME_COUNT (BALL_ROLL_IMAGE_COUNT * BALL_ROLL_DRAWS_PER_IMAGE)
 #define BALL_ROLL_FRAME_SIZE 0x400
 // The tiles that the ball images are loaded into
 #define BALL_TILE_ROLLING G_TX_RENDERTILE
@@ -989,7 +993,10 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
     gDPSetDepthSource(gfx++, G_ZS_PRIM);
     gDPLoadTextureBlock(
         gfx++,
-        TextureAddress(ImageBodyAt(f_RollingBallImage, f_BallRollFrame / 4 * BALL_ROLL_FRAME_SIZE)),
+        TextureAddress(ImageBodyAt(
+            f_RollingBallImage,
+            f_BallRollFrame / BALL_ROLL_DRAWS_PER_IMAGE * BALL_ROLL_FRAME_SIZE
+        )),
         G_IM_FMT_I,
         G_IM_SIZ_8b,
         BALL_TEXTURE_SIZE,
