@@ -78,12 +78,14 @@ typedef s32 ClubSlotsState;
 // A reel clicks each time f_TickTime reaches this
 #define REEL_TICK_TIME 8
 
-// A reel is a strip of quads around its axis, with an edge every
-// REEL_EDGE_SPACING degrees. Each quad shows one symbol's image.
-#define REEL_EDGE_COUNT 7
-#define REEL_QUAD_COUNT (REEL_EDGE_COUNT - 1)
-#define REEL_VERTEX_COUNT (REEL_EDGE_COUNT * 2)
-#define REEL_EDGE_SPACING 36
+// A reel is a ribbon of quads around its axis, with a row of two vertices every
+// REEL_ROW_SPACING degrees. Each quad shows one symbol's image.
+#define REEL_ROW_COUNT 7
+#define REEL_QUAD_COUNT (REEL_ROW_COUNT - 1)
+#define REEL_VERTEX_COUNT (REEL_ROW_COUNT * RIBBON_EDGE_COUNT)
+#define REEL_ROW_SPACING 36
+// A row's vertex on one edge of the ribbon
+#define ReelVertex(row, edge) (f_Slots->reelVertices[RibbonSlot(row, edge)])
 #define REEL_HALF_WIDTH 160
 #define REEL_RADIUS 512.0f
 #define REEL_VERTEX_BUFFER_SIZE 0x180
@@ -335,22 +337,22 @@ void LoadClubSlots(void) {
     f_Slots->reelSpeeds[2] = 0;
     f_Slots->pressCount = 0;
     f_Slots->playerIndex = 0;
-    for (index = 0; index != REEL_EDGE_COUNT; index++) {
-        f_Slots->reelVertices[index * 2].v.ob[AXIS_X] = -REEL_HALF_WIDTH;
-        f_Slots->reelVertices[(index * 2) + 1].v.ob[AXIS_X] = REEL_HALF_WIDTH;
-        angle = DegreesToRadians((f32)((index - 1) * REEL_EDGE_SPACING));
-        f_Slots->reelVertices[index * 2].v.ob[AXIS_Y] = cosf(angle) * REEL_RADIUS;
-        f_Slots->reelVertices[(index * 2) + 1].v.ob[AXIS_Y] = cosf(angle) * REEL_RADIUS;
-        f_Slots->reelVertices[index * 2].v.ob[AXIS_Z] = sinf(angle) * REEL_RADIUS;
-        f_Slots->reelVertices[(index * 2) + 1].v.ob[AXIS_Z] = sinf(angle) * REEL_RADIUS;
-        f_Slots->reelVertices[index * 2].v.cn[RED_CHANNEL] = COLOR_CHANNEL_MAX;
-        f_Slots->reelVertices[(index * 2) + 1].v.cn[RED_CHANNEL] = COLOR_CHANNEL_MAX;
-        f_Slots->reelVertices[index * 2].v.cn[GREEN_CHANNEL] = COLOR_CHANNEL_MAX;
-        f_Slots->reelVertices[(index * 2) + 1].v.cn[GREEN_CHANNEL] = COLOR_CHANNEL_MAX;
-        f_Slots->reelVertices[index * 2].v.cn[BLUE_CHANNEL] = COLOR_CHANNEL_MAX;
-        f_Slots->reelVertices[(index * 2) + 1].v.cn[BLUE_CHANNEL] = COLOR_CHANNEL_MAX;
-        f_Slots->reelVertices[index * 2].v.cn[ALPHA_CHANNEL] = OPAQUE_ALPHA;
-        f_Slots->reelVertices[(index * 2) + 1].v.cn[ALPHA_CHANNEL] = OPAQUE_ALPHA;
+    for (index = 0; index != REEL_ROW_COUNT; index++) {
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.ob[AXIS_X] = -REEL_HALF_WIDTH;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.ob[AXIS_X] = REEL_HALF_WIDTH;
+        angle = DegreesToRadians((f32)((index - 1) * REEL_ROW_SPACING));
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.ob[AXIS_Y] = cosf(angle) * REEL_RADIUS;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.ob[AXIS_Y] = cosf(angle) * REEL_RADIUS;
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.ob[AXIS_Z] = sinf(angle) * REEL_RADIUS;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.ob[AXIS_Z] = sinf(angle) * REEL_RADIUS;
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.cn[RED_CHANNEL] = COLOR_CHANNEL_MAX;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.cn[RED_CHANNEL] = COLOR_CHANNEL_MAX;
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.cn[GREEN_CHANNEL] = COLOR_CHANNEL_MAX;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.cn[GREEN_CHANNEL] = COLOR_CHANNEL_MAX;
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.cn[BLUE_CHANNEL] = COLOR_CHANNEL_MAX;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.cn[BLUE_CHANNEL] = COLOR_CHANNEL_MAX;
+        ReelVertex(index, RIBBON_LEFT_EDGE).v.cn[ALPHA_CHANNEL] = OPAQUE_ALPHA;
+        ReelVertex(index, RIBBON_RIGHT_EDGE).v.cn[ALPHA_CHANNEL] = OPAQUE_ALPHA;
     }
 
     for (index = 0; index != SHADE_VERTEX_COUNT; index++) {
@@ -765,29 +767,34 @@ void DrawClubSlots(Gfx **displayListHead) {
                 G_TX_NOLOD
             );
             gDPPipeSync(gfx++);
-            gSPModifyVertex(gfx++, quadIndex * 2, G_MWO_POINT_ST, 0);
+            gSPModifyVertex(gfx++, RibbonSlot(quadIndex, RIBBON_LEFT_EDGE), G_MWO_POINT_ST, 0);
             gSPModifyVertex(
                 gfx++,
-                (quadIndex * 2) + 1,
+                RibbonSlot(quadIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(SYMBOL_ST_END, 0)
             );
-            gSPModifyVertex(gfx++, (quadIndex * 2) + 2, G_MWO_POINT_ST, SYMBOL_ST_END);
             gSPModifyVertex(
                 gfx++,
-                (quadIndex * 2) + 3,
+                NextRibbonSlot(quadIndex, RIBBON_LEFT_EDGE),
+                G_MWO_POINT_ST,
+                SYMBOL_ST_END
+            );
+            gSPModifyVertex(
+                gfx++,
+                NextRibbonSlot(quadIndex, RIBBON_RIGHT_EDGE),
                 G_MWO_POINT_ST,
                 TextureCoordinateWord(SYMBOL_ST_END, SYMBOL_ST_END)
             );
             gSP2Triangles(
                 gfx++,
-                (quadIndex * 2) + 1,
-                quadIndex * 2,
-                (quadIndex * 2) + 2,
+                RibbonSlot(quadIndex, RIBBON_RIGHT_EDGE),
+                RibbonSlot(quadIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(quadIndex, RIBBON_LEFT_EDGE),
                 0,
-                (quadIndex * 2) + 1,
-                (quadIndex * 2) + 2,
-                (quadIndex * 2) + 3,
+                RibbonSlot(quadIndex, RIBBON_RIGHT_EDGE),
+                NextRibbonSlot(quadIndex, RIBBON_LEFT_EDGE),
+                NextRibbonSlot(quadIndex, RIBBON_RIGHT_EDGE),
                 0
             );
             gDPPipeSync(gfx++);
