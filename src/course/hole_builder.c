@@ -3465,6 +3465,7 @@ void CastBillboardShadows(void) {
             continue;
 
         for (listIndex = 0;; listIndex++) {
+            // A negative listIndex marks the texture as shadowless
             if (f_ShadowlessTextures[listIndex] == g_Billboards[index].textureIndex) {
                 listIndex = -1;
                 break;
