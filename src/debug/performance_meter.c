@@ -50,6 +50,7 @@
 
 #define DIGIT_WIDTH 5
 #define DIGIT_HEIGHT 8
+#define DIGIT_TEXTURE_WIDTH 64
 #define DIGIT_SPACING 6
 
 // A bar's quad, from its top and bottom edges, depth and the RGB of its left
@@ -204,7 +205,8 @@ static u32 f_MeterDisplayListIndex = 0;
 static Gfx f_UnusedMeterDisplayList[] UNUSED = {
     gsSPEndDisplayList(),
 };
-// The digits, each DIGIT_WIDTH wide, in a 64x8 IA4 texture
+// The digits, each DIGIT_WIDTH wide, in a DIGIT_TEXTURE_WIDTH by DIGIT_HEIGHT
+// IA4 texture
 static u16 f_DigitTexture[] RCP_ALIGNED = {
 #include "assets/debug/performance_meter/digit_texture.ia4.inc.c"
 };
@@ -271,8 +273,8 @@ static void DrawDigits(Gfx **displayListHead, u16 x, u16 y, char *text) {
         gfx++,
         TextureAddress(f_DigitTexture),
         G_IM_FMT_IA,
-        64,
-        8,
+        DIGIT_TEXTURE_WIDTH,
+        DIGIT_HEIGHT,
         0,
         G_TX_WRAP,
         G_TX_WRAP,
