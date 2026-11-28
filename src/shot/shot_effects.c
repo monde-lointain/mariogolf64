@@ -98,6 +98,10 @@ enum SwingTrailEdge {
 // The inner edge's alpha at the trail's head while the trail is at its full
 // alpha. It falls off towards the tail, and the outer edge's alpha is 0.
 #define SWING_TRAIL_HEAD_ALPHA 191.0f
+// How far the trail's alpha falls each frame while it is shown, and while it
+// fades
+#define SWING_TRAIL_SHOWN_ALPHA_STEP 4
+#define SWING_TRAIL_FADING_ALPHA_STEP 16
 #define SWING_TRAIL_IMAGE_WIDTH 64
 #define SWING_TRAIL_IMAGE_HEIGHT 32
 // The S coordinate across the whole trail, in 10.5 fixed point
@@ -771,8 +775,9 @@ void DrawSwingTrail(Gfx **displayListHead, CameraMatrices *matrices) {
         return;
     }
 
-    f_SwingTrailAlpha =
-        (f_SwingTrailState == SWING_TRAIL_FADING) ? f_SwingTrailAlpha - 16 : f_SwingTrailAlpha - 4;
+    f_SwingTrailAlpha = (f_SwingTrailState == SWING_TRAIL_FADING) ?
+        f_SwingTrailAlpha - SWING_TRAIL_FADING_ALPHA_STEP :
+        f_SwingTrailAlpha - SWING_TRAIL_SHOWN_ALPHA_STEP;
     if (f_SwingTrailAlpha < 0) {
         f_SwingTrailState = SWING_TRAIL_NONE;
         return;
