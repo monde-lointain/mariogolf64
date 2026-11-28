@@ -1642,6 +1642,8 @@ typedef u32 DrawMode;
 #define MAP_ORTHO_HALF_WIDTH 160.0f
 #define MAP_ORTHO_HALF_HEIGHT 120.0f
 #define MAP_ORTHO_FAR_CLIP 20000.0f
+// The scale that guOrtho gives the ortho maps' projections, for precision
+#define MAP_ORTHO_SCALE 8.0f
 // How far the isometric and top-down maps push the scene into their view
 #define MAP_ORTHO_PLACEMENT_DEPTH 1000.0f
 #define MAP_ISOMETRIC_OFFSET_X 5000.0f
@@ -1988,7 +1990,7 @@ s32 DrawGame(void) {
                     MAP_ORTHO_HALF_HEIGHT,
                     MAP_NEAR_CLIP,
                     MAP_ORTHO_FAR_CLIP,
-                    8.0f
+                    MAP_ORTHO_SCALE
                 );
                 guTranslate(&matrices->placement, 0.0f, 0.0f, -MAP_ORTHO_PLACEMENT_DEPTH);
                 terrainStyle = TERRAIN_STYLE_MAP;
@@ -2039,7 +2041,7 @@ s32 DrawGame(void) {
                     MAP_ORTHO_HALF_HEIGHT,
                     MAP_NEAR_CLIP,
                     MAP_ORTHO_FAR_CLIP,
-                    8.0f
+                    MAP_ORTHO_SCALE
                 );
                 guTranslate(&matrices->placement, 0.0f, 0.0f, -MAP_ORTHO_PLACEMENT_DEPTH);
                 ScaleMatrix(&matrices->viewing, g_MapCamera.view.zoom, g_MapCamera.view.zoom, 1.0f);
@@ -2086,7 +2088,7 @@ s32 DrawGame(void) {
                     MAP_ORTHO_HALF_HEIGHT,
                     MAP_MINIATURE_NEAR_CLIP,
                     MAP_MINIATURE_FAR_CLIP,
-                    8.0f
+                    MAP_ORTHO_SCALE
                 );
                 guTranslate(&matrices->placement, 0.0f, 0.0f, -MAP_MINIATURE_PLACEMENT_DEPTH);
                 ScaleMatrix(
