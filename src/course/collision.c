@@ -2848,6 +2848,7 @@ s32 PushBallOutOfWalls(BallSimulation *simulation, Boolean checksHeight) {
     f32 side;
     f32 cornerDistance;
 
+    // Tests a flag whose result goes unused
     IsGameFlagSet(GAME_FLAG_PRINT_HIT_PATHS);
     x = simulation->position[AXIS_X];
     z = simulation->position[AXIS_Z];

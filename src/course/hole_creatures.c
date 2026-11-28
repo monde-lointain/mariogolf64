@@ -315,6 +315,7 @@ void DrawHoleCreatures(Gfx **displayListHead) {
     f32 horizontalSpeedSquared;
     Boolean wasUnderwater;
 
+    // Tests a flag whose result goes unused
     IsGameFlagSet(GAME_FLAG_TIMING_DEBUG);
     gSPDisplayList(gfx++, g_DecalTextureSetup);
     gDPPipeSync(gfx++);
