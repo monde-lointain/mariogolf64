@@ -925,11 +925,8 @@ void DrawPrompt(Gfx **displayListHead) {
 
         LoadNibbleTextureBlock(
             &gfx,
-            AddressPast(
-                f_PromptCloudImage,
-                IMAGE_HEADER_SIZE +
-                    (halfIndex * (PROMPT_CLOUD_WIDTH * PROMPT_CLOUD_HALF_TEXELS / 2))
-            ),
+            ImageBody(f_PromptCloudImage) +
+                (halfIndex * (PROMPT_CLOUD_WIDTH * PROMPT_CLOUD_HALF_TEXELS / 2)),
             G_IM_FMT_I,
             PROMPT_CLOUD_WIDTH,
             PROMPT_CLOUD_HALF_TEXELS,
