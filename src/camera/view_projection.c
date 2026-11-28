@@ -362,6 +362,9 @@ void MultiplyMatrices(Mat4 a, Mat4 b, Mat4 product) {
     }
 }
 
+// One in the 16.16 fixed point of a Mtx's elements
+#define FIXED_POINT_ONE 65536.0f
+
 // Mtx keeps the integer halves of all sixteen elements before the fractions
 void ConvertMatrixToFixed(Mat4 matrix, Mtx *fixedMatrix) {
     s32 *integerPart = (s32 *)&fixedMatrix->m[0][0];
@@ -373,8 +376,8 @@ void ConvertMatrixToFixed(Mat4 matrix, Mtx *fixedMatrix) {
 
     for (row = 0; row != 4; row++) {
         for (pairIndex = 0; pairIndex != 2; pairIndex++) {
-            first = matrix[row][pairIndex * 2] * 65536.0f;
-            second = matrix[row][(pairIndex * 2) + 1] * 65536.0f;
+            first = matrix[row][pairIndex * 2] * FIXED_POINT_ONE;
+            second = matrix[row][(pairIndex * 2) + 1] * FIXED_POINT_ONE;
             *integerPart++ = (first & 0xFFFF0000) | ((u32)second >> 16);
 #ifdef AVOID_UB
             // A fraction of a half or more, a whole part or a negative value
