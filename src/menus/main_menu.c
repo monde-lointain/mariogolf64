@@ -5657,7 +5657,7 @@ const char f_UnusedEmptyString[] = "";
 #define IsRivalFound(rival) ((rival) >= 0)
 // Whether SLOT holds the rival, standing beside a lone player
 #define IsRivalSlot(characterCount, rival, slot) \
-    ((((characterCount) == PLAYER_AND_RIVAL_COUNT) & IsRivalFound(rival)) && ((slot) == RIVAL_SLOT))
+    ((characterCount) == PLAYER_AND_RIVAL_COUNT && IsRivalFound(rival) && (slot) == RIVAL_SLOT)
 #define RIVAL_SPIN_STEP 10.0f
 
 // DrawWavingToad draws a frame of the waving Toad (assets 0x710 onward), 48x51
