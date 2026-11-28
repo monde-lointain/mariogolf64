@@ -200,6 +200,8 @@ HoleSetup g_HoleSetup RCP_ALIGNED = {
 };
 f32 g_GroundTileHeightRanges[GROUND_TILE_COUNT] = {0};
 s16 g_TerrainCodeCells[TERRAIN_CODE_CELL_ROW_COUNT][TERRAIN_CODE_CELL_COLUMN_COUNT] = {{0}};
+// Starts at -1, but nothing reads it before PaintGroundTiles resets the
+// terrain code cells, which sets it to 0
 s32 g_TerrainCodeBlockCount = -1;
 /* clang-format off */
 
