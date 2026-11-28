@@ -374,7 +374,8 @@ static ImageAsset *f_PlayerLabels;
 
 static u8 f_UnusedBytesAfterPlayerLabels[0x4] UNUSED;
 
-// The chosen game's course image, shown from one while the other loads
+// The chosen game's course image, shown from one while the other loads. A mini
+// golf course's image is only texels, with its palette in g_MiniGolfDiscImages
 static ImageAsset *f_CourseImageBuffers[COURSE_IMAGE_BUFFER_COUNT];
 
 static u8 f_UnusedBytesAfterCourseImages[0x4] UNUSED;
@@ -3155,10 +3156,10 @@ void DrawSavedMiniGolfImage(Gfx **displayListHead) {
     for (stripIndex = 0; stripIndex != COURSE_THUMBNAIL_STRIP_COUNT; stripIndex++) {
         gDPLoadTextureBlock(
             gfx++,
-            TextureAddress(
-                AddressNumber(f_CourseImageBuffers[f_ShownCourseBufferIndex]) +
-                (stripIndex * COURSE_THUMBNAIL_WIDTH * COURSE_THUMBNAIL_STRIP_HEIGHT)
-            ),
+            TextureAddress(ImageAt(
+                f_CourseImageBuffers[f_ShownCourseBufferIndex],
+                stripIndex * COURSE_THUMBNAIL_WIDTH * COURSE_THUMBNAIL_STRIP_HEIGHT
+            )),
             G_IM_FMT_CI,
             G_IM_SIZ_8b,
             COURSE_THUMBNAIL_WIDTH,
