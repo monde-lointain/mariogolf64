@@ -428,7 +428,7 @@ void StartGame(void) {
     g_Cameras[MAIN_CAMERA].view.viewportCenterX = SCREEN_WIDTH;
     g_Cameras[MAIN_CAMERA].view.viewportCenterY = SCREEN_HEIGHT;
     g_Cameras[MAIN_CAMERA].view.drawFlags = CAMERA_DRAW_SCENE;
-    g_Cameras[MAIN_CAMERA].view.fieldOfView = 45.0f;
+    g_Cameras[MAIN_CAMERA].view.fieldOfView = DEFAULT_FIELD_OF_VIEW;
     g_Cameras[INSET_CAMERA].mode = CAMERA_MODE_BEHIND_GOLFER;
     g_Cameras[INSET_CAMERA].view.eye[AXIS_X] = 0.0f;
     g_Cameras[INSET_CAMERA].view.eye[AXIS_Y] = 0.0f;

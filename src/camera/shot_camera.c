@@ -250,9 +250,6 @@ static const char f_UnusedFloatFormat[] = "            %f";
 #define CAMERA_PICK_SWAP_COUNT 5
 #define NO_CAMERA_PICK (-1)
 
-// The field of view, in degrees, of the main camera between shots
-#define DEFAULT_FIELD_OF_VIEW 45.0f
-
 // The sound channels of the flight's sounds, which fade over
 // SOUND_FADE_FRAME_COUNT: the sounds of the ball's landing, on the green, the
 // fairway or in trouble, and the sounds of its going in the cup, by score

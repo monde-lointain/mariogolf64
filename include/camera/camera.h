@@ -51,6 +51,9 @@ typedef struct CameraView {
     f32 fieldOfView; // In degrees
 } CameraView;
 
+// The field of view of the main camera as the game starts and between shots
+#define DEFAULT_FIELD_OF_VIEW 45.0f
+
 // The viewport center, in half pixels, of a scissor box from start that spans
 // size
 #define ViewportCenter(start, size) (((start) * 2) + (size))
