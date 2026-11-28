@@ -2515,7 +2515,7 @@ static AnimationId GetSwingAnimation(u32 slotIndex, ClubIndex clubIndex, ShotMod
             animationId = PUTTER_ANIMATIONS + SWING_ANIMATION;
             break;
         default:
-            animationId = 0;
+            animationId = WOOD_ANIMATIONS;
             break;
     }
 
