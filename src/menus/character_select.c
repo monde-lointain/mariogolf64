@@ -1076,6 +1076,8 @@ s32 UpdateCharacterSelect(s32 firstPlayerIndex, s32 playerCount, Boolean canChoo
         g_ChoosingPlayerIndex = playerIndex;
         f_IsComputerButtonHeld = FALSE;
         f_IsLeftyButtonHeld = FALSE;
+        // playerIndex has moved on to the next player, so the character
+        // speaks on the voice channel of the player before it
         if (playerIndex == 1) {
             channel = FIRST_CHARACTER_SOUND_CHANNEL;
         }
