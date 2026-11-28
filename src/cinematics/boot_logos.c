@@ -157,7 +157,7 @@ void LeaveBootLogos(void) {
         g_SceneModuleToUnload = MODULE_BOOT_LOGOS;
         g_NextScene = SCENE_TRANSMIT;
         g_SceneModuleToLoad = MODULE_TRANSMIT;
-        ResetGameBoyTransfer(0);
+        ResetGameBoyTransfer(TRANSFER_MODE_AT_BOOT);
         StartWipe(WIPE_OPENING);
     }
     else if (f_HasResetGameState && g_HasLoaderFinished == TRUE && g_ControllerCount != 0) {
