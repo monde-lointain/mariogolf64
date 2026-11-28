@@ -2164,7 +2164,8 @@ s32 GetGroundHeight(s32 x, s32 z) {
     return GetTerrainHeight(x, z);
 }
 
-// Returns the lower of the ground's height and the water's
+// Returns the height of the water's surface where it is above the ground, and
+// the ground's otherwise. y grows downward, so that is the lesser of the two.
 s32 GetGroundOrWaterHeight(s32 x, s32 z) {
     PlaneTriangle hit;
     f32 fraction;
