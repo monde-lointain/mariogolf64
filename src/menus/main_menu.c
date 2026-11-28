@@ -6513,7 +6513,10 @@ void DrawMenuCharacters(Gfx **displayListHead) {
         }
     }
 
-    characterCount += IsRivalFound(rival);
+    if (IsRivalFound(rival)) {
+        characterCount++;
+    }
+
     switch (characterCount) {
         case 1:
             f_MenuCharacterScales[0] = MENU_CHARACTER_SOLO_SCALE;
