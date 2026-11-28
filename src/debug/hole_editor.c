@@ -805,7 +805,7 @@ static Radians f_TreeCameraYaw = EDITOR_CAMERA_START_ANGLE;
 static s32 f_UnusedTreeAngle UNUSED = BINARY_ANGLE_EIGHTH_TURN;
 static WideBinaryAngle f_TreeCameraYawAngle = 0;
 static s32 f_EditedTreeIndex = 0;
-static TriangleEdit f_LastTreeEditKind = 0; // Nothing reads it
+static TriangleEdit f_LastTreeEditKind = TRIANGLE_EDIT_NONE; // Nothing reads it
 
 // The clip ratio, from 1 to CLIP_RATIO_COUNT, which the second controller's A
 // button cycles under GAME_FLAG_CYCLE_CLIP_RATIO
