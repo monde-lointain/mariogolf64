@@ -1290,7 +1290,7 @@ void UpdateEffects(void) {
     s32 index;
     Effect *effect;
 
-    direction = g_HoleSetup.conditions.windDirection * WIND_DIRECTION_TO_RADIANS;
+    direction = BinaryAngleToRadians(g_HoleSetup.conditions.windDirection);
     speed = g_HoleSetup.conditions.windSpeed / WIND_SPEED_UNIT * EFFECT_PUSH_PER_WIND_SPEED;
     windPushX = cosf(direction) * speed;
     windPushZ = sinf(direction) * speed;
@@ -2446,7 +2446,7 @@ void StartRain(void) {
     s32 index;
 
     f_GroundCheckDropIndex = 0;
-    direction = g_HoleSetup.conditions.windDirection * WIND_DIRECTION_TO_RADIANS;
+    direction = BinaryAngleToRadians(g_HoleSetup.conditions.windDirection);
     speed = g_HoleSetup.conditions.windSpeed / WIND_SPEED_UNIT * RAIN_DRIFT_PER_WIND_SPEED;
     f_RainDriftX = cosf(direction) * speed;
     f_RainDriftZ = sinf(direction) * speed;
@@ -2495,7 +2495,7 @@ void UpdateRain(void) {
         }
 
         SetSoundVolume(RAIN_SOUND_CHANNEL, g_RainSoundVolume);
-        direction = g_HoleSetup.conditions.windDirection * WIND_DIRECTION_TO_RADIANS;
+        direction = BinaryAngleToRadians(g_HoleSetup.conditions.windDirection);
         speed = g_HoleSetup.conditions.windSpeed / WIND_SPEED_UNIT * RAIN_DRIFT_PER_WIND_SPEED;
         f_RainDriftX = cosf(direction) * speed;
         f_RainDriftZ = sinf(direction) * speed;

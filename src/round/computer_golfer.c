@@ -1024,7 +1024,7 @@ s32 PlanCupDistance(ShotMode shotMode UNUSED) {
     cupX = g_HoleSetup.cupPosition[AXIS_X] - f_Shot.ballPosition[AXIS_X];
     cupZ = g_HoleSetup.cupPosition[AXIS_Z] - f_Shot.ballPosition[AXIS_Z];
     length = sqrtf((cupX * cupX) + (cupZ * cupZ));
-    windAngle = g_HoleSetup.conditions.windDirection * WIND_DIRECTION_TO_RADIANS;
+    windAngle = BinaryAngleToRadians(g_HoleSetup.conditions.windDirection);
     if (length >= WIND_ALLOWANCE_DISTANCE_MIN) {
         inverseLength = 1.0f / length;
         cupX *= inverseLength;

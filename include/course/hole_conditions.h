@@ -40,13 +40,10 @@ typedef struct HoleConditions {
 #define WIND_SPEED_UNIT 0x10000
 #define RANDOM_WIND_STEP_MASK 0x3F
 
-// HoleConditions.windDirection's units per radian
-#define WIND_DIRECTION_TO_RADIANS ((f32)(FULL_TURN_RADIANS / 0x10000))
-
 // The wind's direction as seen from a camera: the arrow turns with the
 // camera's direction of view
 #define ViewedWindAngle(windDirection, view) \
-    (((windDirection) * WIND_DIRECTION_TO_RADIANS) + M_PI - \
+    (BinaryAngleToRadians(windDirection) + M_PI - \
         atan2( \
             (view)->eye[AXIS_Z] - (view)->lookAt[AXIS_Z], \
             (view)->eye[AXIS_X] - (view)->lookAt[AXIS_X] \
