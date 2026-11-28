@@ -1093,9 +1093,11 @@ void DrawStatsScrollArrows(Gfx **displayListHead) {
             gDPLoadTextureBlock_4b(
                 gfx++,
                 TextureAddress(
-                    AddressNumber(f_CourseStatsDigitsAndArrows) +
-                    (PALETTED_TEXELS_OFFSET + (STATS_FIRST_ARROW_IMAGE * STATS_ARROW_IMAGE_SIZE)) +
-                    (firstArrow + arrowIndex) * STATS_ARROW_IMAGE_SIZE
+                    ImageTexelsAt(
+                        f_CourseStatsDigitsAndArrows,
+                        STATS_FIRST_ARROW_IMAGE * STATS_ARROW_IMAGE_SIZE
+                    ) +
+                    ((firstArrow + arrowIndex) * STATS_ARROW_IMAGE_SIZE)
                 ),
                 G_IM_FMT_CI,
                 STATS_ARROW_WIDTH,

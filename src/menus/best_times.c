@@ -731,8 +731,7 @@ void DrawStopwatchTime(Gfx **displayListHead, s32 left, s32 top, s32 frameCount)
             gDPLoadTextureBlock_4b(
                 gfx++,
                 TextureAddress(
-                    AddressNumber(f_StopwatchGlyphs) + (TIME_SEPARATOR_GLYPH * TIME_GLYPH_BYTES) +
-                    PALETTED_TEXELS_OFFSET
+                    ImageTexelsAt(f_StopwatchGlyphs, TIME_SEPARATOR_GLYPH * TIME_GLYPH_BYTES)
                 ),
                 G_IM_FMT_CI,
                 TIME_GLYPH_SIZE,
