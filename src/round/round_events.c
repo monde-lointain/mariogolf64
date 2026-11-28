@@ -2718,7 +2718,7 @@ void DrawLakituMovie(Gfx **displayListHead) {
 
         // Start half a texel in, less the rounding, so that the image stays
         // centered as it scales
-        startS = 16.0f - (((f32)roundedHalfWidth - halfWidth) * 16.0f);
+        startS = HALF_TEXEL - (((f32)roundedHalfWidth - halfWidth) * HALF_TEXEL);
         gDPLoadTextureTile(
             gfx++,
             TextureAddress(f_MovieBuffer + ((f_MovieBackBuffer * LAKITU_FRAME_SIZE) + offset)),
@@ -2740,7 +2740,7 @@ void DrawLakituMovie(Gfx **displayListHead) {
         );
         gDPPipeSync(gfx++);
         roundedHalfHeight = halfHeight + 0.5f;
-        startT = 16.0f - (((f32)roundedHalfHeight - halfHeight) * 16.0f);
+        startT = HALF_TEXEL - (((f32)roundedHalfHeight - halfHeight) * HALF_TEXEL);
         x = f_Lakitu.x;
         left = x - roundedHalfWidth;
         y = f_Lakitu.y;
