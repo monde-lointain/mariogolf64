@@ -70,8 +70,11 @@ enum SaveMenuGame {
     SAVE_MENU_GAME_STROKE
 };
 
-// The slots that the save menu steps through, which hold -1 when empty
+// The slots that the save menu steps through, which hold NO_REPLAY_SLOT when
+// empty
 #define SAVE_MENU_SLOT_COUNT 5
+// What f_RecordedReplaySlots holds for a record with no recording
+#define NO_REPLAY_SLOT (-1)
 // The saved games' course image is double buffered
 #define COURSE_IMAGE_BUFFER_COUNT 2
 
@@ -348,7 +351,7 @@ static ImageAsset *f_RingShotRainbowBox;
 static ImageAsset *f_RingShotCourseNumbers;
 static ImageAsset *f_RingShotGreenArrows;
 static ImageAsset **f_RingShotCourseIcons;
-// Each Ring Shot record's slot if it holds a recording, or -1
+// Each Ring Shot record's slot if it holds a recording, or NO_REPLAY_SLOT
 static s16 f_RecordedReplaySlots[SAVE_MENU_SLOT_COUNT];
 
 static u8 f_UnusedBufferBeforeBoardCamera[0x3D0] UNUSED;
@@ -476,7 +479,8 @@ void UpdateRingShotRecords(void) {
         }
         else if (GetWipeKind() == WIPE_NONE || g_IsRingShotWipeOpening != TRUE) {
             if (g_MenuPressedButtons & A_BUTTON) {
-                if (memory->ringShotRow == RING_SHOT_REPLAY_ROW && GetChosenReplaySlot() != -1) {
+                if (memory->ringShotRow == RING_SHOT_REPLAY_ROW &&
+                    GetChosenReplaySlot() != NO_REPLAY_SLOT) {
                     PlaySound(SOUND_MENU_CONFIRM, MENU_SOUND_CHANNEL, MENU_VOLUME_SOFT);
                     index = memory->ringShotReplaySlot;
                     memory->holeIndex =
@@ -569,7 +573,7 @@ void UpdateRingShotRecords(void) {
                 if (index == RING_SHOT_REPLAY_ROW) {
                     if (memory->ringShotReplaySlot > 0) {
                         movedSlot = FindNextReplaySlot(memory->ringShotReplaySlot, FALSE);
-                        if (movedSlot != -1) {
+                        if (movedSlot != NO_REPLAY_SLOT) {
                             memory->ringShotReplaySlot = movedSlot;
                         }
 
@@ -588,7 +592,7 @@ void UpdateRingShotRecords(void) {
                 if (index == RING_SHOT_REPLAY_ROW) {
                     if (memory->ringShotReplaySlot < SAVE_MENU_SLOT_COUNT - 1) {
                         movedSlot = FindNextReplaySlot(memory->ringShotReplaySlot, TRUE);
-                        if (movedSlot != -1) {
+                        if (movedSlot != NO_REPLAY_SLOT) {
                             memory->ringShotReplaySlot = movedSlot;
                         }
 
@@ -917,7 +921,7 @@ void DrawRingShotRecords(Gfx **displayListHead) {
     }
     else {
         for (index = 0; index != SAVE_MENU_SLOT_COUNT; index++) {
-            if (f_RecordedReplaySlots[index] != -1) {
+            if (f_RecordedReplaySlots[index] != NO_REPLAY_SLOT) {
                 replayCharacter =
                     save->ringShotRecords[f_RecordedReplaySlots[index]].characterIndex;
                 DrawCharacterFace(
@@ -974,7 +978,7 @@ void DrawRingShotRecords(Gfx **displayListHead) {
     );
     if (memory->ringShotRow == RING_SHOT_REPLAY_ROW) {
         for (index = 0; index != SAVE_MENU_SLOT_COUNT; index++) {
-            if (f_RecordedReplaySlots[index] != -1) {
+            if (f_RecordedReplaySlots[index] != NO_REPLAY_SLOT) {
                 s32 redSwing;
                 s32 greenSwing;
                 s32 blueSwing;
@@ -1060,7 +1064,7 @@ void ReadRingShotReplays(void) {
     InitSram();
     TransferSaveData(save, FALSE);
     for (slot = 0; slot != SAVE_MENU_SLOT_COUNT; slot++) {
-        f_RecordedReplaySlots[slot] = -1;
+        f_RecordedReplaySlots[slot] = NO_REPLAY_SLOT;
     }
 
     for (slot = 0; slot != SAVE_MENU_SLOT_COUNT; slot++) {
@@ -1068,13 +1072,13 @@ void ReadRingShotReplays(void) {
             f_RecordedReplaySlots[slot] = slot;
         }
         else {
-            f_RecordedReplaySlots[slot] = -1;
+            f_RecordedReplaySlots[slot] = NO_REPLAY_SLOT;
         }
     }
 
-    if (f_RecordedReplaySlots[memory->ringShotReplaySlot] == -1) {
+    if (f_RecordedReplaySlots[memory->ringShotReplaySlot] == NO_REPLAY_SLOT) {
         for (slot = 0; slot != SAVE_MENU_SLOT_COUNT; slot++) {
-            if (f_RecordedReplaySlots[slot] != -1) {
+            if (f_RecordedReplaySlots[slot] != NO_REPLAY_SLOT) {
                 memory->ringShotReplaySlot = slot;
             }
         }
@@ -1099,7 +1103,7 @@ void LoadRingShotRecordFaces(void) {
     }
 
     for (index = 0; index != SAVE_MENU_SLOT_COUNT; index++) {
-        if (f_RecordedReplaySlots[index] != -1) {
+        if (f_RecordedReplaySlots[index] != NO_REPLAY_SLOT) {
             characterIndex = save->ringShotRecords[f_RecordedReplaySlots[index]].characterIndex;
             paletteIndex = save->ringShotRecords[f_RecordedReplaySlots[index]].paletteIndex;
             if (characterIndex < 0) {
@@ -1129,18 +1133,18 @@ void LoadRingShotRecordFaces(void) {
 }
 
 // Returns the next slot after startSlot, going forward or back and wrapping,
-// that holds a replay, or -1 if none does
+// that holds a replay, or NO_REPLAY_SLOT if none does
 s16 FindNextReplaySlot(s8 startSlot, UBoolean8 isForward) {
     s32 slot = startSlot;
     s32 step;
     s32 tryCount;
 
     if (slot < 0) {
-        return -1;
+        return NO_REPLAY_SLOT;
     }
 
     if (slot >= SAVE_MENU_SLOT_COUNT) {
-        return -1;
+        return NO_REPLAY_SLOT;
     }
 
     step = isForward ? 1 : -1;
@@ -1154,7 +1158,7 @@ s16 FindNextReplaySlot(s8 startSlot, UBoolean8 isForward) {
             slot = SAVE_MENU_SLOT_COUNT - 1;
         }
 
-        if (f_RecordedReplaySlots[slot] != -1) {
+        if (f_RecordedReplaySlots[slot] != NO_REPLAY_SLOT) {
             break;
         }
 
@@ -1162,13 +1166,14 @@ s16 FindNextReplaySlot(s8 startSlot, UBoolean8 isForward) {
     }
 
     if (tryCount == SAVE_MENU_SLOT_COUNT - 1) {
-        return -1;
+        return NO_REPLAY_SLOT;
     }
 
     return slot;
 }
 
-// Returns the chosen replay's record, or -1 if it holds no recording
+// Returns the chosen replay's record, or NO_REPLAY_SLOT if it holds no
+// recording
 s16 GetChosenReplaySlot(void) {
     return f_RecordedReplaySlots[GetMenuMemory()->ringShotReplaySlot];
 }
