@@ -1168,8 +1168,8 @@ void DrawOpeningShotPath(CameraMatrices *matrices UNUSED) {
 // Places the cue slot's character, leaving the point's height unset
 #define PlaceCueCharacter(point, x, z, heading) \
     { \
-        (point)[0] = (x); \
-        (point)[2] = (z); \
+        (point)[AXIS_X] = (x); \
+        (point)[AXIS_Z] = (z); \
         PlaceCharacter(f_CueSlotIndex, (point), DegreesToRadians(heading)); \
     }
 
@@ -1694,9 +1694,9 @@ void UpdateOpening(void) {
                     f_OpeningSparksOrigin[AXIS_Z] =
                         f_OpeningShotSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE;
                     ClearEffects();
-                    f_OpeningShotImpactPoint[0] = f_OpeningShotSimulation.position[AXIS_X];
-                    f_OpeningShotImpactPoint[1] = f_OpeningShotSimulation.position[AXIS_Y];
-                    f_OpeningShotImpactPoint[2] = f_OpeningShotSimulation.position[AXIS_Z];
+                    f_OpeningShotImpactPoint[AXIS_X] = f_OpeningShotSimulation.position[AXIS_X];
+                    f_OpeningShotImpactPoint[AXIS_Y] = f_OpeningShotSimulation.position[AXIS_Y];
+                    f_OpeningShotImpactPoint[AXIS_Z] = f_OpeningShotSimulation.position[AXIS_Z];
                 }
 
                 break;
@@ -1869,9 +1869,9 @@ void UpdateOpening(void) {
                 f_OpeningScene++;
                 f_OpeningShotSimulation.position[AXIS_Y] = GetGroundHeight(0xF1882, 0x48D4C4);
                 f_ShotBallScale = 2;
-                f_OpeningShotImpactPoint[0] = f_OpeningShotSimulation.position[AXIS_X];
-                f_OpeningShotImpactPoint[1] = f_OpeningShotSimulation.position[AXIS_Y];
-                f_OpeningShotImpactPoint[2] = f_OpeningShotSimulation.position[AXIS_Z];
+                f_OpeningShotImpactPoint[AXIS_X] = f_OpeningShotSimulation.position[AXIS_X];
+                f_OpeningShotImpactPoint[AXIS_Y] = f_OpeningShotSimulation.position[AXIS_Y];
+                f_OpeningShotImpactPoint[AXIS_Z] = f_OpeningShotSimulation.position[AXIS_Z];
                 f_OpeningSparksOrigin[AXIS_X] =
                     f_OpeningShotSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE;
                 f_OpeningSparksOrigin[AXIS_Y] =
@@ -2012,9 +2012,9 @@ void UpdateOpening(void) {
                 f_OpeningShotSimulation.position[AXIS_Z] = 0x48D1D1;
                 f_OpeningShotSimulation.position[AXIS_Y] = GetGroundHeight(0xF3930, 0x48D1D1);
                 f_ShotBallScale = 2;
-                f_OpeningShotImpactPoint[0] = f_OpeningShotSimulation.position[AXIS_X];
-                f_OpeningShotImpactPoint[1] = f_OpeningShotSimulation.position[AXIS_Y];
-                f_OpeningShotImpactPoint[2] = f_OpeningShotSimulation.position[AXIS_Z];
+                f_OpeningShotImpactPoint[AXIS_X] = f_OpeningShotSimulation.position[AXIS_X];
+                f_OpeningShotImpactPoint[AXIS_Y] = f_OpeningShotSimulation.position[AXIS_Y];
+                f_OpeningShotImpactPoint[AXIS_Z] = f_OpeningShotSimulation.position[AXIS_Z];
                 f_OpeningSparksOrigin[AXIS_X] =
                     f_OpeningShotSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE;
                 f_OpeningSparksOrigin[AXIS_Y] =
@@ -2123,9 +2123,9 @@ void UpdateOpening(void) {
                 f_OpeningShotSimulation.position[AXIS_Z] = 0x48D416;
                 f_OpeningShotSimulation.position[AXIS_Y] = GetGroundHeight(0xF190E, 0x48D416);
                 f_ShotBallScale = 2;
-                f_OpeningShotImpactPoint[0] = f_OpeningShotSimulation.position[AXIS_X];
-                f_OpeningShotImpactPoint[1] = f_OpeningShotSimulation.position[AXIS_Y];
-                f_OpeningShotImpactPoint[2] = f_OpeningShotSimulation.position[AXIS_Z];
+                f_OpeningShotImpactPoint[AXIS_X] = f_OpeningShotSimulation.position[AXIS_X];
+                f_OpeningShotImpactPoint[AXIS_Y] = f_OpeningShotSimulation.position[AXIS_Y];
+                f_OpeningShotImpactPoint[AXIS_Z] = f_OpeningShotSimulation.position[AXIS_Z];
                 f_OpeningSparksOrigin[AXIS_X] =
                     f_OpeningShotSimulation.position[AXIS_X] * COURSE_TO_WORLD_SCALE;
                 f_OpeningSparksOrigin[AXIS_Y] =
