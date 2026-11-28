@@ -48,6 +48,8 @@ typedef s32 CoursePoint[AXIS_COUNT];
 #define UNITS_PER_YARD 14045.184f
 #define UNITS_PER_FOOT 4681.728f
 #define UNITS_PER_METER 15360.0f
+// Short distances are given as float tenths of a meter times this
+#define UNITS_PER_DECIMETER (UNITS_PER_METER / 10)
 #define YARDS_PER_UNIT 0.00007119878f
 #define METERS_PER_UNIT 0.00006510417f
 #define FEET_PER_YARD 3

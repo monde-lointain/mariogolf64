@@ -42,13 +42,13 @@
 #define NO_HIT_FRACTION 1.1f
 
 // Balls nearer the cup than this, in 1/1024ths of a unit, are moved out to it
-#define CUP_EDGE_DISTANCE 614.4f
+#define CUP_EDGE_DISTANCE (0.4f * UNITS_PER_DECIMETER)
 
 // The flagstick and flag, in 1/1024ths of a unit
 #define PIN_COUNT 1
-#define FLAGSTICK_RADIUS 614.4f
+#define FLAGSTICK_RADIUS (0.4f * UNITS_PER_DECIMETER)
 #define FLAGSTICK_RADIUS_SQUARED (FLAGSTICK_RADIUS * FLAGSTICK_RADIUS)
-#define FLAG_REACH 1228.8f
+#define FLAG_REACH (0.8f * UNITS_PER_DECIMETER)
 #define FLAG_BOTTOM_HEIGHT 39936.0f
 // A ball that hits the flag keeps only this speed along y, which points down
 #define FLAG_HIT_SPEED_Y (-524)
@@ -60,9 +60,9 @@
 #define WHOLE_UNIT_SIZE (1 << WORLD_TO_COURSE_SHIFT)
 // FindHoleTriangleHit's paths that rise by more than this many course units hit
 // nothing
-#define PATH_MOST_RISE 153.6f
+#define PATH_MOST_RISE (0.1f * UNITS_PER_DECIMETER)
 // A path that ends this near a triangle's plane, in course units, touches it
-#define PLANE_TOUCH_DISTANCE 15.36f
+#define PLANE_TOUCH_DISTANCE (0.01f * UNITS_PER_DECIMETER)
 #define NO_HOLE_TRIANGLE (-1)
 // The triangles in a ground tile: two for each cell
 #define GROUND_TILE_TRIANGLE_COUNT (GROUND_TILE_POINT_SPAN * GROUND_TILE_POINT_SPAN * 2)
@@ -76,20 +76,20 @@
 #define LEVEL_TRIANGLE_SIZE 0x100
 
 // PushBallOutOfWalls' distances from a wall, in course units
-#define WALL_TOUCH_DISTANCE 460.80002f
-#define WALL_PUSH_DISTANCE 476.16f
+#define WALL_TOUCH_DISTANCE (0.3f * UNITS_PER_DECIMETER)
+#define WALL_PUSH_DISTANCE (0.31f * UNITS_PER_DECIMETER)
 // PushBallOutOfWalls may leave alone a ball this many course units above the
 // ground
 #define WALL_HEIGHT_SLACK 0xC00
 // A ball this near a wall's corner is pushed along x, as it has no direction
 // from the corner
-#define CORNER_LEAST_DISTANCE 1.536f
+#define CORNER_LEAST_DISTANCE (0.001f * UNITS_PER_DECIMETER)
 #define CORNER_DEFAULT_PUSH_X 0.2f
 
 // FindWallHit's distances from a wall, in course units
-#define WALL_REACH_DISTANCE 384.0f
-#define WALL_HIT_DISTANCE 399.36f
-#define WALL_END_DISTANCE 307.2f
+#define WALL_REACH_DISTANCE (0.25f * UNITS_PER_DECIMETER)
+#define WALL_HIT_DISTANCE (0.26f * UNITS_PER_DECIMETER)
+#define WALL_END_DISTANCE (0.2f * UNITS_PER_DECIMETER)
 // Units that FindWallHit adds at each end of a wall facing x or z
 #define WALL_WIDENING 0.15f
 // How far to widen a wall along one axis, given that axis's corner
