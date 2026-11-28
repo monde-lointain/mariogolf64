@@ -1742,6 +1742,10 @@ LandingRating GetLandingRating(SurfaceKind surfaceKind) {
 #define TARGET_NEIGHBOR_SPACING 4
 // Rolls shorter than this are not tested for ground in the way
 #define TESTED_ROLL_MIN (2 * UNITS_PER_YARD)
+// The answer index that ChooseLandingTarget prints when every route point
+// nearer the cup is within the shot's distance of the ball. Otherwise it prints
+// the index of the point before the first one beyond, which is -1 for the first.
+#define NO_ANSWER_INDEX (-2)
 
 // Whether the direction from the ball to (x, z) is in an excluded sector
 static inline Boolean IsDirectionExcludedToward(s32 x, s32 z) {
@@ -1842,7 +1846,7 @@ void ChooseLandingTarget(s32 x, s32 z, s32 distance, s32 *targetX, s32 *targetZ)
         }
 
         pointCount = nearCount;
-        answerIndex = -2;
+        answerIndex = NO_ANSWER_INDEX;
         if (pointCount == 0) {
             *targetX = g_HoleSetup.cupPosition[AXIS_X];
             *targetZ = g_HoleSetup.cupPosition[AXIS_Z];
