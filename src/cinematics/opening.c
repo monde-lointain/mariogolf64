@@ -2113,8 +2113,8 @@ void UpdateOpening(void) {
                 break;
             case OPENING_SCENE_MARIO_CHEER + 1:
                 PlaceEditorCamera(957.619f, -131.446f, 4629.353f, 973.561f, -133.0f, 4671.789f);
-                TurnEditorCamera(EDITOR_POINT_LOOK_AT, 1.0471976f, 1);
-                TiltEditorCamera(EDITOR_POINT_LOOK_AT, 0.34906584f, 1);
+                TurnEditorCamera(EDITOR_POINT_LOOK_AT, DegreesToRadians(60), 1);
+                TiltEditorCamera(EDITOR_POINT_LOOK_AT, DegreesToRadians(20), 1);
                 f_OpeningCue = OPENING_CUE_LUIGI_TEE_SHOT;
                 f_OpeningScene++;
                 LoadNameLogo(1, 0);
@@ -2134,8 +2134,8 @@ void UpdateOpening(void) {
                     f_OpeningShotSimulation.position[AXIS_Z] * COURSE_TO_WORLD_SCALE;
                 break;
             case OPENING_SCENE_MARIO_CHEER + 2:
-                TurnEditorCamera(EDITOR_POINT_LOOK_AT, -1.0471976f, 0x50);
-                TiltEditorCamera(EDITOR_POINT_LOOK_AT, -0.34906584f, 0x50);
+                TurnEditorCamera(EDITOR_POINT_LOOK_AT, DegreesToRadians(-60), 0x50);
+                TiltEditorCamera(EDITOR_POINT_LOOK_AT, DegreesToRadians(-20), 0x50);
                 f_OpeningScene = OPENING_SCENE_LUIGI_DRIVE;
                 break;
             case OPENING_SCENE_LUIGI_DRIVE:
