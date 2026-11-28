@@ -4638,7 +4638,7 @@ void UpdateTurns(void) {
 
                 if (f_IsReplayRequested) {
                     nextState = PLAYER_STATE_STARTING_SWING;
-                    StartLandingReaction(-1);
+                    StartLandingReaction(LANDING_REACTION_NONE);
                     StartBanner(BANNER_NONE);
                 }
                 else if (isCameraDone) {
@@ -4647,7 +4647,7 @@ void UpdateTurns(void) {
 
                     MeasureTeeShot(playerIndex);
                     UpdateContest(FALSE);
-                    StartLandingReaction(-1);
+                    StartLandingReaction(LANDING_REACTION_NONE);
                     player = &g_Players[playerIndex];
                     surfaceTraits = GetSurfaceTraits(g_TurnBallSimulation.surface);
                     OnBallStepped(player);
