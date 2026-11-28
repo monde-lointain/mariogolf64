@@ -441,7 +441,7 @@ void NameContestants(void) {
         }
 
         isFirstName = index == 0;
-        if (hasSkipped & isFirstName) {
+        if (hasSkipped && isFirstName) {
             g_ContestantNameIndices[index] = blockEnd - 1;
         }
         else {

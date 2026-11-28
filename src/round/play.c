@@ -254,7 +254,7 @@ s32 GetAimCameraGround(s32 x, s32 z) {
     s32 height = GetGroundOrWaterHeight(x, z);
     s32 ballHeight;
 
-    if (!g_GameState.isMiniGolf & (height > 0)) {
+    if (!g_GameState.isMiniGolf && height > 0) {
         ballHeight = g_CurrentShot.ballPosition[AXIS_Y];
         if (ballHeight <= 0) {
             ballHeight = 0;
