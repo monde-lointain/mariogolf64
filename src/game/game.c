@@ -3456,7 +3456,7 @@ void UpdateOverlays(void) {
 
     if (g_SubModuleState == SUB_MODULE_SWAP_PENDING) {
         if (!f_HasUnloadedSubModule) {
-            f_HasUnloadedSubModule = g_SubModuleState;
+            f_HasUnloadedSubModule = TRUE;
             UnloadOverlay(GetOverlayOfModule(g_SubModuleId));
             return;
         }
