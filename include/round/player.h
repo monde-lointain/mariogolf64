@@ -60,8 +60,8 @@ typedef struct PlayerHole {
 
 // Player.state's values, which the game's messages call the PlayerState. A
 // saved game keeps PLAYER_STATE_WAITING and PLAYER_STATE_HOLE_DONE, restarts
-// STARTING_TURN, AIMING, UNK3 and PREPARING_AIM as STARTING_TURN, and calls
-// the rest illegal.
+// STARTING_TURN, AIMING, UNUSED_AIMING and PREPARING_AIM as STARTING_TURN, and
+// calls the rest illegal.
 enum PlayerState {
     // Sets the turn up
     PLAYER_STATE_STARTING_TURN,
