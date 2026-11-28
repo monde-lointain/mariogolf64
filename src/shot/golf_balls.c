@@ -914,11 +914,10 @@ typedef s32 BallSprite;
 #define PIKA_BALL_DEPTH 20000
 // The depths a ball is drawn at while the cup view is shown, among pin.c's for
 // the large cup and flagstick: nearer than g_CupViewDepth, in the cup, and
-// farther but not in it. Its shadow is drawn just behind it.
+// farther but not in it. Its shadow is drawn a PRIM_DEPTH_STEP behind it.
 #define CUP_VIEW_NEAR_BALL_DEPTH 0x402F
 #define CUP_VIEW_SUNK_BALL_DEPTH 0x401F
 #define CUP_VIEW_FAR_BALL_DEPTH 0x4007
-#define CUP_VIEW_SHADOW_DEPTH_STEP 4
 
 // Like G_RM_ZB_XLU_SURF and G_RM_AA_ZB_XLU_SURF, but also updating the depth
 // buffer
@@ -1381,13 +1380,13 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
                         0.25f);
                     if (g_IsCupViewShown == TRUE) {
                         if (shadowDepth < g_CupViewDepth) {
-                            shadowPrimDepth = CUP_VIEW_NEAR_BALL_DEPTH + CUP_VIEW_SHADOW_DEPTH_STEP;
+                            shadowPrimDepth = CUP_VIEW_NEAR_BALL_DEPTH + PRIM_DEPTH_STEP;
                         }
                         else if (ball->isInCup == TRUE) {
-                            shadowPrimDepth = CUP_VIEW_SUNK_BALL_DEPTH + CUP_VIEW_SHADOW_DEPTH_STEP;
+                            shadowPrimDepth = CUP_VIEW_SUNK_BALL_DEPTH + PRIM_DEPTH_STEP;
                         }
                         else {
-                            shadowPrimDepth = CUP_VIEW_FAR_BALL_DEPTH + CUP_VIEW_SHADOW_DEPTH_STEP;
+                            shadowPrimDepth = CUP_VIEW_FAR_BALL_DEPTH + PRIM_DEPTH_STEP;
                         }
 
                         shade = FULL_SHADOW_SHADE -
@@ -1769,7 +1768,7 @@ void DrawGolfBalls(CameraMatrices *matrices UNUSED) {
         G_TX_NOLOD
     );
     gSPTexture(gfx++, TEXTURE_SCALE_HALF, TEXTURE_SCALE_HALF, 0, G_TX_RENDERTILE, G_ON);
-    gDPSetPrimDepth(gfx++, f_CurrentBallScreenPoint.depth - 4, 0);
+    gDPSetPrimDepth(gfx++, f_CurrentBallScreenPoint.depth - PRIM_DEPTH_STEP, 0);
     if (f_CurrentBallScreenPoint.depth < PIKA_BALL_DEPTH) {
         for (i = 0; i < GOLF_BALL_COUNT; i++) {
             ball = &f_GolfBalls[i];
