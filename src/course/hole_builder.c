@@ -2905,13 +2905,13 @@ void ClearHoleTriangles(void) {
     bzero(g_WorkArea.hole.triangles, sizeof(g_WorkArea.hole.triangles));
 }
 
-// Clears each ground tile's last texel and mirrored cells
+// Marks each ground tile's texels as having no border, and clears its
+// mirrored cells
 void ClearTileBorders(void) {
     s32 tileIndex;
 
     for (tileIndex = 0; tileIndex < GROUND_TILE_COUNT; tileIndex++) {
-        g_WorkArea.hole.tiles[tileIndex]
-            .texels[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1] = 0;
+        TileLayoutMark(g_WorkArea.hole.tiles[tileIndex].texels) = UNBORDERED_LAYOUT_MARK;
         g_WorkArea.hole.tiles[tileIndex].mirroredCells = 0;
     }
 }
@@ -4103,8 +4103,7 @@ static inline u16 ReadTileTexel(s32 tileColumn, s32 tileRow, s32 texelColumn, s3
     texelColumn = (texelColumn + GROUND_TILE_TEXEL_SPAN) & MAP_TILE_MASK;
     texelRow = (texelRow + GROUND_TILE_TEXEL_SPAN) & MAP_TILE_MASK;
 
-    if (g_WorkArea.hole.tiles[tileIndex]
-            .texels[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1] != 0) {
+    if (HasTileBorders(g_WorkArea.hole.tiles[tileIndex])) {
         texel = &TileTexelRun(
                     g_WorkArea.hole.tiles[0].texels
                 )[(TILE_BORDER_BEFORE * GROUND_TILE_TEXEL_ROW_LENGTH) + TILE_BORDER_BEFORE] +
@@ -4135,8 +4134,7 @@ void ToggleGroundTileBorders(void) {
     f64 *destination;
 #endif
 
-    if (g_WorkArea.hole.tiles[0]
-            .texels[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1] != 0) {
+    if (HasTileBorders(g_WorkArea.hole.tiles[0])) {
         s32 strippedTileColumn;
         s32 strippedTileRow;
         s32 strippedTexelColumn;
@@ -4162,7 +4160,7 @@ void ToggleGroundTileBorders(void) {
                     }
                 }
 
-                texels[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1] = 0;
+                TileLayoutMark(texels) = UNBORDERED_LAYOUT_MARK;
                 for (texelIndex = 0; texelIndex < BORDERED_TILE_TEXEL_COUNT; texelIndex++) {
                     TileTexelRun(g_WorkArea.hole
                             .tiles
@@ -4216,7 +4214,7 @@ void ToggleGroundTileBorders(void) {
                 }
             }
 
-            texels[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1] = 0xFFFF;
+            TileLayoutMark(texels) = BORDERED_LAYOUT_MARK;
 
 #ifdef AVOID_UB
             // The matching build copies the texels as doubles, which strict

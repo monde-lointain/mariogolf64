@@ -514,11 +514,6 @@ enum EditorCombineMode {
 
 typedef s32 EditorCombineMode;
 
-// Whether ToggleGroundTileBorders has given a tile its bordered layout
-#define HasTileBorders(tileIndex) \
-    (g_WorkArea.hole.tiles[tileIndex] \
-            .texels[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1] != 0)
-
 // Whether a fine tile's neighbor makes it snap the vertices of their shared
 // edge; unlike DrawGround's test, a hidden neighbor counts
 #define IsNotFine(tileIndex) (g_WorkArea.hole.tiles[tileIndex].detail < GROUND_DETAIL_FINE)
@@ -568,7 +563,7 @@ typedef s32 EditorCombineMode;
 // the groupColumn-th from the one whose S starts at firstS.
 #define LoadEditorTileTexture(tileIndex, firstS, groupColumn, row, pass, overlay) \
     { \
-        if (HasTileBorders(tileIndex)) { \
+        if (HasTileBorders(g_WorkArea.hole.tiles[tileIndex])) { \
             if ((pass) == 0 || g_WorkArea.hole.tiles[tileIndex].extraPassCount <= 0) { \
                 if (g_WorkArea.hole.tiles[tileIndex].extraPassCount != 0) { \
                     SetEditorCombineMode(TILE_PASS_FIRST, overlay); \
@@ -3391,8 +3386,7 @@ void UpdateHoleFileMenu(void) {
         f_HoleFilePromptFrames++;
         if (g_MenuControllerData[0].trigger & A_BUTTON) {
             if (f_IsSavingHoleFiles) {
-                if (g_WorkArea.hole.tiles[0].texels[GROUND_TILE_TEXEL_ROW_COUNT - 1]
-                                                   [GROUND_TILE_TEXEL_ROW_LENGTH - 1]) {
+                if (HasTileBorders(g_WorkArea.hole.tiles[0])) {
                     ToggleGroundTileBorders();
                 }
 

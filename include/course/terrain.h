@@ -105,6 +105,16 @@ enum TileMidpointSlot {
 #else
 #    define TileTexelRun(texels) ((texels)[0])
 #endif
+// The last texel of a tile's texels marks their layout. It lies past the end
+// of the layout without a border, and is the bottom right corner of the
+// bordered one's border, which ToggleGroundTileBorders overwrites with
+// BORDERED_LAYOUT_MARK.
+#define TileLayoutMark(texels) \
+    ((texels)[GROUND_TILE_TEXEL_ROW_COUNT - 1][GROUND_TILE_TEXEL_ROW_LENGTH - 1])
+#define BORDERED_LAYOUT_MARK 0xFFFF
+#define UNBORDERED_LAYOUT_MARK 0
+// Whether ToggleGroundTileBorders has given a tile its bordered layout
+#define HasTileBorders(tile) (TileLayoutMark((tile).texels) != UNBORDERED_LAYOUT_MARK)
 // A tile's place in the tile size coordinates, in quarter texels. A bordered
 // tile's texture starts half a texel into its place and ends past the start of
 // the next tile's place by these many.
