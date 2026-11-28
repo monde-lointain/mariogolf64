@@ -2354,6 +2354,8 @@ void PaintGroundTiles(void) {
     nextCode = f_BuildCursor;
     searchSpans = f_PaintLogics[f_PaintLogic].searchSpans;
 
+    // Paints each terrain code at the origin. The loop counts codes in row;
+    // counting them in code, or in a local of their own, changes the code.
     for (row = 0; row < TERRAIN_CODE_COUNT; row++) {
         codePaintings[row] = paint(row, row, 0, 0, 0);
         g_TerrainCodeColors[codePaintings[row] & TERRAIN_CODE_MASK] =
