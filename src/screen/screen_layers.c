@@ -57,6 +57,9 @@
 // Once the picture is fully shown, A dismisses it; this many frames later it
 // is dismissed without A
 #define HALF_TURN_WAIT_FRAMES 150
+// Frames from the opening wipe that hides the picture to the hiding circle's
+// first step
+#define HALF_TURN_LEAVE_DELAY_FRAMES 1
 #define HALF_TURN_DEBUG_COLUMN 20
 #define HALF_TURN_DEBUG_ROW 5
 // The picture is loaded six rows at a time; the last strip has two
@@ -504,7 +507,7 @@ void StartWipe(WipeState kind) {
     if (f_IsHalfTurnShown == TRUE) {
         if (kind == WIPE_OPENING || kind == WIPE_OPENING_FAST) {
             f_HalfTurnState = HALF_TURN_STATE_LEAVING;
-            f_HalfTurnTimer = -1;
+            f_HalfTurnTimer = -HALF_TURN_LEAVE_DELAY_FRAMES;
         }
     }
     else {
