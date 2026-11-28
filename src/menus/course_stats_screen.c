@@ -95,7 +95,8 @@ typedef s16 CourseStat16;
     (((n) >= DECIMAL_BASE && (n) <= TWO_DIGIT_NUMBER_MAX) || \
         ((n) >= -TWO_DIGIT_NUMBER_MAX && (n) <= -DECIMAL_BASE))
 
-// The arrows beside the statistics that show there are more rows above or below
+// The arrows beside the statistics that show there are more rows above or
+// below. Their images follow the digits', the up arrow's first.
 #define STATS_FIRST_ARROW_IMAGE 16
 #define STATS_ARROW_WIDTH 16
 #define STATS_ARROW_HEIGHT 9
@@ -103,6 +104,11 @@ typedef s16 CourseStat16;
 #define STATS_ARROW_LEFT 32
 #define STATS_UP_ARROW_TOP 144
 #define STATS_DOWN_ARROW_TOP 216
+
+enum StatsArrow {
+    STATS_ARROW_UP,
+    STATS_ARROW_DOWN
+};
 
 // The blinking arrows that DrawBlinkingSideArrows draws either side of a box,
 // from the third image on
@@ -1051,17 +1057,26 @@ void DrawStatsBadgeCount(Gfx **displayListHead) {
 // coordinate on by the edge times its step.
 void DrawStatsScrollArrows(Gfx **displayListHead) {
     Gfx *gfx = *displayListHead;
-    s16 arrowCount = f_FirstShownStat > 0;
-    s16 firstArrow;
+    s16 arrowCount = 0;
+    s16 firstArrow; // The StatsArrow drawn first
     s16 arrowIndex;
     s16 top;
+
+    if (f_FirstShownStat > 0) {
+        arrowCount++;
+    }
 
     if (f_FirstShownStat + STATS_SHOWN_ROW_COUNT < STATS_COUNT) {
         arrowCount++;
     }
 
     if (arrowCount != 0) {
-        firstArrow = arrowCount == 1 && (f_FirstShownStat + STATS_SHOWN_ROW_COUNT < STATS_COUNT);
+        if (arrowCount == 1 && f_FirstShownStat + STATS_SHOWN_ROW_COUNT < STATS_COUNT) {
+            firstArrow = STATS_ARROW_DOWN;
+        }
+        else {
+            firstArrow = STATS_ARROW_UP;
+        }
 
         gDPPipeSync(gfx++);
         gDPPipeSync(gfx++);
@@ -1074,7 +1089,7 @@ void DrawStatsScrollArrows(Gfx **displayListHead) {
         for (arrowIndex = 0; arrowIndex != arrowCount; arrowIndex++) {
             top = (arrowIndex != 0) ? STATS_DOWN_ARROW_TOP : STATS_UP_ARROW_TOP;
             // A lone down arrow
-            if (arrowCount == 1 && firstArrow) {
+            if (arrowCount == 1 && firstArrow == STATS_ARROW_DOWN) {
                 top = STATS_DOWN_ARROW_TOP;
             }
 
