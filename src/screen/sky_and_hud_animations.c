@@ -1889,9 +1889,9 @@ void InitSkyColors(void) {
     ReadEncodedAsset(g_CourseSkyImage, &asset);
     for (i = 0; i != LARGE_PALETTE_COLOR_COUNT; i++) {
         color = CourseSkyColor(i);
-        red = (color >> 11) & SKY_IMAGE_CHANNEL_MAX;
-        green = (color >> 6) & SKY_IMAGE_CHANNEL_MAX;
-        blue = (color >> 1) & SKY_IMAGE_CHANNEL_MAX;
+        red = (color >> RGBA16_RED_SHIFT) & RGBA16_CHANNEL_MASK;
+        green = (color >> RGBA16_GREEN_SHIFT) & RGBA16_CHANNEL_MASK;
+        blue = (color >> RGBA16_BLUE_SHIFT) & RGBA16_CHANNEL_MASK;
         alpha = color & 1;
         if (!alpha) {
             red = ((colors->horizonColor[RED_CHANNEL] * SKY_IMAGE_HORIZON_PARTS) +
@@ -2194,9 +2194,9 @@ Boolean UpdateSkyEditor(void) {
         ReadEncodedAsset(g_CourseSkyImage, &asset);
         for (index = 0; index != LARGE_PALETTE_COLOR_COUNT; index++) {
             color = CourseSkyColor(index);
-            red = (color >> 11) & SKY_IMAGE_CHANNEL_MAX;
-            green = (color >> 6) & SKY_IMAGE_CHANNEL_MAX;
-            blue = (color >> 1) & SKY_IMAGE_CHANNEL_MAX;
+            red = (color >> RGBA16_RED_SHIFT) & RGBA16_CHANNEL_MASK;
+            green = (color >> RGBA16_GREEN_SHIFT) & RGBA16_CHANNEL_MASK;
+            blue = (color >> RGBA16_BLUE_SHIFT) & RGBA16_CHANNEL_MASK;
             alpha = color & 1;
             if (!alpha) {
                 red = ((f_EditedSkyColors->horizonColor[RED_CHANNEL] * SKY_IMAGE_HORIZON_PARTS) +
