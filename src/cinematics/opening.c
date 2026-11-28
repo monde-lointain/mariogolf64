@@ -297,7 +297,7 @@ typedef s32 AmbientSoundChoice;
 // What the sparks are doing
 enum SparksState {
     SPARKS_HIDDEN,
-    SPARKS_STARTING, // Set elsewhere to start the sparks
+    SPARKS_STARTING, // Set by UpdateOpening to start the sparks
     SPARKS_FLYING
 };
 
@@ -1727,7 +1727,7 @@ void UpdateOpening(void) {
                         0xA7
                     );
                     AdvanceOpeningSoundChannel();
-                    f_OpeningSparksState = 1;
+                    f_OpeningSparksState = SPARKS_STARTING;
                     SpawnDrop(f_OpeningShotImpactPoint);
                 }
 
@@ -1827,7 +1827,7 @@ void UpdateOpening(void) {
                 LaunchOpeningBallSimulation(&f_OpeningShotSimulation, 0, &f_OpeningFirstShot);
                 f_OpeningShotState = OPENING_SHOT_FLYING;
                 f_ShotBallScale = 1;
-                f_OpeningSparksState = 1;
+                f_OpeningSparksState = SPARKS_STARTING;
                 f_OpeningSceneFramesLeft = 20;
                 f_OpeningScene++;
                 break;
@@ -1894,7 +1894,7 @@ void UpdateOpening(void) {
                         0xA7
                     );
                     AdvanceOpeningSoundChannel();
-                    f_OpeningSparksState = 1;
+                    f_OpeningSparksState = SPARKS_STARTING;
                     SpawnDrop(f_OpeningShotImpactPoint);
                 }
 
@@ -2037,7 +2037,7 @@ void UpdateOpening(void) {
                         0xA7
                     );
                     AdvanceOpeningSoundChannel();
-                    f_OpeningSparksState = 1;
+                    f_OpeningSparksState = SPARKS_STARTING;
                     SpawnDrop(f_OpeningShotImpactPoint);
                 }
 
@@ -2171,7 +2171,7 @@ void UpdateOpening(void) {
                         0xA7
                     );
                     AdvanceOpeningSoundChannel();
-                    f_OpeningSparksState = 1;
+                    f_OpeningSparksState = SPARKS_STARTING;
                     SpawnDrop(f_OpeningShotImpactPoint);
                 }
 
