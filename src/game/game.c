@@ -190,9 +190,12 @@ static u16 f_FlameGradientTexture[] RCP_ALIGNED = {
 DEFINE_ROM_ARRAY(flame_gradient_texture, f_FlameGradientTexture);
 
 s32 g_HorizonRow = 0;
-// How far BuildHorizonDynamicTextures has scrolled its textures
+// How far BuildHorizonDynamicTextures has scrolled its textures, in the
+// quarter texels that tile sizes take. Both builders end their tiles
+// DYNAMIC_TEXTURE_SIZE quarter texels past where they start, a quarter of the
+// textures' size, but the tiles wrap without clamping, so their ends go unused.
 static s32 f_HorizonTextureScroll = 0;
-// How far BuildDynamicTextures has scrolled its textures
+// How far BuildDynamicTextures has scrolled its textures, in quarter texels
 static s32 f_DynamicTextureScroll = 0;
 // When DrawGame last started, in microseconds
 static u32 f_DrawStartTime = 0;
@@ -1207,10 +1210,10 @@ void BuildHorizonDynamicTextures(Gfx **displayListHead) {
         G_TX_RENDERTILE,
         0,
         f_HorizonTextureScroll,
-        32,
-        f_HorizonTextureScroll + 32
+        DYNAMIC_TEXTURE_SIZE,
+        f_HorizonTextureScroll + DYNAMIC_TEXTURE_SIZE
     );
-    gDPSetTileSize(gfx++, 1, 0, 0, 32, 32);
+    gDPSetTileSize(gfx++, 1, 0, 0, DYNAMIC_TEXTURE_SIZE, DYNAMIC_TEXTURE_SIZE);
     gSPTextureRectangle(
         gfx++,
         0,
@@ -1268,10 +1271,10 @@ void BuildHorizonDynamicTextures(Gfx **displayListHead) {
         G_TX_RENDERTILE,
         f_HorizonTextureScroll,
         f_HorizonTextureScroll,
-        f_HorizonTextureScroll + 32,
-        f_HorizonTextureScroll + 32
+        f_HorizonTextureScroll + DYNAMIC_TEXTURE_SIZE,
+        f_HorizonTextureScroll + DYNAMIC_TEXTURE_SIZE
     );
-    gDPSetTileSize(gfx++, 1, 0, 0, 32, 32);
+    gDPSetTileSize(gfx++, 1, 0, 0, DYNAMIC_TEXTURE_SIZE, DYNAMIC_TEXTURE_SIZE);
     gSPTextureRectangle(
         gfx++,
         0,
@@ -1514,10 +1517,10 @@ void BuildDynamicTextures(Gfx **displayListHead) {
         G_TX_RENDERTILE,
         0,
         f_DynamicTextureScroll,
-        32,
-        f_DynamicTextureScroll + 32
+        DYNAMIC_TEXTURE_SIZE,
+        f_DynamicTextureScroll + DYNAMIC_TEXTURE_SIZE
     );
-    gDPSetTileSize(gfx++, 1, 0, 0, 32, 32);
+    gDPSetTileSize(gfx++, 1, 0, 0, DYNAMIC_TEXTURE_SIZE, DYNAMIC_TEXTURE_SIZE);
     gSPTextureRectangle(
         gfx++,
         0,
@@ -1575,10 +1578,10 @@ void BuildDynamicTextures(Gfx **displayListHead) {
         G_TX_RENDERTILE,
         f_DynamicTextureScroll,
         f_DynamicTextureScroll,
-        f_DynamicTextureScroll + 32,
-        f_DynamicTextureScroll + 32
+        f_DynamicTextureScroll + DYNAMIC_TEXTURE_SIZE,
+        f_DynamicTextureScroll + DYNAMIC_TEXTURE_SIZE
     );
-    gDPSetTileSize(gfx++, 1, 0, 0, 32, 32);
+    gDPSetTileSize(gfx++, 1, 0, 0, DYNAMIC_TEXTURE_SIZE, DYNAMIC_TEXTURE_SIZE);
     gSPTextureRectangle(
         gfx++,
         0,
