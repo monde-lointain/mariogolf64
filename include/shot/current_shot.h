@@ -27,7 +27,9 @@ typedef struct CurrentShot {
     s32 controllerIndex;
     s32 aimCameraDistance; // From the ball along the aim, so negative is behind it
     s32 unusedBeforeAimCameraHeight;
-    s32 aimCameraHeight; // Added to the lower of the ground's and the ball's heights
+    // Added to the higher of the ground's and the ball's heights, so negative is
+    // above them, as course y grows downward
+    s32 aimCameraHeight;
     s32 gaugeFrame; // Frames since the swing gauge started
     CoursePoint targetPoint; // On the ground, the selected club's distance along the heading
     s32 cupDistance; // From GetCupDistance
