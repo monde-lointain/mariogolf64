@@ -43,6 +43,10 @@ typedef struct DepthImage {
 static ColorImage f_ColorImages[COLOR_IMAGE_COUNT_MAX];
 static DepthImage f_DepthImages[DEPTH_IMAGE_COUNT_MAX];
 static SDL_Mutex *f_Lock;
+// The presenter's shown target, which its image can let go of only once
+// the presenter unpins it
+static GfxTarget *f_PinnedTarget;
+static bool f_IsPinnedTargetDropped; // Its image has let go of it
 static uint64_t f_UseCount;
 // The RDP's tasks so far. Each counts itself as it starts, so no image's
 // unwrittenTask, 0 when it's made, matches the task before it's found
@@ -67,6 +71,7 @@ void ReleaseColorImages(void) {
     int i;
 
     SDL_LockMutex(f_Lock);
+    SDL_assert(f_PinnedTarget == NULL);
     for (i = 0; i < COLOR_IMAGE_COUNT_MAX; i++) {
         BackendDestroyTarget(f_ColorImages[i].target);
     }
@@ -225,6 +230,17 @@ static void SyncImageToMemory(ColorImage *image) {
     }
 }
 
+// Destroys a target that its image lets go of, unless the presenter has it
+// pinned, when UnpinShownTarget destroys it instead
+static void DropTarget(GfxTarget *target) {
+    if (target != NULL && target == f_PinnedTarget) {
+        f_IsPinnedTargetDropped = true;
+    }
+    else {
+        BackendDestroyTarget(target);
+    }
+}
+
 // An unused entry, or else the least recently used one, whose drawing goes
 // back to memory first. The caller has flushed the frame, so no draw still
 // waits on the evicted target.
@@ -248,7 +264,7 @@ static ColorImage *FreeColorImage(void) {
         SyncImageToMemory(oldest);
     }
 
-    BackendDestroyTarget(oldest->target);
+    DropTarget(oldest->target);
     SDL_zerop(oldest);
     return oldest;
 }
@@ -279,7 +295,7 @@ static void DropOverlappedImages(const uint8_t *address, uintptr_t size, const C
         if (image != kept &&
             image->address != NULL &&
             DoRangesOverlap(address, size, image->address, ImageByteCount(image))) {
-            BackendDestroyTarget(image->target);
+            DropTarget(image->target);
             SDL_zerop(image);
         }
     }
@@ -296,7 +312,7 @@ static void FitTarget(ColorImage *image, uint16_t height) {
 
     grown = BackendCreateTarget(image->width, height, false);
     BackendCopyTarget(image->target, grown, image->width, image->targetHeight);
-    BackendDestroyTarget(image->target);
+    DropTarget(image->target);
     image->target = grown;
     image->targetHeight = height;
 }
@@ -620,10 +636,12 @@ void SyncColorImagesToMemory(const uint8_t *start, uintptr_t size) {
     SDL_UnlockMutex(f_Lock);
 }
 
-GfxTarget *LockShownTarget(const uint8_t *address, uint16_t *width, uint16_t *height) {
+GfxTarget *PinShownTarget(const uint8_t *address, uint16_t *width, uint16_t *height) {
+    GfxTarget *target = NULL;
     int i;
 
     SDL_LockMutex(f_Lock);
+    SDL_assert(f_PinnedTarget == NULL);
     for (i = 0; i < COLOR_IMAGE_COUNT_MAX; i++) {
         ColorImage *image = &f_ColorImages[i];
 
@@ -633,13 +651,23 @@ GfxTarget *LockShownTarget(const uint8_t *address, uint16_t *width, uint16_t *he
             (image->isMemoryBehind || HashImageMemory(image) == image->memoryHash)) {
             *width = image->width;
             *height = image->height;
-            return image->target;
+            target = image->target;
+            break;
         }
     }
 
-    return NULL;
+    f_PinnedTarget = target;
+    SDL_UnlockMutex(f_Lock);
+    return target;
 }
 
-void UnlockShownTarget(void) {
+void UnpinShownTarget(void) {
+    SDL_LockMutex(f_Lock);
+    if (f_IsPinnedTargetDropped) {
+        BackendDestroyTarget(f_PinnedTarget);
+    }
+
+    f_PinnedTarget = NULL;
+    f_IsPinnedTargetDropped = false;
     SDL_UnlockMutex(f_Lock);
 }
