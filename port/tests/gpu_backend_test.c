@@ -528,7 +528,7 @@ static uint32_t ReadScaledImage(const u16 *image) {
     uint32_t scale = GpuBackendScale();
     uint16_t width;
     uint16_t height;
-    GfxTarget *target = LockShownTarget((const uint8_t *)image, &width, &height);
+    GfxTarget *target = PinShownTarget((const uint8_t *)image, &width, &height);
     SDL_GPUTransferBufferCreateInfo info;
     SDL_GPUTransferBuffer *buffer;
     SDL_GPUTextureRegion region;
@@ -555,7 +555,7 @@ static uint32_t ReadScaledImage(const u16 *image) {
     SDL_DownloadFromGPUTexture(copy, &region, &destination);
     SDL_EndGPUCopyPass(copy);
     fence = SubmitGpuCommandsWithFence(commands);
-    UnlockShownTarget();
+    UnpinShownTarget();
     SDL_WaitForGPUFences(f_Device, true, &fence, 1);
     SDL_ReleaseGPUFence(f_Device, fence);
     SDL_memcpy(f_TargetPixels, SDL_MapGPUTransferBuffer(f_Device, buffer, false), info.size);

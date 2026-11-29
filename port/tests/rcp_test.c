@@ -5,7 +5,10 @@
 
 #include <SDL3/SDL_assert.h>
 #include <SDL3/SDL_endian.h>
+#include <SDL3/SDL_atomic.h>
 #include <SDL3/SDL_stdinc.h>
+#include <SDL3/SDL_thread.h>
+#include <SDL3/SDL_timer.h>
 #include <ultra64.h>
 
 #include "color_images.h"
@@ -26,6 +29,8 @@
 
 // The targets that the double has created and not destroyed
 static int f_LiveTargetCount;
+// Where the last target destroyed was
+static uintptr_t f_DestroyedTarget;
 
 struct GfxTarget {
     uint32_t width;
@@ -65,6 +70,13 @@ static uint16_t f_ShortImage[IMAGE_WIDTH * IMAGE_HEIGHT];
 // A color image of half the rows, whose depth image has as many
 static uint16_t f_HalfImage[IMAGE_WIDTH * (IMAGE_HEIGHT / 2)];
 static uint16_t f_WideImage[IMAGE_WIDTH * IMAGE_HEIGHT];
+// Room for an image and another that starts halfway down it
+static uint16_t f_PinnedImage[IMAGE_WIDTH * IMAGE_HEIGHT * 2];
+static uint16_t f_FittedImage[IMAGE_WIDTH * IMAGE_HEIGHT];
+// As many images of a row as the renderer keeps, so that drawing them all
+// evicts every older image
+#define EVICTING_IMAGE_COUNT 32
+static uint16_t f_EvictingImages[EVICTING_IMAGE_COUNT][IMAGE_WIDTH];
 static Gfx f_DisplayList[256];
 
 GfxTarget *BackendCreateTarget(uint32_t width, uint32_t height, bool isDepth) {
@@ -80,6 +92,7 @@ GfxTarget *BackendCreateTarget(uint32_t width, uint32_t height, bool isDepth) {
 void BackendDestroyTarget(GfxTarget *target) {
     if (target != NULL) {
         f_LiveTargetCount--;
+        f_DestroyedTarget = (uintptr_t)target;
     }
 
     SDL_free(target);
@@ -1553,17 +1566,17 @@ static void TestShownTarget(void) {
     gDPFillRectangle(gfx++, 0, 0, IMAGE_WIDTH - 1, IMAGE_HEIGHT - 1);
     RunList(gfx);
 
-    target = LockShownTarget((const uint8_t *)f_ColorImage, &width, &height);
-    UnlockShownTarget();
+    target = PinShownTarget((const uint8_t *)f_ColorImage, &width, &height);
+    UnpinShownTarget();
     EXPECT(target != NULL && width == IMAGE_WIDTH && height == IMAGE_HEIGHT);
 
     SyncColorImagesToMemory((const uint8_t *)f_ColorImage, sizeof(f_ColorImage));
     f_ColorImage[0] ^= 0xFFFF;
-    target = LockShownTarget((const uint8_t *)f_ColorImage, &width, &height);
-    UnlockShownTarget();
+    target = PinShownTarget((const uint8_t *)f_ColorImage, &width, &height);
+    UnpinShownTarget();
     EXPECT(target == NULL);
-    EXPECT(LockShownTarget((const uint8_t *)f_OtherImage + 2, &width, &height) == NULL);
-    UnlockShownTarget();
+    EXPECT(PinShownTarget((const uint8_t *)f_OtherImage + 2, &width, &height) == NULL);
+    UnpinShownTarget();
 }
 
 // Memory that the CPU fills after the GPU drew there, as when the game loads
@@ -1642,8 +1655,8 @@ static uint16_t FindSmallImageHeight(void) {
     uint16_t width = 0;
     uint16_t height = 0;
 
-    LockShownTarget((const uint8_t *)f_SmallImage, &width, &height);
-    UnlockShownTarget();
+    PinShownTarget((const uint8_t *)f_SmallImage, &width, &height);
+    UnpinShownTarget();
     return height;
 }
 
@@ -1733,9 +1746,9 @@ static void TestImageGrowsInPlace(void) {
     EXPECT(f_Gpu.frameCount == frameCount + 1);
     EXPECT(f_Gpu.passCount == 1);
     EXPECT(f_Gpu.lastWrittenRow == 4 && f_Gpu.writtenRowCount == 12);
-    target = LockShownTarget((const uint8_t *)f_GrowingImage, &width, &height);
+    target = PinShownTarget((const uint8_t *)f_GrowingImage, &width, &height);
     EXPECT(target != NULL && target->height == IMAGE_HEIGHT && height == 16);
-    UnlockShownTarget();
+    UnpinShownTarget();
 }
 
 // Shutting down releases every target, and drawing after it makes new ones
@@ -1822,9 +1835,9 @@ static Gfx *CopyRows(Gfx *gfx, int x, int y, int firstRow, int rowCount) {
 static GfxTarget *FindImageTarget(const void *image) {
     uint16_t width;
     uint16_t height;
-    GfxTarget *target = LockShownTarget(image, &width, &height);
+    GfxTarget *target = PinShownTarget(image, &width, &height);
 
-    UnlockShownTarget();
+    UnpinShownTarget();
     return target;
 }
 
@@ -2603,6 +2616,148 @@ static void TestDepthWritesKeepTheirOrder(void) {
     ExpectDepthFillAt(f_Gpu.draws[pass->firstDraw].firstVertex, 4, 4, 8, 8, 0.0f);
 }
 
+// How long the renderer's thread may take to reach the images while the
+// presenter has the shown target pinned
+#define PIN_WAIT_MS_MAX 2000
+
+static SDL_AtomicInt f_HasFoundPixels;
+
+// Fills the image's first rowCount rows, within a scissor of as many
+static void FillImageRows(uint16_t *image, int rowCount) {
+    Gfx *gfx = f_DisplayList;
+
+    gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, IMAGE_WIDTH, image);
+    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, IMAGE_WIDTH, rowCount);
+    gDPSetCycleType(gfx++, G_CYC_FILL);
+    gDPSetFillColor(gfx++, 0);
+    gDPFillRectangle(gfx++, 0, 0, IMAGE_WIDTH - 1, rowCount - 1);
+    RunList(gfx);
+}
+
+// The renderer's side: looks for pixels among the images, which takes
+// their lock, then says so
+static int SDLCALL FindPlainPixels(void *unused) {
+    uint16_t x;
+    uint16_t y;
+
+    (void)unused;
+    FindPixelsTarget((const uint8_t *)f_PlainTexture, IMAGE_WIDTH, 1, 1, &x, &y);
+    SDL_SetAtomicInt(&f_HasFoundPixels, 1);
+    return 0;
+}
+
+// While the presenter has the shown target pinned, as it does while it
+// waits for the swapchain, the renderer's thread can still reach the images
+static void TestPinLeavesImagesFree(void) {
+    uint16_t width = 0;
+    uint16_t height = 0;
+    SDL_Thread *renderer;
+    int waited;
+
+    FillImageRows(f_PinnedImage, IMAGE_HEIGHT);
+    EXPECT(PinShownTarget((const uint8_t *)f_PinnedImage, &width, &height) != NULL);
+    SDL_SetAtomicInt(&f_HasFoundPixels, 0);
+    renderer = SDL_CreateThread(FindPlainPixels, "renderer", NULL);
+    EXPECT(renderer != NULL);
+    for (waited = 0; waited < PIN_WAIT_MS_MAX && SDL_GetAtomicInt(&f_HasFoundPixels) == 0;
+         waited++) {
+        SDL_Delay(1);
+    }
+
+    EXPECT(SDL_GetAtomicInt(&f_HasFoundPixels) == 1);
+    UnpinShownTarget();
+    SDL_WaitThread(renderer, NULL);
+}
+
+// An image that a new one's memory overlaps lets go of its target, but a
+// pinned target stays until the presenter unpins it
+static void TestPinnedTargetOutlivesItsImage(void) {
+    uint16_t width = 0;
+    uint16_t height = 0;
+    GfxTarget *pinned;
+    int liveCount;
+
+    FillImageRows(f_PinnedImage, IMAGE_HEIGHT);
+    pinned = PinShownTarget((const uint8_t *)f_PinnedImage, &width, &height);
+    EXPECT(pinned != NULL);
+    liveCount = f_LiveTargetCount;
+    FillImageRows(&f_PinnedImage[IMAGE_WIDTH * (IMAGE_HEIGHT / 2)], IMAGE_HEIGHT);
+    EXPECT(f_LiveTargetCount == liveCount + 1);
+    EXPECT(pinned->width == IMAGE_WIDTH && pinned->height == IMAGE_HEIGHT);
+    UnpinShownTarget();
+    EXPECT(f_LiveTargetCount == liveCount);
+    EXPECT(FindImageTarget(f_PinnedImage) == NULL);
+}
+
+// An image that grows past its target's rows moves to a taller target, but
+// a pinned old one stays until the presenter unpins it
+static void TestPinnedTargetOutlivesGrowth(void) {
+    uint16_t width = 0;
+    uint16_t height = 0;
+    GfxTarget *pinned;
+    int liveCount;
+
+    FillImageRows(f_FittedImage, IMAGE_HEIGHT / 4);
+    pinned = PinShownTarget((const uint8_t *)f_FittedImage, &width, &height);
+    EXPECT(pinned != NULL && pinned->height == IMAGE_HEIGHT / 4);
+    liveCount = f_LiveTargetCount;
+    FillImageRows(f_FittedImage, IMAGE_HEIGHT);
+    EXPECT(f_LiveTargetCount == liveCount + 1);
+    EXPECT(pinned->width == IMAGE_WIDTH && pinned->height == IMAGE_HEIGHT / 4);
+    UnpinShownTarget();
+    EXPECT(f_LiveTargetCount == liveCount);
+    EXPECT(FindImageTarget(f_FittedImage) != pinned);
+}
+
+// An image evicted to make room for others lets go of its target, but a
+// pinned target stays until the presenter unpins it
+static void TestPinnedTargetOutlivesEviction(void) {
+    uint16_t width = 0;
+    uint16_t height = 0;
+    int liveCount;
+    int i;
+
+    FillImageRows(f_PinnedImage, IMAGE_HEIGHT);
+    EXPECT(PinShownTarget((const uint8_t *)f_PinnedImage, &width, &height) != NULL);
+    for (i = 0; i < EVICTING_IMAGE_COUNT; i++) {
+        FillImageRows(f_EvictingImages[i], 1);
+    }
+
+    liveCount = f_LiveTargetCount;
+    UnpinShownTarget();
+    EXPECT(f_LiveTargetCount == liveCount - 1);
+    EXPECT(FindImageTarget(f_PinnedImage) == NULL);
+}
+
+// Unpinning a target that its image still holds leaves it to the image
+static void TestUnpinnedTargetStaysWithItsImage(void) {
+    uint16_t width = 0;
+    uint16_t height = 0;
+    GfxTarget *pinned;
+    int liveCount;
+
+    FillImageRows(f_PinnedImage, IMAGE_HEIGHT);
+    liveCount = f_LiveTargetCount;
+    pinned = PinShownTarget((const uint8_t *)f_PinnedImage, &width, &height);
+    UnpinShownTarget();
+    EXPECT(f_LiveTargetCount == liveCount);
+    EXPECT(FindImageTarget(f_PinnedImage) == pinned);
+}
+
+// Once unpinned, a target goes with its image
+static void TestUnpinnedTargetGoesWithItsImage(void) {
+    uint16_t width = 0;
+    uint16_t height = 0;
+    uintptr_t pinned;
+
+    FillImageRows(f_PinnedImage, IMAGE_HEIGHT);
+    pinned = (uintptr_t)PinShownTarget((const uint8_t *)f_PinnedImage, &width, &height);
+    EXPECT(pinned != 0);
+    UnpinShownTarget();
+    FillImageRows(&f_PinnedImage[IMAGE_WIDTH * (IMAGE_HEIGHT / 2)], IMAGE_HEIGHT);
+    EXPECT(f_DestroyedTarget == pinned);
+}
+
 int main(void) {
     static const int16_t depthProjection[4][4] = {
         {1, 0, 0, 0},
@@ -2674,6 +2829,12 @@ int main(void) {
     TestDepthDrawnAfterCopyCopiesNone();
     TestDepthClearCoversCopy();
     TestDepthWritesKeepTheirOrder();
+    TestPinLeavesImagesFree();
+    TestPinnedTargetOutlivesItsImage();
+    TestPinnedTargetOutlivesGrowth();
+    TestPinnedTargetOutlivesEviction();
+    TestUnpinnedTargetStaysWithItsImage();
+    TestUnpinnedTargetGoesWithItsImage();
     TestShutdownReleasesTargets();
     return ReportTestResults("rcp_test");
 }

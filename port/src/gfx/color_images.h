@@ -107,10 +107,12 @@ bool HasUnsyncedColorImage(const uint8_t *start, uintptr_t size);
 void SyncColorImagesToMemory(const uint8_t *start, uintptr_t size);
 
 // The target that shows the image at address, or NULL when the GPU has
-// never drawn it or the CPU has written it since. The images stay locked,
-// so that the target outlives the presenter's use of it on its own thread,
-// until UnlockShownTarget, which must follow either way.
-GfxTarget *LockShownTarget(const uint8_t *address, uint16_t *width, uint16_t *height);
-void UnlockShownTarget(void);
+// never drawn it or the CPU has written it since. The target is pinned, so
+// that it outlives the presenter's use of it on its own thread, until
+// UnpinShownTarget, which must follow either way. The images stay free in
+// between: the renderer can go on drawing, and an image that lets go of a
+// pinned target leaves it to UnpinShownTarget to destroy.
+GfxTarget *PinShownTarget(const uint8_t *address, uint16_t *width, uint16_t *height);
+void UnpinShownTarget(void);
 
 #endif

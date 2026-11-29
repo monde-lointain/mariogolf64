@@ -299,14 +299,14 @@ void PresentFramebuffer(const void *framebuffer, const OverlayShape *shapes, int
     ShownTarget shown;
 
     SDL_assert(f_Device != NULL);
-    // The shown target's lock keeps the renderer from releasing the target
-    // until the blit that reads it is submitted. It's taken before the
-    // command buffer, as the renderer takes it before its own.
+    // The pin keeps the renderer from destroying the shown target until the
+    // blit that reads it is submitted, without holding up the renderer while
+    // the presenter waits for the swapchain
     SDL_zero(shown);
     if (framebuffer != NULL) {
-        shown.target = LockShownTarget(framebuffer, &shown.width, &shown.height);
+        shown.target = PinShownTarget(framebuffer, &shown.width, &shown.height);
         if (shown.target == NULL) {
-            UnlockShownTarget();
+            UnpinShownTarget();
         }
     }
 
@@ -326,7 +326,7 @@ void PresentFramebuffer(const void *framebuffer, const OverlayShape *shapes, int
     }
 
     if (shown.target != NULL) {
-        UnlockShownTarget();
+        UnpinShownTarget();
     }
 }
 
