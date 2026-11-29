@@ -746,6 +746,45 @@ SDL_GPUCommandBuffer *BeginGpuCommands(void) {
     return commands;
 }
 
+SDL_GPUCommandBuffer *BeginSwapchainCommands(
+    SDL_Window *window,
+    SwapchainAcquirer acquire,
+    bool doesAcquireRecord,
+    SDL_GPUTexture **swapchain,
+    Uint32 *width,
+    Uint32 *height
+) {
+    SDL_GPUCommandBuffer *commands;
+    bool isAcquired;
+
+    SDL_assert(acquire != NULL && swapchain != NULL);
+    *swapchain = NULL;
+    if (doesAcquireRecord) {
+        commands = BeginGpuCommands();
+        if (commands == NULL) {
+            return NULL;
+        }
+
+        isAcquired = acquire(commands, window, swapchain, width, height);
+    }
+    else {
+        // SDL's acquire of a command buffer is itself thread-safe
+        commands = SDL_AcquireGPUCommandBuffer(f_Gpu.device);
+        if (commands == NULL) {
+            return NULL;
+        }
+
+        isAcquired = acquire(commands, window, swapchain, width, height);
+        SDL_LockMutex(f_Gpu.recordingLock);
+    }
+
+    if (!isAcquired) {
+        *swapchain = NULL;
+    }
+
+    return commands;
+}
+
 bool SubmitGpuCommands(SDL_GPUCommandBuffer *commands) {
     bool isSubmitted = SDL_SubmitGPUCommandBuffer(commands);
 

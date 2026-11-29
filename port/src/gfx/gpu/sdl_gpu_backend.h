@@ -51,6 +51,29 @@ SDL_GPUShader *CreateGpuShader(
 // start one, and then no thread is held up.
 SDL_GPUCommandBuffer *BeginGpuCommands(void);
 
+// Acquires a window's swapchain texture, as SDL_AcquireGPUSwapchainTexture
+typedef bool(SDLCALL *SwapchainAcquirer)(
+    SDL_GPUCommandBuffer *commands,
+    SDL_Window *window,
+    SDL_GPUTexture **swapchain,
+    Uint32 *width,
+    Uint32 *height
+);
+
+// As BeginGpuCommands, then acquires the window's swapchain texture into
+// the command buffer with acquire, giving NULL for the texture where there
+// is none this time. Where doesAcquireRecord is false, the acquire runs
+// before the recording lock, so that its wait for the display, as Metal's
+// for a drawable, doesn't hold up the other threads' recording.
+SDL_GPUCommandBuffer *BeginSwapchainCommands(
+    SDL_Window *window,
+    SwapchainAcquirer acquire,
+    bool doesAcquireRecord,
+    SDL_GPUTexture **swapchain,
+    Uint32 *width,
+    Uint32 *height
+);
+
 // Submits a command buffer from BeginGpuCommands, giving whether SDL took
 // it, and lets the next thread start one
 bool SubmitGpuCommands(SDL_GPUCommandBuffer *commands);
