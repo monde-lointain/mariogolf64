@@ -5,9 +5,10 @@
  * the frame. The blit clears the bars in the same pass. Shapes such as the
  * touch controls go over it, in a pass of their own.
  *
- * The presenter doesn't wait for the swapchain: when the GPU is still busy
- * with earlier frames, it skips the frame, so that the retraces, which
- * drive the game, keep their pace.
+ * The presenter doesn't wait for the GPU: when it is still busy with
+ * earlier frames, it skips the frame, so that the retraces, which drive the
+ * game, keep their pace. Metal's acquire can still wait for the display to
+ * give back a drawable, which it does outside the renderer's locks.
  */
 
 #include "presenter.h"
@@ -25,6 +26,7 @@ static SDL_Window *f_Window;
 static SDL_GPUTexture *f_MemoryScreen; // The CPU's frames
 static SDL_GPUTransferBuffer *f_Upload;
 static ScreenFit f_Fit;
+static bool f_DoesAcquireRecord;
 
 SDL_Rect FitScreenToWindow(uint32_t windowWidth, uint32_t windowHeight, ScreenFit fit) {
     const uint32_t multiple = SDL_min(windowWidth / SCREEN_WIDTH, windowHeight / SCREEN_HEIGHT);
@@ -98,6 +100,10 @@ void ExpandScreenPixels(const void *pixels, uint32_t count, uint32_t *rgba) {
     }
 }
 
+bool DoesSwapchainAcquireRecord(const char *driver) {
+    return driver == NULL || SDL_strcmp(driver, "metal") != 0;
+}
+
 SDL_GPUPresentMode PickPresentMode(SDL_GPUPresentMode wanted, bool hasMailbox, bool hasImmediate) {
     if (wanted == SDL_GPU_PRESENTMODE_IMMEDIATE && hasImmediate) {
         return SDL_GPU_PRESENTMODE_IMMEDIATE;
@@ -125,6 +131,7 @@ bool InitPresenter(
     f_Device = device;
     f_Window = window;
     f_Fit = fit;
+    f_DoesAcquireRecord = DoesSwapchainAcquireRecord(SDL_GetGPUDeviceDriver(device));
     if (!SDL_ClaimWindowForGPUDevice(device, window)) {
         SDL_Log("Can't show the GPU's frames in the window: %s", SDL_GetError());
         return false;
@@ -310,12 +317,18 @@ void PresentFramebuffer(const void *framebuffer, const OverlayShape *shapes, int
         }
     }
 
-    commands = BeginGpuCommands();
+    commands = BeginSwapchainCommands(
+        f_Window,
+        SDL_AcquireGPUSwapchainTexture,
+        f_DoesAcquireRecord,
+        &swapchain,
+        &width,
+        &height
+    );
     if (commands == NULL) {
         SDL_Log("Can't present: %s", SDL_GetError());
     }
-    else if (!SDL_AcquireGPUSwapchainTexture(commands, f_Window, &swapchain, &width, &height) ||
-        swapchain == NULL) {
+    else if (swapchain == NULL) {
         // Minimized, or the GPU is behind: nothing to show this time
         SubmitGpuCommands(commands);
     }

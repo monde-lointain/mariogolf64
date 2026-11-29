@@ -482,6 +482,16 @@ static void TestPresentModeFallbacks(void) {
     EXPECT(PickPresentMode(immediate, false, false) == vsync);
 }
 
+// Only Metal's swapchain acquire records no commands; the others', and an
+// unknown driver's, are taken to
+static void TestSwapchainAcquireRecording(void) {
+    EXPECT(!DoesSwapchainAcquireRecord("metal"));
+    EXPECT(DoesSwapchainAcquireRecord("vulkan"));
+    EXPECT(DoesSwapchainAcquireRecord("direct3d12"));
+    EXPECT(DoesSwapchainAcquireRecord("metal2"));
+    EXPECT(DoesSwapchainAcquireRecord(NULL));
+}
+
 // Whether a window of 800x600 at x, y shows enough of its top on the
 // displays
 static bool IsShown(int x, int y, const SDL_Rect *displays, int count) {
@@ -537,6 +547,7 @@ int main(void) {
     TestScreenPixels();
     TestReadsScreenWhateverTheCpuReadItAs();
     TestPresentModeFallbacks();
+    TestSwapchainAcquireRecording();
     TestWindowPlaces();
     return ReportTestResults("platform_test");
 }

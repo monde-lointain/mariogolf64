@@ -47,6 +47,12 @@ void ExpandScreenPixels(const void *pixels, uint32_t count, uint32_t *rgba);
 // which every display has
 SDL_GPUPresentMode PickPresentMode(SDL_GPUPresentMode wanted, bool hasMailbox, bool hasImmediate);
 
+// Whether the driver's swapchain acquire records commands, as Vulkan's
+// layout barrier and Direct3D 12's do, so that it must hold the recording
+// lock. Metal's only waits for a drawable; an unknown driver is taken to
+// record.
+bool DoesSwapchainAcquireRecord(const char *driver);
+
 // Readies the window's swapchain on the device, presenting as wanted or
 // as near as the display allows; false, with an error logged, when it
 // can't

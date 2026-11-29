@@ -26,6 +26,8 @@
 // Long enough for a second thread, were it free to, to start recording
 #define RECORDING_WAIT_MS 5
 #define RECORDING_ROUNDS 20
+// How long a thread may take to start recording when nothing holds it up
+#define RECORDING_FREE_MS_MAX 2000
 
 static u16 f_ColorImage[IMAGE_WIDTH * IMAGE_HEIGHT] __attribute__((aligned(64)));
 static u16 f_DepthImage[IMAGE_WIDTH * IMAGE_HEIGHT] __attribute__((aligned(64)));
@@ -993,6 +995,148 @@ static int SDLCALL BeginSecondCommands(void *unused) {
     return commands != NULL && SubmitGpuCommands(commands);
 }
 
+// The presenter's side of the swapchain tests: whether its acquire records,
+// the acquire's wait and the signs of how far it has got
+typedef struct FakePresenter {
+    bool doesAcquireRecord;
+    SDL_Semaphore *swapchainReady; // Lets the acquire go
+    SDL_Semaphore *submitReady; // Lets the presenter submit
+    SDL_AtomicInt isAcquiring;
+    SDL_AtomicInt hasBegun;
+} FakePresenter;
+
+static FakePresenter f_Presenter;
+
+// A swapchain acquire that records nothing and waits, as Metal's does for
+// a drawable, until the test lets it go, then gives no texture
+static bool SDLCALL WaitForFakeSwapchain(
+    SDL_GPUCommandBuffer *commands,
+    SDL_Window *window,
+    SDL_GPUTexture **swapchain,
+    Uint32 *width,
+    Uint32 *height
+) {
+    (void)commands;
+    (void)window;
+    (void)width;
+    (void)height;
+    SDL_SetAtomicInt(&f_Presenter.isAcquiring, 1);
+    SDL_WaitSemaphore(f_Presenter.swapchainReady);
+    *swapchain = NULL;
+    return true;
+}
+
+// Begins the presenter's commands with the fake swapchain, says so, then
+// submits them once the test lets it
+static int SDLCALL PresentToFakeSwapchain(void *unused) {
+    SDL_GPUTexture *swapchain = NULL;
+    Uint32 width = 0;
+    Uint32 height = 0;
+    SDL_GPUCommandBuffer *commands = BeginSwapchainCommands(
+        NULL,
+        WaitForFakeSwapchain,
+        f_Presenter.doesAcquireRecord,
+        &swapchain,
+        &width,
+        &height
+    );
+
+    (void)unused;
+    SDL_SetAtomicInt(&f_Presenter.hasBegun, 1);
+    SDL_WaitSemaphore(f_Presenter.submitReady);
+    return commands != NULL && swapchain == NULL && SubmitGpuCommands(commands);
+}
+
+// Waits up to RECORDING_FREE_MS_MAX for the flag to be set, giving whether
+// it was
+static bool WaitForFlag(SDL_AtomicInt *flag) {
+    int waited;
+
+    for (waited = 0; waited < RECORDING_FREE_MS_MAX && SDL_GetAtomicInt(flag) == 0; waited++) {
+        SDL_Delay(1);
+    }
+
+    return SDL_GetAtomicInt(flag) != 0;
+}
+
+// Starts the presenter's thread with the fake swapchain, and waits until
+// it is in the acquire
+static SDL_Thread *StartFakePresenter(bool doesAcquireRecord) {
+    SDL_Thread *presenter;
+
+    f_Presenter.doesAcquireRecord = doesAcquireRecord;
+    f_Presenter.swapchainReady = SDL_CreateSemaphore(0);
+    f_Presenter.submitReady = SDL_CreateSemaphore(0);
+    SDL_SetAtomicInt(&f_Presenter.isAcquiring, 0);
+    SDL_SetAtomicInt(&f_Presenter.hasBegun, 0);
+    SDL_SetAtomicInt(&f_HasSecondBegun, 0);
+    presenter = SDL_CreateThread(PresentToFakeSwapchain, "presenter", NULL);
+    EXPECT(presenter != NULL);
+    EXPECT(WaitForFlag(&f_Presenter.isAcquiring));
+    return presenter;
+}
+
+// Lets the fake presenter finish, and the renderer's thread after it
+static void FinishFakePresenter(SDL_Thread *presenter, SDL_Thread *renderer) {
+    int hasPresenterSubmitted = 0;
+    int hasRendererSubmitted = 0;
+
+    SDL_SignalSemaphore(f_Presenter.swapchainReady);
+    SDL_SignalSemaphore(f_Presenter.submitReady);
+    SDL_WaitThread(presenter, &hasPresenterSubmitted);
+    SDL_WaitThread(renderer, &hasRendererSubmitted);
+    EXPECT(hasPresenterSubmitted == 1);
+    EXPECT(hasRendererSubmitted == 1);
+    SDL_DestroySemaphore(f_Presenter.swapchainReady);
+    SDL_DestroySemaphore(f_Presenter.submitReady);
+}
+
+// While the presenter waits for a swapchain whose acquire records nothing,
+// as Metal's, the renderer can record; once the presenter has the
+// swapchain, it records alone until it submits
+static void TestUnrecordedSwapchainWaitLeavesRecordingFree(void) {
+    SDL_Thread *presenter = StartFakePresenter(false);
+    SDL_Thread *renderer = SDL_CreateThread(BeginSecondCommands, "renderer", NULL);
+    bool isRendererFree;
+
+    EXPECT(renderer != NULL);
+    isRendererFree = WaitForFlag(&f_HasSecondBegun);
+    EXPECT(isRendererFree);
+    if (!isRendererFree) {
+        FinishFakePresenter(presenter, renderer);
+        return;
+    }
+
+    SDL_WaitThread(renderer, NULL);
+
+    SDL_SetAtomicInt(&f_HasSecondBegun, 0);
+    SDL_SignalSemaphore(f_Presenter.swapchainReady);
+    EXPECT(WaitForFlag(&f_Presenter.hasBegun));
+    renderer = SDL_CreateThread(BeginSecondCommands, "renderer", NULL);
+    EXPECT(renderer != NULL);
+    SDL_Delay(RECORDING_WAIT_MS);
+    EXPECT(SDL_GetAtomicInt(&f_HasSecondBegun) == 0);
+    SDL_SignalSemaphore(f_Presenter.submitReady);
+    SDL_WaitThread(presenter, NULL);
+    SDL_WaitThread(renderer, NULL);
+    EXPECT(SDL_GetAtomicInt(&f_HasSecondBegun) == 1);
+    SDL_DestroySemaphore(f_Presenter.swapchainReady);
+    SDL_DestroySemaphore(f_Presenter.submitReady);
+}
+
+// Where the swapchain acquire records, as Vulkan's does, the renderer waits
+// for the presenter's whole command buffer, acquire and all
+static void TestRecordedSwapchainAcquireHoldsRecording(void) {
+    SDL_Thread *presenter = StartFakePresenter(true);
+    SDL_Thread *renderer = SDL_CreateThread(BeginSecondCommands, "renderer", NULL);
+
+    EXPECT(renderer != NULL);
+    SDL_Delay(RECORDING_WAIT_MS);
+    EXPECT(SDL_GetAtomicInt(&f_HasSecondBegun) == 0);
+    FinishFakePresenter(presenter, renderer);
+    EXPECT(SDL_GetAtomicInt(&f_HasSecondBegun) == 1);
+}
+
 // While one thread records, another that starts a command buffer waits
 // until the first is submitted, with or without a fence
 static void TestOneThreadRecordsAtOnce(void) {
@@ -1409,6 +1553,8 @@ int main(void) {
     TestPerspectiveTexture();
     TestShadeClippedAtTwoEdges();
     TestOneThreadRecordsAtOnce();
+    TestUnrecordedSwapchainWaitLeavesRecordingFree();
+    TestRecordedSwapchainAcquireHoldsRecording();
     ShutdownRdp();
     ShutdownGpuBackend();
 
