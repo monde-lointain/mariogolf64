@@ -425,6 +425,15 @@ mg64_add_port_test(stall_watch_test
     LIBRARIES mg64_platform_headers SDL3::SDL3
 )
 
+# The clock that raises the retraces in real time, with a fake retrace
+mg64_add_port_test(retrace_clock_test
+    SOURCES
+        retrace_clock_test.c
+        "${PROJECT_SOURCE_DIR}/port/src/platform/retrace_clock.c"
+        "${PROJECT_SOURCE_DIR}/port/src/platform/stall_watch.c"
+    LIBRARIES mg64_platform_headers SDL3::SDL3
+)
+
 # The input recorder, and the script lines that it writes
 mg64_add_port_test(input_recorder_test
     SOURCES input_recorder_test.c

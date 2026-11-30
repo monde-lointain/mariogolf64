@@ -1,8 +1,8 @@
 /*
  * The stall watch: finds where a run in real time stalls, so that a
  * player's report of a freeze can say what froze. Either the host reaches a
- * retrace late, as when presenting a frame or the host's other load holds
- * it up, or the game goes without a new frame, as when its own thread is
+ * retrace late, as when the host's other load holds up the retrace clock's
+ * thread, or the game goes without a new frame, as when its own thread is
  * held up while the host's retraces carry on.
  *
  * The game reads its controllers once a frame, every second or third

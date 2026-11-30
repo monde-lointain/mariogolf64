@@ -1,14 +1,16 @@
 /*
- * The presenter. Each retrace it blits one texture to the swapchain: the
+ * The presenter. For the newest retrace it blits one texture to the
+ * swapchain: the
  * renderer's target for the frame buffer, at the renderer's scale, or a
  * texture of the screen's size that it fills from memory when the CPU drew
  * the frame. The blit clears the bars in the same pass. Shapes such as the
  * touch controls go over it, in a pass of their own.
  *
  * The presenter doesn't wait for the GPU: when it is still busy with
- * earlier frames, it skips the frame, so that the retraces, which drive the
- * game, keep their pace. Metal's acquire can still wait for the display to
- * give back a drawable, which it does outside the renderer's locks.
+ * earlier frames, it skips the frame. Metal's acquire can still wait for
+ * the display to give back a drawable, which it does outside the renderer's
+ * locks and off the retrace clock's thread, so that the retraces, which
+ * drive the game, keep their pace either way.
  */
 
 #include "presenter.h"
