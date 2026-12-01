@@ -1,12 +1,15 @@
 # The game's code, the libraries that stand in for the N64's, and the program.
 
 # The game's code, warned about only where a 64-bit host would go wrong: a
-# pointer cut to 32 bits, or a number taken for a pointer
+# pointer cut to 32 bits, or a number taken for a pointer. Clang also stops
+# at any 64-bit value narrowed without a cast, as the trophy's addresses
+# were (issue #30); GCC has no such check.
 add_library(mg64_game_options INTERFACE)
 target_link_libraries(mg64_game_options INTERFACE mg64_headers)
 target_compile_options(mg64_game_options INTERFACE
     -Wpointer-to-int-cast
     -Wint-to-pointer-cast
+    $<$<C_COMPILER_ID:Clang,AppleClang>:-Werror=shorten-64-to-32>
     -Wno-format
     # GCC 14 made these errors, but the game's C89 code relies on them
     -Wno-error=implicit-function-declaration

@@ -118,13 +118,15 @@ add_library(mg64_port_internal INTERFACE)
 target_include_directories(mg64_port_internal INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/src/include")
 target_link_libraries(mg64_port_internal INTERFACE mg64_headers)
 
-# The warnings that the port's own code is held to
+# The warnings that the port's own code is held to, and, under Clang, the
+# error of a 64-bit value narrowed without a cast, as for the game's code
 add_library(mg64_port_warnings INTERFACE)
 target_compile_options(mg64_port_warnings INTERFACE
     -Wall
     -Wextra
     -Wno-unused-parameter
     -Wno-missing-field-initializers
+    $<$<C_COMPILER_ID:Clang,AppleClang>:-Werror=shorten-64-to-32>
 )
 
 add_subdirectory(src)
