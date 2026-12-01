@@ -1791,10 +1791,10 @@ s32 DrawGame(void) {
         }
     }
 
-    f_DrawStartTime = OS_CYCLES_TO_USEC(osGetTime());
+    f_DrawStartTime = (u32)OS_CYCLES_TO_USEC(osGetTime());
     if (IsGameFlagSet(GAME_FLAG_SHOW_AUDIO_CPU_USE)) {
-        PrintDebugPaddedHex(_mus_cpu_last, 20, 10);
-        PrintDebugPaddedHex(_mus_cpu_worst, 20, 11);
+        PrintDebugPaddedHex((u32)_mus_cpu_last, 20, 10);
+        PrintDebugPaddedHex((u32)_mus_cpu_worst, 20, 11);
         MusPrintDmaUsage();
     }
 
@@ -3022,7 +3022,7 @@ s32 DrawGame(void) {
 
     gDPFullSync(g_DisplayListHead++);
     gSPEndDisplayList(g_DisplayListHead++);
-    commandCount = g_DisplayListHead - f_DisplayLists[g_DrawBufferIndex];
+    commandCount = (u32)(g_DisplayListHead - f_DisplayLists[g_DrawBufferIndex]);
     if (commandCount >= DISPLAY_LIST_LENGTH) {
         ReportFailedAssertion("EX", "c:/usgolf64/stage00.c", 2636);
     }
@@ -3051,7 +3051,7 @@ s32 DrawGame(void) {
         }
     }
 
-    f_GfxTaskStartTime = OS_CYCLES_TO_USEC(osGetTime());
+    f_GfxTaskStartTime = (u32)OS_CYCLES_TO_USEC(osGetTime());
 #ifdef AVOID_UB
     RecordDrawnSunPosition();
 #endif
@@ -3247,7 +3247,7 @@ void DrawResetFade(void) {
             NU_GFX_UCODE_F3DEX,
             NU_SC_SWAPBUFFER
         );
-        f_GfxTaskStartTime = OS_CYCLES_TO_USEC(osGetTime());
+        f_GfxTaskStartTime = (u32)OS_CYCLES_TO_USEC(osGetTime());
     }
 
     g_DrawBufferIndex ^= 1;
@@ -3259,7 +3259,7 @@ void UpdateGame(void) {
     InsetViewState *animation;
     u16 *windDirection;
 
-    f_UpdateStartTime = OS_CYCLES_TO_USEC(osGetTime());
+    f_UpdateStartTime = (u32)OS_CYCLES_TO_USEC(osGetTime());
     if (g_Scene == SCENE_GROUND_CAMERA) {
         if (g_ControllerData[0].button & U_CBUTTONS) {
             g_MapCamera.view.eye[AXIS_Z] += MAP_CAMERA_STEP;
@@ -3461,7 +3461,7 @@ void UpdateGame(void) {
         g_Cameras[INSET_CAMERA].view.viewportCenterX * 2;
     g_Viewports[VIEWPORT_INSET + g_DrawBufferIndex].vp.vtrans[1] =
         g_Cameras[INSET_CAMERA].view.viewportCenterY * 2;
-    f_UpdateEndTime = OS_CYCLES_TO_USEC(osGetTime());
+    f_UpdateEndTime = (u32)OS_CYCLES_TO_USEC(osGetTime());
 }
 
 void UpdateOverlays(void) {

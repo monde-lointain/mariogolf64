@@ -18,11 +18,12 @@
 #include "system/compiler.h"
 #include "system/memory_address.h"
 
-// Copies $ra, for the messages that name the caller of a failed call
+// Copies $ra, for the messages that name the caller of a failed call. A
+// native build keeps the low 32 bits of the address, which they print.
 #ifdef __mips__
 #    define GET_RETURN_ADDRESS(variable) __asm__ volatile("addu %0, $31, $0" : "=r"(variable))
 #else
-#    define GET_RETURN_ADDRESS(variable) ((variable) = (uintptr_t)__builtin_return_address(0))
+#    define GET_RETURN_ADDRESS(variable) ((variable) = (u32)(uintptr_t)__builtin_return_address(0))
 #endif
 
 // A block's tag

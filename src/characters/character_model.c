@@ -1320,7 +1320,7 @@ void AnimateCharacterJoints(u32 slotIndex) {
     while (joint->translationKeyCount != END_OF_JOINT_ANIMATIONS);
 
     // The matrices replace the ROM's in the frame data
-    MarkHostOrder(g_CurrentJointMatrices, (matrix - g_CurrentJointMatrices) * sizeof(Mtx));
+    MarkHostOrder(g_CurrentJointMatrices, (u32)((matrix - g_CurrentJointMatrices) * sizeof(Mtx)));
 }
 
 NO_RESULT FreeCharacterSlot(u32 slotIndex) {

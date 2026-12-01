@@ -135,7 +135,7 @@ s32 ReportDivisionError(void) {
 #else
     // Other CPUs give a number for the quotient, so the error stops the game
     // as the N64's exception did
-    returnAddress = (uintptr_t)__builtin_return_address(0);
+    returnAddress = (u32)(uintptr_t)__builtin_return_address(0);
     osSyncPrintf("kDivError %x\n", returnAddress);
     __builtin_trap();
 #endif

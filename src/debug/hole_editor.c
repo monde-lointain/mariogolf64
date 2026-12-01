@@ -3904,7 +3904,7 @@ void WriteHexDumpFile(u32 *words, s32 byteCount, char *fileName) {
     text[1] = '\0';
     AppendText(text);
     sprintf(text, fileName);
-    WriteHostFile(text, cursor - buffer);
+    WriteHostFile(text, (u32)(cursor - buffer));
     FreeMemory(&buffer);
 }
 

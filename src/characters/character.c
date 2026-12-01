@@ -116,7 +116,7 @@ static inline CharacterAnimation *ModelAnimations(const CharacterModel *model) {
                     void * \
                 )FrameDataAddress(slot, (triangle)->loadTextureBlock + LOAD_TEXTURE_BLOCK_OFFSET), \
                 commands, \
-                gfx - commands \
+                (s32)(gfx - commands) \
             ); \
             for ((vertexIndex) = 0; (vertexIndex) < TRIANGLE_VERTEX_COUNT; (vertexIndex)++) { \
                 vertex = (Vtx *) \
@@ -782,7 +782,7 @@ void WriteBallDistances(void) {
     line[1] = '\0';
     AppendDistanceText(line);
     sprintf(line, "pcdist.c");
-    WriteHostFile(line, cursor - source);
+    WriteHostFile(line, (u32)(cursor - source));
     FreeMemory(&source);
 }
 

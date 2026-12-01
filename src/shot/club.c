@@ -3858,7 +3858,7 @@ void WriteClubParameters(void) {
     line[1] = '\0';
     AppendText(line);
     sprintf(line, "clubpara.c");
-    WriteHostFile(line, cursor - source);
+    WriteHostFile(line, (u32)(cursor - source));
     FreeMemory(&source);
 }
 

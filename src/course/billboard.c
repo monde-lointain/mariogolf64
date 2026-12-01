@@ -772,7 +772,7 @@ HostFileResult WriteHostFile(const char *fileName, u32 size) {
         return HOST_FILE_SIZE_TOO_SMALL;
     }
 
-    nameSize = strlen(fileName);
+    nameSize = (u32)strlen(fileName);
     if (nameSize == 0) {
         // "The file name is too short"
         osSyncPrintf("ファイル名が短すぎます");
@@ -805,7 +805,7 @@ HostFileResult ReadHostFile(const char *fileName, u32 *size) {
     char *nameBuffer;
     u32 nameSize;
 
-    nameSize = strlen(fileName);
+    nameSize = (u32)strlen(fileName);
     if (nameSize == 0) {
         osSyncPrintf("ファイル名が短すぎます");
         return HOST_FILE_NAME_TOO_SHORT;

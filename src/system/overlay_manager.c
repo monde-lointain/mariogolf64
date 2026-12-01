@@ -346,8 +346,8 @@ void UnloadOverlay(s32 overlayId) {
         // Clear the code so that stale calls into it fail early
         if (g_IsDebugEnabled && osVirtualToPhysical(overlay->vramStart) < BASE_RDRAM_SIZE) {
             bzero(overlay->vramStart, overlay->textEnd - overlay->vramStart);
-            osWritebackDCache(overlay->vramStart, overlay->textEnd - overlay->vramStart);
-            osInvalICache(overlay->vramStart, overlay->textEnd - overlay->vramStart);
+            osWritebackDCache(overlay->vramStart, (s32)(overlay->textEnd - overlay->vramStart));
+            osInvalICache(overlay->vramStart, (s32)(overlay->textEnd - overlay->vramStart));
         }
     }
 }

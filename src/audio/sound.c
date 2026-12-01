@@ -610,7 +610,7 @@ NO_RESULT UpdateAudio(void) {
     u32 fadeFramesLeft;
     SoundChannel channel;
 
-    audioFrame = MusGetFrameCount();
+    audioFrame = (u32)MusGetFrameCount();
     if (audioFrame == f_LastAudioFrame) {
         osSyncPrintf(
             "Ouch!%d,%d,%d,%d!!!!!!!!!!!!!!!!\n",

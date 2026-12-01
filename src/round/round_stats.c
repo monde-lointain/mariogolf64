@@ -387,7 +387,7 @@ void RecordCourseRound(void) {
     g_Players[0].holeStatus = HOLE_STATUS_PLAYING;
     score = GetNetScoreToPar(COURSE_HOLE_COUNT, 0);
     if (score < courseStats->bestScore) {
-        courseStats->bestScore = score;
+        courseStats->bestScore = (s32)score;
     }
 
     if (courseStats->bestScore < LOWEST_SCORE_TO_PAR) {
@@ -416,7 +416,7 @@ void RecordCourseRound(void) {
         total = RECORD_TOTAL_LIMIT;
     }
 
-    courseStats->strokeTotal = total;
+    courseStats->strokeTotal = (s32)total;
 
     if (courseStats->longestDrive < stats->longestDrive) {
         courseStats->longestDrive = stats->longestDrive;
@@ -470,7 +470,7 @@ void RecordCourseRound(void) {
         total = RECORD_TOTAL_LIMIT;
     }
 
-    courseStats->puttTotal = total;
+    courseStats->puttTotal = (s32)total;
 
     for (holeIndex = 0; holeIndex != COURSE_HOLE_COUNT; holeIndex++) {
         if (g_Players[0].holes[holeIndex].strokeCount <= course->holes[holeIndex].par) {
