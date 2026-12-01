@@ -1,16 +1,18 @@
 /*
  * The presenter. For the newest retrace it blits one texture to the
- * swapchain: the
- * renderer's target for the frame buffer, at the renderer's scale, or a
- * texture of the screen's size that it fills from memory when the CPU drew
- * the frame. The blit clears the bars in the same pass. Shapes such as the
+ * swapchain: the renderer's target for the frame buffer, at the renderer's
+ * scale, or a texture of the screen's size that it fills from memory when
+ * the CPU drew the frame. The blit clears the bars in the same pass. Shapes such as the
  * touch controls go over it, in a pass of their own.
  *
  * The presenter doesn't wait for the GPU: when it is still busy with
  * earlier frames, it skips the frame. Metal's acquire can still wait for
  * the display to give back a drawable, which it does outside the renderer's
  * locks and off the retrace clock's thread, so that the retraces, which
- * drive the game, keep their pace either way.
+ * drive the game, keep their pace either way. It chooses the frame buffer
+ * only once the drawable has come: the game draws in turn to three, so a
+ * wait of a few retraces would otherwise show one that the game had begun
+ * to draw over.
  */
 
 #include "presenter.h"
@@ -300,29 +302,45 @@ static void DrawScreen(
     }
 }
 
-void PresentFramebuffer(const void *framebuffer, const OverlayShape *shapes, int shapeCount) {
+// The frame that the presenter shows, chosen once the display is ready
+typedef struct ChosenFrame {
+    FramebufferChooser choose;
+    const void *framebuffer;
+    ShownTarget shown;
+} ChosenFrame;
+
+// Chooses the frame buffer to show and pins its target. The pin keeps the
+// renderer from destroying the target until the blit that reads it is
+// submitted, without holding up the renderer's recording.
+static void ChooseShownFrame(void *context) {
+    ChosenFrame *frame = context;
+
+    frame->framebuffer = frame->choose();
+    if (frame->framebuffer != NULL) {
+        frame->shown.target =
+            PinShownTarget(frame->framebuffer, &frame->shown.width, &frame->shown.height);
+        if (frame->shown.target == NULL) {
+            UnpinShownTarget();
+        }
+    }
+}
+
+void PresentFramebuffer(FramebufferChooser choose, const OverlayShape *shapes, int shapeCount) {
     SDL_GPUCommandBuffer *commands;
     SDL_GPUTexture *swapchain = NULL;
     Uint32 width = 0;
     Uint32 height = 0;
-    ShownTarget shown;
+    ChosenFrame frame;
 
-    SDL_assert(f_Device != NULL);
-    // The pin keeps the renderer from destroying the shown target until the
-    // blit that reads it is submitted, without holding up the renderer while
-    // the presenter waits for the swapchain
-    SDL_zero(shown);
-    if (framebuffer != NULL) {
-        shown.target = PinShownTarget(framebuffer, &shown.width, &shown.height);
-        if (shown.target == NULL) {
-            UnpinShownTarget();
-        }
-    }
-
+    SDL_assert(f_Device != NULL && choose != NULL);
+    SDL_zero(frame);
+    frame.choose = choose;
     commands = BeginSwapchainCommands(
         f_Window,
         SDL_AcquireGPUSwapchainTexture,
         f_DoesAcquireRecord,
+        ChooseShownFrame,
+        &frame,
         &swapchain,
         &width,
         &height
@@ -335,12 +353,12 @@ void PresentFramebuffer(const void *framebuffer, const OverlayShape *shapes, int
         SubmitGpuCommands(commands);
     }
     else {
-        DrawScreen(commands, swapchain, width, height, framebuffer, &shown);
+        DrawScreen(commands, swapchain, width, height, frame.framebuffer, &frame.shown);
         DrawShapeOverlay(commands, swapchain, width, height, shapes, shapeCount);
         SubmitGpuCommands(commands);
     }
 
-    if (shown.target != NULL) {
+    if (frame.shown.target != NULL) {
         UnpinShownTarget();
     }
 }

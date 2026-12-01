@@ -64,11 +64,15 @@ bool InitPresenter(
 );
 void ShutdownPresenter(void);
 
-// Shows the frame buffer at framebuffer, an address in the N64's memory,
-// or black for NULL, with up to OVERLAY_MAX_SHAPES shapes over it. What the
-// renderer drew there comes from the GPU; what the CPU drew comes from
-// memory.
-void PresentFramebuffer(const void *framebuffer, const OverlayShape *shapes, int shapeCount);
+// Gives the frame buffer to show, an address in the N64's memory, or NULL
+typedef const void *(*FramebufferChooser)(void);
+
+// Shows the frame buffer that choose gives, or black for NULL, with up to
+// OVERLAY_MAX_SHAPES shapes over it. What the renderer drew there comes
+// from the GPU; what the CPU drew comes from memory. choose runs once the
+// display is ready for the frame, so that a slow display shows the newest
+// frame buffer rather than one the game may have begun to draw over.
+void PresentFramebuffer(FramebufferChooser choose, const OverlayShape *shapes, int shapeCount);
 
 // Writes the frame buffer at framebuffer, as the N64 shows it, to a PNG
 // file at path, after bringing its memory up to date with the GPU's

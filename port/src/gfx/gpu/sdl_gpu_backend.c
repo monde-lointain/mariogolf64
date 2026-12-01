@@ -750,6 +750,8 @@ SDL_GPUCommandBuffer *BeginSwapchainCommands(
     SDL_Window *window,
     SwapchainAcquirer acquire,
     bool doesAcquireRecord,
+    SwapchainPreparer prepare,
+    void *context,
     SDL_GPUTexture **swapchain,
     Uint32 *width,
     Uint32 *height
@@ -757,9 +759,10 @@ SDL_GPUCommandBuffer *BeginSwapchainCommands(
     SDL_GPUCommandBuffer *commands;
     bool isAcquired;
 
-    SDL_assert(acquire != NULL && swapchain != NULL);
+    SDL_assert(acquire != NULL && prepare != NULL && swapchain != NULL);
     *swapchain = NULL;
     if (doesAcquireRecord) {
+        prepare(context);
         commands = BeginGpuCommands();
         if (commands == NULL) {
             return NULL;
@@ -775,6 +778,7 @@ SDL_GPUCommandBuffer *BeginSwapchainCommands(
         }
 
         isAcquired = acquire(commands, window, swapchain, width, height);
+        prepare(context);
         SDL_LockMutex(f_Gpu.recordingLock);
     }
 

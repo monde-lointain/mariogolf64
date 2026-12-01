@@ -1002,7 +1002,14 @@ typedef struct FakePresenter {
     SDL_Semaphore *swapchainReady; // Lets the acquire go
     SDL_Semaphore *submitReady; // Lets the presenter submit
     SDL_AtomicInt isAcquiring;
+    SDL_AtomicInt hasAcquired;
     SDL_AtomicInt hasBegun;
+    // What the preparer found, where checksPreparing
+    bool checksPreparing;
+    SDL_AtomicInt preparedCount;
+    SDL_AtomicInt hadAcquiredWhenPrepared;
+    SDL_AtomicInt wasRecordingFreeWhenPrepared;
+    SDL_Thread *checkingRenderer; // Begun while preparing, to see if it waits
 } FakePresenter;
 
 static FakePresenter f_Presenter;
@@ -1022,8 +1029,30 @@ static bool SDLCALL WaitForFakeSwapchain(
     (void)height;
     SDL_SetAtomicInt(&f_Presenter.isAcquiring, 1);
     SDL_WaitSemaphore(f_Presenter.swapchainReady);
+    SDL_SetAtomicInt(&f_Presenter.hasAcquired, 1);
     *swapchain = NULL;
     return true;
+}
+
+static bool WaitForFlag(SDL_AtomicInt *flag);
+
+// Readies the fake presenter's frame, noting how many times, and, where it
+// checks, whether the acquire had finished and whether another thread
+// could begin recording then
+static void PrepareFakeFrame(void *context) {
+    FakePresenter *presenter = context;
+
+    SDL_AddAtomicInt(&presenter->preparedCount, 1);
+    if (!presenter->checksPreparing) {
+        return;
+    }
+
+    SDL_SetAtomicInt(&presenter->hadAcquiredWhenPrepared, SDL_GetAtomicInt(&presenter->hasAcquired));
+    SDL_SetAtomicInt(&f_HasSecondBegun, 0);
+    presenter->checkingRenderer = SDL_CreateThread(BeginSecondCommands, "renderer", NULL);
+    if (presenter->checkingRenderer != NULL && WaitForFlag(&f_HasSecondBegun)) {
+        SDL_SetAtomicInt(&presenter->wasRecordingFreeWhenPrepared, 1);
+    }
 }
 
 // Begins the presenter's commands with the fake swapchain, says so, then
@@ -1036,6 +1065,8 @@ static int SDLCALL PresentToFakeSwapchain(void *unused) {
         NULL,
         WaitForFakeSwapchain,
         f_Presenter.doesAcquireRecord,
+        PrepareFakeFrame,
+        &f_Presenter,
         &swapchain,
         &width,
         &height
@@ -1068,7 +1099,12 @@ static SDL_Thread *StartFakePresenter(bool doesAcquireRecord) {
     f_Presenter.swapchainReady = SDL_CreateSemaphore(0);
     f_Presenter.submitReady = SDL_CreateSemaphore(0);
     SDL_SetAtomicInt(&f_Presenter.isAcquiring, 0);
+    SDL_SetAtomicInt(&f_Presenter.hasAcquired, 0);
     SDL_SetAtomicInt(&f_Presenter.hasBegun, 0);
+    SDL_SetAtomicInt(&f_Presenter.preparedCount, 0);
+    SDL_SetAtomicInt(&f_Presenter.hadAcquiredWhenPrepared, -1);
+    SDL_SetAtomicInt(&f_Presenter.wasRecordingFreeWhenPrepared, 0);
+    f_Presenter.checkingRenderer = NULL;
     SDL_SetAtomicInt(&f_HasSecondBegun, 0);
     presenter = SDL_CreateThread(PresentToFakeSwapchain, "presenter", NULL);
     EXPECT(presenter != NULL);
@@ -1122,6 +1158,47 @@ static void TestUnrecordedSwapchainWaitLeavesRecordingFree(void) {
     EXPECT(SDL_GetAtomicInt(&f_HasSecondBegun) == 1);
     SDL_DestroySemaphore(f_Presenter.swapchainReady);
     SDL_DestroySemaphore(f_Presenter.submitReady);
+}
+
+// Runs the fake presenter to its submit with the preparer checking, and
+// gives whether it submitted
+static bool PresentWithCheckedPreparer(bool doesAcquireRecord) {
+    SDL_Thread *presenter;
+    int hasSubmitted = 0;
+
+    f_Presenter.checksPreparing = true;
+    presenter = StartFakePresenter(doesAcquireRecord);
+    SDL_SignalSemaphore(f_Presenter.swapchainReady);
+    EXPECT(WaitForFlag(&f_Presenter.hasBegun));
+    SDL_SignalSemaphore(f_Presenter.submitReady);
+    SDL_WaitThread(presenter, &hasSubmitted);
+    if (f_Presenter.checkingRenderer != NULL) {
+        SDL_WaitThread(f_Presenter.checkingRenderer, NULL);
+    }
+
+    f_Presenter.checksPreparing = false;
+    SDL_DestroySemaphore(f_Presenter.swapchainReady);
+    SDL_DestroySemaphore(f_Presenter.submitReady);
+    return hasSubmitted == 1;
+}
+
+// Where the acquire records nothing, as Metal's, the presenter readies its
+// frame once the drawable has come, so that the frame is the newest, and
+// before the recording lock, which the renderer takes before the images'
+static void TestUnrecordedSwapchainPreparesAfterAcquire(void) {
+    EXPECT(PresentWithCheckedPreparer(false));
+    EXPECT(SDL_GetAtomicInt(&f_Presenter.preparedCount) == 1);
+    EXPECT(SDL_GetAtomicInt(&f_Presenter.hadAcquiredWhenPrepared) == 1);
+    EXPECT(SDL_GetAtomicInt(&f_Presenter.wasRecordingFreeWhenPrepared) == 1);
+}
+
+// Where the acquire records, as Vulkan's, it runs under the recording lock,
+// so the presenter readies its frame before either
+static void TestRecordedSwapchainPreparesBeforeRecording(void) {
+    EXPECT(PresentWithCheckedPreparer(true));
+    EXPECT(SDL_GetAtomicInt(&f_Presenter.preparedCount) == 1);
+    EXPECT(SDL_GetAtomicInt(&f_Presenter.hadAcquiredWhenPrepared) == 0);
+    EXPECT(SDL_GetAtomicInt(&f_Presenter.wasRecordingFreeWhenPrepared) == 1);
 }
 
 // Where the swapchain acquire records, as Vulkan's does, the renderer waits
@@ -1555,6 +1632,8 @@ int main(void) {
     TestOneThreadRecordsAtOnce();
     TestUnrecordedSwapchainWaitLeavesRecordingFree();
     TestRecordedSwapchainAcquireHoldsRecording();
+    TestUnrecordedSwapchainPreparesAfterAcquire();
+    TestRecordedSwapchainPreparesBeforeRecording();
     ShutdownRdp();
     ShutdownGpuBackend();
 
