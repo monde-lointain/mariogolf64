@@ -844,6 +844,20 @@ static void TestPrimitiveDepthMatchesVertexDepth(void) {
     ExpectVertexDepths(3, vertexDepth);
 }
 
+// The farthest primitive depth, 0x7FFF, lies a little past G_MAXZ * 32, the
+// far plane, where the GPU would clip what it draws; it stays at the plane
+static void TestFarthestPrimitiveDepthStaysAtFarPlane(void) {
+    Gfx *gfx = BeginTriangles(f_DisplayList, G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH);
+
+    ResetCapture();
+    gfx = SourceDepth(gfx, G_ZS_PRIM);
+    gDPSetPrimDepth(gfx++, 0x7FFF, 0);
+    gSPVertex(gfx++, f_Triangle, 3, 0);
+    gSP1Triangle(gfx++, 0, 1, 2, 0);
+    RunList(gfx);
+    ExpectVertexDepths(3, 1.0);
+}
+
 // Fills the other image in the fill cycle, as a color image, from left,
 // top to right, bottom in pixels, within a scissor scissorRight wide, with
 // the depth image elsewhere; then draws a triangle that tests depth against
@@ -1266,6 +1280,9 @@ static void TestN64Addresses(void) {
     // Past the N64's 8 MB, it wraps into RDRAM rather than giving the raw
     // address, which as a host's pointer crashes
     EXPECT(ResolveRcpAddress(&memory, 0x8081DE30) == &osPcRdram[0x01DE30]);
+    EXPECT(ResolveRcpAddress(&memory, 0x807FFFFF) == &osPcRdram[0x7FFFFF]);
+    EXPECT(ResolveRcpAddress(&memory, 0x80800000) == &osPcRdram[0]);
+    EXPECT(ResolveRcpAddress(&memory, 0x80C00010) == &osPcRdram[0x400010]);
 }
 
 static void TestRomOrderList(void) {
@@ -2615,6 +2632,7 @@ int main(void) {
     TestDepthSources();
     TestTrianglesWithoutDepthTakePrimitives();
     TestPrimitiveDepthMatchesVertexDepth();
+    TestFarthestPrimitiveDepthStaysAtFarPlane();
     TestColorFillClearsLaterDepth();
     TestDepthClearNotesHoldFour();
     TestDepthClearOutlastsColorFill();
