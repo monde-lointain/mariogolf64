@@ -48,6 +48,14 @@ uint8_t *LoadNamedRomImage(const char *path, const char *name, size_t *size);
 // counts, so that the player hears what's wrong with it.
 int FindRomPlace(const char *const *places, int count);
 
+// The folder that the player sees the program in, ending in its separator,
+// to be released with SDL_free, or NULL when base is. It's base, the
+// program's own folder, except in an AppImage, which mounts itself while it
+// runs: there it's the folder of the AppImage's file. image and mount are
+// the environment's APPIMAGE and APPDIR, or NULL. Programs that an AppImage
+// starts inherit both, so they count only when base is inside mount.
+char *FindProgramFolder(const char *base, const char *image, const char *mount);
+
 // Where the port keeps its copy of the player's ROM: a path, to be released
 // with SDL_free, or NULL with SDL_GetError saying why there's none
 char *FindStoredRomPath(void);

@@ -200,6 +200,42 @@ static void TestFindsRomPlace(void) {
     (void)SDL_RemovePath(second);
 }
 
+static void ExpectProgramFolder(
+    const char *base, const char *image, const char *mount, const char *expected
+) {
+    char *folder = FindProgramFolder(base, image, mount);
+
+    EXPECT(folder != NULL);
+    if (folder != NULL) {
+        EXPECT_STRING(folder, expected);
+    }
+
+    SDL_free(folder);
+}
+
+// The ROM is looked for beside the file that the player started, which an
+// AppImage's own folder isn't
+static void TestFindsProgramFolder(void) {
+    const char *const mount = "/tmp/.mount_mario";
+    const char *const inside = "/tmp/.mount_mario/usr/bin/";
+
+    ExpectProgramFolder("/opt/golf/", NULL, NULL, "/opt/golf/");
+    ExpectProgramFolder(inside, "/home/a/Golf.AppImage", mount, "/home/a/");
+    ExpectProgramFolder(inside, "/Golf.AppImage", mount, "/");
+    ExpectProgramFolder(inside, "/home/a/Golf.AppImage", "/tmp/.mount_mario/", "/home/a/");
+    // Started by another AppImage, whose variables it inherits
+    ExpectProgramFolder("/opt/golf/", "/home/a/Terminal.AppImage", mount, "/opt/golf/");
+    ExpectProgramFolder(
+        "/tmp/.mount_mario2/", "/home/a/Terminal.AppImage", mount, "/tmp/.mount_mario2/"
+    );
+    // Variables that say nothing
+    ExpectProgramFolder(inside, NULL, mount, inside);
+    ExpectProgramFolder(inside, "/home/a/Golf.AppImage", NULL, inside);
+    ExpectProgramFolder(inside, "/home/a/Golf.AppImage", "", inside);
+    ExpectProgramFolder(inside, "Golf.AppImage", mount, inside);
+    EXPECT(FindProgramFolder(NULL, "/home/a/Golf.AppImage", mount) == NULL);
+}
+
 // A copy of the player's ROM is written whole, over any copy before it,
 // and leaves nothing behind where it can't be written
 static void TestStoresRomImage(void) {
@@ -535,6 +571,7 @@ int main(void) {
     TestRomChecksum();
     TestRomRejections();
     TestFindsRomPlace();
+    TestFindsProgramFolder();
     TestStoresRomImage();
     TestScriptedFrames();
     TestRecordsReadFrames();

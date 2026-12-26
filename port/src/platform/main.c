@@ -138,7 +138,7 @@ static void LoadSettings(Options *options) {
 // with SDL_GetError saying why when there's none to play, and isMissing
 // when there was none to try.
 static uint8_t *LoadPlayersRom(const Options *options, size_t *size, bool *isMissing) {
-    const char *base = SDL_GetBasePath();
+    char *folder;
     char *places[3] = {NULL, NULL, NULL};
     uint8_t *rom = NULL;
     int found;
@@ -149,10 +149,12 @@ static uint8_t *LoadPlayersRom(const Options *options, size_t *size, bool *isMis
         return LoadRomImage(options->romPath, size);
     }
 
-    if (base == NULL || SDL_asprintf(&places[0], "%s%s", base, DEFAULT_ROM_NAME) < 0) {
+    folder = FindProgramFolder(SDL_GetBasePath(), SDL_getenv("APPIMAGE"), SDL_getenv("APPDIR"));
+    if (folder == NULL || SDL_asprintf(&places[0], "%s%s", folder, DEFAULT_ROM_NAME) < 0) {
         places[0] = NULL;
     }
 
+    SDL_free(folder);
     places[1] = SDL_strdup(DEFAULT_ROM_NAME);
     places[2] = FindStoredRomPath();
     found = FindRomPlace((const char *const *)places, (int)SDL_arraysize(places));

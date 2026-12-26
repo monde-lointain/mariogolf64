@@ -168,6 +168,32 @@ int FindRomPlace(const char *const *places, int count) {
     return ROM_PLACE_NONE;
 }
 
+// Whether path is inside folder, which may end in its separator
+static bool IsInsideFolder(const char *path, const char *folder) {
+    size_t length = SDL_strlen(folder);
+
+    while (length > 0 && folder[length - 1] == '/') {
+        length--;
+    }
+
+    return length > 0 && SDL_strncmp(path, folder, length) == 0 && path[length] == '/';
+}
+
+char *FindProgramFolder(const char *base, const char *image, const char *mount) {
+    const char *name;
+
+    if (base == NULL) {
+        return NULL;
+    }
+
+    name = (image != NULL) ? SDL_strrchr(image, '/') : NULL;
+    if (name == NULL || mount == NULL || !IsInsideFolder(base, mount)) {
+        return SDL_strdup(base);
+    }
+
+    return SDL_strndup(image, (size_t)(name + 1 - image));
+}
+
 char *FindStoredRomPath(void) {
     char *directory = SDL_GetPrefPath(STORE_ORGANIZATION, STORE_APPLICATION);
     char *path = NULL;
