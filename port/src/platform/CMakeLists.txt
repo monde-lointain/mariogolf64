@@ -19,6 +19,7 @@ add_library(mg64_platform STATIC
     presenter.c
     rom_image.c
     save_memory.c
+    retrace_clock.c
     stall_watch.c
     touch_controls.c
     window_place.c

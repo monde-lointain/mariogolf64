@@ -47,6 +47,7 @@
 #include "port/os_host.h"
 #include "presenter.h"
 #include "rcp.h"
+#include "retrace_clock.h"
 #include "rom_image.h"
 #include "rsp.h"
 #include "save_memory.h"
@@ -60,8 +61,6 @@
 #define DEFAULT_ROM_NAME "baserom.us.z64"
 #define WINDOW_SCALE 3
 #define RETRACES_PER_SECOND 60
-// Retraces behind before the clock gives up catching up, after a stall
-#define MAX_LATE_RETRACES 4
 #define HALT_TIMEOUT_MS 2000
 // How often a paused window shows its frame again
 #define PAUSED_REDRAW_MS 100
@@ -631,75 +630,63 @@ static void WaitWhileUnfocused(void) {
     SDL_Log("Resumed at game frame %ld", CountGameFrames());
 }
 
-// Raises the retraces at their own pace, whatever the display's rate. After
-// a stall the clock starts afresh rather than rush the game to catch up. In
-// lockstep, each retrace instead waits for the game to finish with it, so
-// that the game sees every one, wherever the host is slow, and the next
-// follows at once: what the game computes doesn't depend on the clock, which
-// only its debugging meters read. A run in real time logs its stalls, and
-// pauses, if the settings say so, while the window is unfocused. Returns the
-// retraces raised.
-static long RunRetraces(long frameLimit, long gameFrameLimit, bool isLockstep) {
-    const Uint64 period = SDL_NS_PER_SECOND / RETRACES_PER_SECOND;
-    Uint64 next = SDL_GetTicksNS();
+// Raises the retraces in lockstep: each waits for the game to finish with
+// it, so that the game sees every one, wherever the host is slow, and the
+// next follows at once. What the game computes doesn't depend on the clock,
+// which only its debugging meters read. Returns the retraces raised.
+static long RunRetracesInLockstep(long frameLimit, long gameFrameLimit) {
     long frameCount = 0;
-    StallWatch stallWatch;
 
     // The game boots to its first wait before the first retrace, so that it
     // sees that retrace however long the host takes to get to it
-    if (isLockstep) {
-        (void)AwaitGameInLockstep(LOCKSTEP_BOOT, PollQuitEvents);
-    }
-
-    StartStallWatch(&stallWatch, next, CountGameFrames());
-
-    while (!f_IsQuitting &&
+    (void)AwaitGameInLockstep(LOCKSTEP_BOOT, PollQuitEvents);
+    while (!PollQuitEvents() &&
         (frameLimit == 0 || frameCount < frameLimit) &&
         (gameFrameLimit == 0 || CountGameFrames() < gameFrameLimit)) {
-        SDL_Event event;
-        Uint64 now;
-        long gameFrame;
-
-        while (SDL_PollEvent(&event)) {
-            HandleEvent(&event);
-        }
-
-        if (!isLockstep && f_IsUnfocused && f_Config.pausesWhenUnfocused) {
-            WaitWhileUnfocused();
-            next = SDL_GetTicksNS();
-            StartStallWatch(&stallWatch, next, CountGameFrames());
-            continue;
-        }
-
         UpdateControllers();
-
         f_ShownFramebuffer = PcRaiseRetrace();
-        if (isLockstep) {
-            (void)AwaitGameInLockstep(frameCount, PollQuitEvents);
-        }
-
+        (void)AwaitGameInLockstep(frameCount, PollQuitEvents);
         if (f_Window != NULL) {
             PresentShownFrame();
         }
 
         frameCount++;
-        if (isLockstep) {
-            continue;
-        }
-
-        now = SDL_GetTicksNS();
-        gameFrame = CountGameFrames();
-        ReportStalls(WatchRetrace(&stallWatch, now, gameFrame), frameCount, gameFrame);
-        next += period;
-        if (now < next) {
-            SDL_DelayPrecise(next - now);
-        }
-        else if (now - next > period * MAX_LATE_RETRACES) {
-            next = now;
-        }
     }
 
     return frameCount;
+}
+
+// Raises the retraces in real time, at their own pace whatever the
+// display's, on the retrace clock's thread. This thread, the window's,
+// handles the events, reads the controllers and shows the newest retrace's
+// frame, waiting as long as the display takes to give it a drawable, which
+// then holds up only what it shows. Pauses, if the settings say so, while
+// the window is unfocused. Returns the retraces raised.
+static long RunRetracesInRealTime(long frameLimit, long gameFrameLimit) {
+    static const RetraceHooks hooks = {PcRaiseRetrace, CountGameFrames, ReportStalls};
+    const Uint64 period = SDL_NS_PER_SECOND / RETRACES_PER_SECOND;
+    long seenCount = 0;
+
+    if (!StartRetraceClock(&hooks, period, frameLimit, gameFrameLimit)) {
+        SDL_Log("Can't start the retraces: %s", SDL_GetError());
+        return 0;
+    }
+
+    while (!PollQuitEvents() && !HasRetraceClockFinished()) {
+        if (f_IsUnfocused && f_Config.pausesWhenUnfocused) {
+            PauseRetraceClock();
+            WaitWhileUnfocused();
+            ResumeRetraceClock();
+            continue;
+        }
+
+        UpdateControllers();
+        if (AwaitNewRetrace(&seenCount, &f_ShownFramebuffer, period) && f_Window != NULL) {
+            PresentShownFrame();
+        }
+    }
+
+    return StopRetraceClock(&f_ShownFramebuffer);
 }
 
 // --- Ending ---
@@ -963,7 +950,9 @@ int main(int argc, char *argv[]) {
     FillGameRomArrays();
     PcInitOs();
     PcBootNuSystem();
-    frames = RunRetraces(options.frameLimit, options.gameFrameLimit, options.isHeadless);
+    frames = options.isHeadless ?
+        RunRetracesInLockstep(options.frameLimit, options.gameFrameLimit) :
+        RunRetracesInRealTime(options.frameLimit, options.gameFrameLimit);
     gameFrames = CountGameFrames();
     isFinished = HasRunReachedLimit(&options, frames, gameFrames);
     if (!isFinished) {
