@@ -19,6 +19,7 @@
 #define SCREEN_WIDTH_FOR_TEST 320
 #define SCREEN_HEIGHT_FOR_TEST 240
 #define FAKE_ROM_SIZE 0x1000
+#define IDLE_WAIT_MS 100
 
 // The depth buffer that NuSystem moves, which game.h declares for the game
 extern u16 *g_DepthBuffer;
@@ -301,16 +302,13 @@ int main(int argc, char **argv) {
     PcInitOs();
     PcInsertCartridge(f_Rom, sizeof(f_Rom));
     PcBootNuSystem();
-    // Raises only the retraces that the test asks for, so that it knows
-    // how many have passed. A software interrupt now and then wakes a wait
-    // that began after the retrace that it waited for.
+    // Raises only the retraces that the test asks for, so that it knows how
+    // many have passed, and each only once every thread waits, so that they
+    // have all done with the last, however busy the host is
     while (!SDL_WaitSemaphoreTimeout(f_TestDone, 1)) {
-        if (SDL_GetAtomicInt(&f_RetracesWanted) > 0) {
+        if (PcWaitForIdleCpu(IDLE_WAIT_MS) && SDL_GetAtomicInt(&f_RetracesWanted) > 0) {
             SDL_AddAtomicInt(&f_RetracesWanted, -1);
             PcRaiseRetrace();
-        }
-        else {
-            PcRaiseEvent(OS_EVENT_SW1);
         }
     }
 
