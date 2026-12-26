@@ -47,6 +47,9 @@ bool StartRetraceClock(
 // framebuffer, and tells so.
 bool AwaitNewRetrace(long *seenCount, const void **shown, Uint64 timeoutNs);
 
+// The newest retrace's framebuffer, while the clock runs
+const void *ReadNewestRetraceFramebuffer(void);
+
 // Stops raising retraces until ResumeRetraceClock; the retrace being raised
 // finishes first
 void PauseRetraceClock(void);

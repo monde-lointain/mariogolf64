@@ -181,6 +181,15 @@ bool AwaitNewRetrace(long *seenCount, const void **shown, Uint64 timeoutNs) {
     return isNew;
 }
 
+const void *ReadNewestRetraceFramebuffer(void) {
+    const void *shown;
+
+    SDL_LockMutex(f_Lock);
+    shown = f_Shown;
+    SDL_UnlockMutex(f_Lock);
+    return shown;
+}
+
 void PauseRetraceClock(void) {
     SDL_LockMutex(f_Lock);
     f_IsPaused = true;

@@ -60,15 +60,23 @@ typedef bool(SDLCALL *SwapchainAcquirer)(
     Uint32 *height
 );
 
+// Readies what a swapchain's commands will draw, given its context
+typedef void (*SwapchainPreparer)(void *context);
+
 // As BeginGpuCommands, then acquires the window's swapchain texture into
 // the command buffer with acquire, giving NULL for the texture where there
 // is none this time. Where doesAcquireRecord is false, the acquire runs
 // before the recording lock, so that its wait for the display, as Metal's
-// for a drawable, doesn't hold up the other threads' recording.
+// for a drawable, doesn't hold up the other threads' recording. prepare
+// runs once, as late as it can before the recording lock: after that
+// acquire, so that what it readies is as new as the drawable. Where this
+// gives NULL, prepare may not have run.
 SDL_GPUCommandBuffer *BeginSwapchainCommands(
     SDL_Window *window,
     SwapchainAcquirer acquire,
     bool doesAcquireRecord,
+    SwapchainPreparer prepare,
+    void *context,
     SDL_GPUTexture **swapchain,
     Uint32 *width,
     Uint32 *height

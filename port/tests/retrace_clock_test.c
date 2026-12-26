@@ -261,6 +261,36 @@ static void TestStopEndsRetraces(void) {
     EXPECT(stopped == SDL_GetAtomicInt(&f_RaisedCount));
 }
 
+// The reader gives the framebuffer of the newest retrace raised: the
+// second's while the third is held, then the third's
+static void TestReaderGivesNewestFramebuffer(void) {
+    const Uint64 start = SDL_GetTicksNS();
+    const void *shown = NULL;
+    bool isHolding;
+
+    f_HeldRetraceGo = SDL_CreateSemaphore(0);
+    SDL_SetAtomicInt(&f_RaisedCount, 0);
+    SDL_SetAtomicInt(&f_SlowRetrace, 0);
+    SDL_SetAtomicInt(&f_IsHolding, 0);
+    SDL_SetAtomicInt(&f_HeldRetrace, 3);
+    EXPECT(StartRetraceClock(&f_Hooks, PERIOD_NS, 3, 0));
+    while (SDL_GetAtomicInt(&f_IsHolding) == 0 && SDL_GetTicksNS() - start < PROMPT_NS) {
+        SDL_Delay(1);
+    }
+
+    isHolding = SDL_GetAtomicInt(&f_IsHolding) != 0;
+    EXPECT(isHolding);
+    if (isHolding) {
+        EXPECT(ReadNewestRetraceFramebuffer() == &f_Framebuffers[2]);
+    }
+
+    SDL_SignalSemaphore(f_HeldRetraceGo);
+    EXPECT(AwaitFinish());
+    EXPECT(ReadNewestRetraceFramebuffer() == &f_Framebuffers[3 % FRAMEBUFFER_COUNT]);
+    (void)StopRetraceClock(&shown);
+    SDL_DestroySemaphore(f_HeldRetraceGo);
+}
+
 int main(void) {
     TestNextRetraceTime();
     TestRetracesGoOnWhileWindowWaits();
@@ -272,5 +302,6 @@ int main(void) {
     TestRetraceLimitFinishes();
     TestGameFrameLimitFinishes();
     TestStopEndsRetraces();
+    TestReaderGivesNewestFramebuffer();
     return ReportTestResults("retrace_clock_test");
 }

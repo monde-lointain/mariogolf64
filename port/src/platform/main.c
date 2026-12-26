@@ -528,11 +528,23 @@ static bool IsTouchpad(SDL_TouchID touch) {
     return type == SDL_TOUCH_DEVICE_INDIRECT_ABSOLUTE || type == SDL_TOUCH_DEVICE_INDIRECT_RELATIVE;
 }
 
-// Shows the frame that the game last gave, with the touch controls over it
-static void PresentShownFrame(void) {
+// Gives the frame buffer that the last retrace raised here showed
+static const void *GiveShownFramebuffer(void) {
+    return f_ShownFramebuffer;
+}
+
+// Gives the frame buffer that the retrace clock's newest retrace showed,
+// and keeps it as the one shown
+static const void *ChooseNewestFramebuffer(void) {
+    f_ShownFramebuffer = ReadNewestRetraceFramebuffer();
+    return f_ShownFramebuffer;
+}
+
+// Shows the frame buffer that choose gives, with the touch controls over it
+static void PresentShownFrame(FramebufferChooser choose) {
     OverlayShape shapes[OVERLAY_MAX_SHAPES];
 
-    PresentFramebuffer(f_ShownFramebuffer, shapes, DescribeShownTouchControls(shapes));
+    PresentFramebuffer(choose, shapes, DescribeShownTouchControls(shapes));
 }
 
 static void HandleEvent(const SDL_Event *event) {
@@ -624,7 +636,7 @@ static void WaitWhileUnfocused(void) {
             HandleEvent(&event);
         }
 
-        PresentShownFrame();
+        PresentShownFrame(ChooseNewestFramebuffer);
     }
 
     SDL_Log("Resumed at game frame %ld", CountGameFrames());
@@ -647,7 +659,7 @@ static long RunRetracesInLockstep(long frameLimit, long gameFrameLimit) {
         f_ShownFramebuffer = PcRaiseRetrace();
         (void)AwaitGameInLockstep(frameCount, PollQuitEvents);
         if (f_Window != NULL) {
-            PresentShownFrame();
+            PresentShownFrame(GiveShownFramebuffer);
         }
 
         frameCount++;
@@ -682,7 +694,7 @@ static long RunRetracesInRealTime(long frameLimit, long gameFrameLimit) {
 
         UpdateControllers();
         if (AwaitNewRetrace(&seenCount, &f_ShownFramebuffer, period) && f_Window != NULL) {
-            PresentShownFrame();
+            PresentShownFrame(ChooseNewestFramebuffer);
         }
     }
 
