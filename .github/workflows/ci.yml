@@ -3,7 +3,8 @@
 # CONTRIBUTING.md lists them: the format and the Python tools, every object
 # that needs no file from the ROM, and the PC port, whose tests make ROMs of
 # their own. The packages that each job installs are the ones that the
-# build guides in docs/building/ install.
+# build guides in docs/building/ install. The port's jobs also keep a
+# playable package for each system, which holds nothing from the ROM.
 
 name: CI
 
@@ -133,6 +134,63 @@ jobs:
           # themselves
           SDL_AUDIO_DRIVER: dummy
         run: cmake --workflow --preset ${{ matrix.preset }}
+
+      # The packages go up as they are, not zipped again
+      - name: Keep the Windows package
+        if: matrix.preset == 'windows-mingw'
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/pc/windows-mingw/mariogolf64-*.zip
+          archive: false
+          if-no-files-found: error
+
+  appimage:
+    name: Linux AppImage
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the container
+        run: docker build --tag mg64-appimage port/packaging
+
+      - name: Configure, build, test, and pack
+        run: |
+          docker run --rm --env SDL_AUDIO_DRIVER=dummy \
+            --volume "$PWD:$PWD" --workdir "$PWD" mg64-appimage \
+            cmake --workflow --preset linux-appimage
+
+      - name: Keep the AppImage
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/pc/linux-appimage/mariogolf64-*.AppImage
+          archive: false
+          if-no-files-found: error
+
+  android:
+    name: Android app
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the build's tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            cmake ninja-build glslang-tools python3
+
+      # The runner has the Android SDK, and several NDKs and Javas
+      - name: Build the app
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cmake --preset android-arm64 -DMG64_JAVA_HOME="$JAVA_HOME_21_X64"
+          cmake --build --preset android-arm64 --target mg64_apk
+
+      - name: Keep the app
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/pc/android-arm64/mariogolf64-*.apk
+          archive: false
+          if-no-files-found: error
 
   macos:
     name: macOS

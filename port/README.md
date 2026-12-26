@@ -48,14 +48,16 @@ system, run `cmake --list-presets`.
 | `linux-clang-sanitize` | The same, with Clang, without KMC GCC's meanings, and with fuzzing |
 | `linux-clang-tysan`    | An optimized Clang 23 build, with TypeSanitizer                    |
 | `linux-clang-tsan`     | An optimized Clang build, with ThreadSanitizer                     |
+| `linux-appimage`       | Linux, packed as an AppImage, in a container                       |
 | `windows-mingw`        | 64-bit Windows, cross-compiled with MinGW-w64                      |
 | `macos`                | macOS, with Apple's Clang                                          |
 | `macos-sanitize`       | A macOS debug build, with AddressSanitizer and UBSan               |
 | `android-arm64`        | 64-bit Arm Android, cross-compiled with the Android NDK            |
 
 `cmake --workflow --preset PRESET` configures, builds, and runs the tests
-in one step, for every preset but `android-arm64`, which has no tests. To configure and build without the tests, run
-`cmake --preset PRESET` and then `cmake --build --preset PRESET`.
+in one step, for every preset but `android-arm64`, which has no tests. To
+configure and build without the tests, run `cmake --preset PRESET` and then
+`cmake --build --preset PRESET`.
 
 ### Build for Android
 
@@ -81,7 +83,7 @@ Android 10 or later, the first version that requires Vulkan.
 
     ```sh
     cmake --build --preset android-arm64 --target mg64_apk
-    adb install build/pc/android-arm64/port/android/gradle/app/outputs/apk/debug/app-debug.apk
+    adb install build/pc/android-arm64/mariogolf64-*-android-arm64.apk
     ```
 
 `mg64_apk` packs the program into a debug APK with Gradle, using SDL's own
@@ -98,6 +100,37 @@ adb shell run-as org.mariogolf64 sh -c "'mkdir -p files && cp /data/local/tmp/ba
 adb shell rm /data/local/tmp/baserom.us.z64
 ```
 
+### Package the port
+
+Packages hold the program, a short guide for players, and the licenses; the
+Android app has no guide. They hold nothing from the ROM.
+
+| System  | Package                                     | How to make it                                     |
+|---------|---------------------------------------------|----------------------------------------------------|
+| Windows | `mariogolf64-VERSION-windows-x86_64.zip`    | `cmake --workflow --preset windows-mingw`          |
+| Linux   | `mariogolf64-VERSION-linux-x86_64.AppImage` | `linux-appimage`, in the container below           |
+| Android | `mariogolf64-VERSION-android-arm64.apk`     | [Build for Android](#build-for-android)            |
+
+Each is written to the top of its preset's build folder.
+
+A Linux program starts only where the C library is at least as new as the
+one that it was built with. The AppImage is therefore built in a container
+with Ubuntu 22.04, and starts on that release, Debian 12, and later ones:
+
+```sh
+podman build --tag mg64-appimage port/packaging
+podman run --rm --volume "$PWD:$PWD" --workdir "$PWD" mg64-appimage \
+    cmake --workflow --preset linux-appimage
+```
+
+CI makes all three packages for every push and pull request. To download
+them, sign in to GitHub, open the run's page under **Actions**, and look
+under **Artifacts**.
+
+`packaging/third-party-notices.txt` holds the notices of the software that
+the packages include. Update it when you change SDL's version in
+`cmake/Dependencies.cmake`; CMake stops until the two versions match.
+
 ## Run the game
 
 ```sh
@@ -105,9 +138,9 @@ mariogolf64 [OPTIONS] [ROM]
 ```
 
 If you don't name a ROM, the program plays the one that the `rom` setting
-names. Without one, it looks for `baserom.us.z64` beside itself, then in
-the current folder, and then in your data folder. If it
-finds none, it asks for the ROM with the system's file dialog, and keeps a
+names. Without one, it looks for `baserom.us.z64` beside itself, or beside
+its AppImage, then in the current folder, and then in your data folder. If
+it finds none, it asks for the ROM with the system's file dialog, and keeps a
 copy in your data folder for the next start. The ROM can be in any byte
 order: `.z64`, `.v64`, or `.n64`.
 
@@ -301,6 +334,7 @@ what it holds.
 | `src/gfx/`      | The display list interpreter, its SDL_GPU backend, and its shaders |
 | `src/platform/` | `main`, the window, input, audio output, saves, and the ROM file   |
 | `android/`      | The Android app's Gradle project and manifest                      |
+| `packaging/`    | What the packages add: the players' guide, licenses, and icon      |
 | `tests/`        | Unit tests and fuzz targets, run by CTest                          |
 | `playthroughs/` | Recorded sessions, and the notes made while recording them         |
 
