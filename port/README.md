@@ -258,8 +258,11 @@ The other sanitizer presets each look for one kind of problem:
   renderer. It draws with Mesa's lavapipe
   (`VK_LOADER_DRIVERS_SELECT=*lvp*`), because NVIDIA's driver crashes under
   ThreadSanitizer. `src/sanitizers/tsan_suppressions.txt` ignores what it
-  reports in SDL, libdbus, and Mesa. lavapipe starts a thread for each CPU,
-  so set `LP_NUM_THREADS` low when you run several replays at once.
+  reports in SDL, libdbus, and Mesa. On Wayland, the tests run without
+  libdecor (`SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR=0`), because its GTK plugin
+  starts a Pango thread that ThreadSanitizer reports a race in. lavapipe
+  starts a thread for each CPU, so set `LP_NUM_THREADS` low when you run
+  several replays at once.
 
 ### Fuzzing
 

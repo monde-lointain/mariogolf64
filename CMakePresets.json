@@ -208,6 +208,7 @@
             "inherits": "pc",
             "configurePreset": "linux-clang-tsan",
             "environment": {
+                "SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR": "0",
                 "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1:suppressions=${sourceDir}/port/src/sanitizers/tsan_suppressions.txt",
                 "VK_LOADER_DRIVERS_SELECT": "*lvp*"
             }
