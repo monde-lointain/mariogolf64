@@ -1,9 +1,9 @@
 // CMake passes, as properties: mg64.sdlJavaDir, SDL's Java sources, of
 // the same version as the SDL linked into libmain.so; mg64.nativeLibDir,
-// which holds libmain.so in a directory for each ABI; mg64.buildDir,
-// where Gradle works, in CMake's build tree; mg64.versionName, the
-// project's version; and mg64.minSdk, the API level that the NDK built
-// libmain.so for.
+// which holds libmain.so in a directory for each ABI; mg64.assetDir, which
+// holds the licenses; mg64.buildDir, where Gradle works, in CMake's build
+// tree; mg64.versionName, the project's version; and mg64.minSdk, the API
+// level that the NDK built libmain.so for.
 
 plugins {
     id 'com.android.application'
@@ -25,6 +25,7 @@ android {
         main {
             java.srcDirs += property('mg64.sdlJavaDir')
             jniLibs.srcDirs = [property('mg64.nativeLibDir')]
+            assets.srcDirs = [property('mg64.assetDir')]
         }
     }
 

@@ -5,7 +5,8 @@
 #
 #   cmake --build --preset android-arm64 --target mg64_apk
 #
-# builds a debug APK, signed with the SDK's debug key.
+# builds a debug APK, signed with the SDK's debug key, into the top of the
+# build tree. The licenses that packaging/ holds are in its assets.
 
 if(MG64_USE_SYSTEM_SDL)
     message(FATAL_ERROR "The Android app needs SDL's sources, which MG64_USE_SYSTEM_SDL lacks")
@@ -29,7 +30,16 @@ endif()
 
 set(native_library "${CMAKE_CURRENT_BINARY_DIR}/jniLibs/${CMAKE_ANDROID_ARCH_ABI}/libmain.so")
 set(gradle_dir "${CMAKE_CURRENT_BINARY_DIR}/gradle")
-set(apk "${gradle_dir}/app/outputs/apk/debug/app-debug.apk")
+set(gradle_apk "${gradle_dir}/app/outputs/apk/debug/app-debug.apk")
+set(apk "${PROJECT_BINARY_DIR}/${PROJECT_NAME}-${PROJECT_VERSION}-android-arm64.apk")
+
+# Read again whenever a notice changes
+set(asset_dir "${CMAKE_CURRENT_BINARY_DIR}/assets")
+foreach(notice_file IN LISTS MG64_NOTICE_FILES)
+    cmake_path(GET notice_file STEM name)
+    configure_file("${notice_file}" "${asset_dir}/${name}.txt" COPYONLY)
+    list(APPEND assets "${asset_dir}/${name}.txt")
+endforeach()
 
 set(gradle_sources
     settings.gradle
@@ -42,12 +52,15 @@ set(gradle_sources
 )
 list(TRANSFORM gradle_sources PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 
-# Gradle takes each ABI's libraries from a directory of the ABI's name
+# Gradle takes each ABI's libraries from a directory of the ABI's name. The
+# app's copy has no debugging symbols; mariogolf64's own file keeps them.
+cmake_path(GET native_library PARENT_PATH native_library_dir)
 add_custom_command(
     OUTPUT "${native_library}"
-    COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:mariogolf64>" "${native_library}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${native_library_dir}"
+    COMMAND "${CMAKE_STRIP}" --strip-unneeded -o "${native_library}" "$<TARGET_FILE:mariogolf64>"
     DEPENDS mariogolf64
-    COMMENT "Copying libmain.so for Gradle"
+    COMMENT "Stripping libmain.so for Gradle"
     VERBATIM
 )
 
@@ -61,11 +74,13 @@ add_custom_command(
             --project-cache-dir "${gradle_dir}/cache"
             "-Pmg64.sdlJavaDir=${sdl_project}/app/src/main/java"
             "-Pmg64.nativeLibDir=${CMAKE_CURRENT_BINARY_DIR}/jniLibs"
+            "-Pmg64.assetDir=${asset_dir}"
             "-Pmg64.buildDir=${gradle_dir}"
             "-Pmg64.versionName=${PROJECT_VERSION}"
             "-Pmg64.minSdk=${ANDROID_PLATFORM_LEVEL}"
             assembleDebug
-    DEPENDS "${native_library}" ${gradle_sources}
+    COMMAND "${CMAKE_COMMAND}" -E copy "${gradle_apk}" "${apk}"
+    DEPENDS "${native_library}" ${assets} ${gradle_sources}
     COMMENT "Packing the Android app"
     VERBATIM
     USES_TERMINAL
