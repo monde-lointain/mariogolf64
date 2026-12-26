@@ -15,6 +15,9 @@ include(FetchContent)
 
 # 3.4 is the first with SDL_SavePNG, which writes --screenshot's image
 set(MG64_SDL_MINIMUM_VERSION 3.4.0)
+# The SDL that's built. packaging/third-party-notices.txt holds the notices
+# of its sources, so it changes with this.
+set(MG64_SDL_VERSION 3.4.20)
 
 option(MG64_USE_SYSTEM_SDL "Build against an installed SDL 3 instead of building one" OFF)
 
@@ -22,7 +25,7 @@ if(MG64_USE_SYSTEM_SDL)
     find_package(SDL3 ${MG64_SDL_MINIMUM_VERSION} REQUIRED CONFIG)
 else()
     FetchContent_Declare(SDL3
-        URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz
+        URL https://github.com/libsdl-org/SDL/releases/download/release-${MG64_SDL_VERSION}/SDL3-${MG64_SDL_VERSION}.tar.gz
         URL_HASH SHA256=f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f
     )
     set(SDL_SHARED OFF CACHE BOOL "")

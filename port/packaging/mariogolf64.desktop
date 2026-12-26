@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mario Golf
+Comment=Native port of Mario Golf for the Nintendo 64
+Exec=mariogolf64 %f
+Icon=mariogolf64
+Terminal=false
+Categories=Game;SportsGame;

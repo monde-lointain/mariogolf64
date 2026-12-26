@@ -130,6 +130,7 @@ target_compile_options(mg64_port_warnings INTERFACE
 )
 
 add_subdirectory(src)
+include(Packaging)
 
 if(ANDROID)
     add_subdirectory(android)

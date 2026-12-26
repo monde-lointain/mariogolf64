@@ -74,6 +74,11 @@
             }
         },
         {
+            "name": "linux-appimage",
+            "displayName": "Linux, packed as an AppImage (run it in port/packaging's container)",
+            "inherits": "linux"
+        },
+        {
             "name": "windows-mingw",
             "displayName": "64-bit Windows, cross-compiled with MinGW-w64",
             "inherits": "pc",
@@ -137,6 +142,10 @@
         {
             "name": "linux-clang-tsan",
             "configurePreset": "linux-clang-tsan"
+        },
+        {
+            "name": "linux-appimage",
+            "configurePreset": "linux-appimage"
         },
         {
             "name": "windows-mingw",
@@ -214,6 +223,11 @@
             }
         },
         {
+            "name": "linux-appimage",
+            "inherits": "pc",
+            "configurePreset": "linux-appimage"
+        },
+        {
             "name": "windows-mingw",
             "inherits": "pc",
             "configurePreset": "windows-mingw",
@@ -234,6 +248,16 @@
                 "ASAN_OPTIONS": "detect_stack_use_after_return=1",
                 "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
             }
+        }
+    ],
+    "packagePresets": [
+        {
+            "name": "linux-appimage",
+            "configurePreset": "linux-appimage"
+        },
+        {
+            "name": "windows-mingw",
+            "configurePreset": "windows-mingw"
         }
     ],
     "workflowPresets": [
@@ -290,7 +314,17 @@
             "steps": [
                 {"type": "configure", "name": "windows-mingw"},
                 {"type": "build", "name": "windows-mingw"},
-                {"type": "test", "name": "windows-mingw"}
+                {"type": "test", "name": "windows-mingw"},
+                {"type": "package", "name": "windows-mingw"}
+            ]
+        },
+        {
+            "name": "linux-appimage",
+            "steps": [
+                {"type": "configure", "name": "linux-appimage"},
+                {"type": "build", "name": "linux-appimage"},
+                {"type": "test", "name": "linux-appimage"},
+                {"type": "package", "name": "linux-appimage"}
             ]
         },
         {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The port's own icon: a flag and a ball on a green -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#5bb5e8"/>
+  <path d="M0 184 Q128 128 256 184 V208 A48 48 0 0 1 208 256 H48 A48 48 0 0 1 0 208 Z" fill="#3f9b46"/>
+  <ellipse cx="112" cy="196" rx="30" ry="9" fill="#1f5a27"/>
+  <rect x="108" y="44" width="8" height="152" rx="4" fill="#f4f4f4"/>
+  <path d="M116 48 L196 78 L116 108 Z" fill="#d9372c"/>
+  <circle cx="180" cy="204" r="20" fill="#ffffff" stroke="#c9d3da" stroke-width="3"/>
+</svg>
