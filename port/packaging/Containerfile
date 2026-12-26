@@ -2,11 +2,13 @@
 # 2.35, is old enough for the program to start on Debian 12, SteamOS 3, and
 # every later distribution. From the repository's root:
 #
-#     podman build --tag mg64-appimage port/packaging
+#     podman build --tag mg64-appimage \
+#         --file port/packaging/Containerfile port/packaging
 #     podman run --rm --volume "$PWD:$PWD" --workdir "$PWD" mg64-appimage \
 #         cmake --workflow --preset linux-appimage
 #
-# docker takes the same arguments.
+# docker takes the same arguments. It needs --file, as it looks only for a
+# Dockerfile on its own.
 
 FROM docker.io/library/ubuntu:22.04
 

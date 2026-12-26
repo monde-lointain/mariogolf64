@@ -118,7 +118,7 @@ one that it was built with. The AppImage is therefore built in a container
 with Ubuntu 22.04, and starts on that release, Debian 12, and later ones:
 
 ```sh
-podman build --tag mg64-appimage port/packaging
+podman build --tag mg64-appimage --file port/packaging/Containerfile port/packaging
 podman run --rm --volume "$PWD:$PWD" --workdir "$PWD" mg64-appimage \
     cmake --workflow --preset linux-appimage
 ```

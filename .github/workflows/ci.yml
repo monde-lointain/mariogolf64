@@ -151,7 +151,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Build the container
-        run: docker build --tag mg64-appimage port/packaging
+        run: docker build --tag mg64-appimage --file port/packaging/Containerfile port/packaging
 
       - name: Configure, build, test, and pack
         run: |
